@@ -12,6 +12,7 @@ onSaveInstanceState与onRestoreInstanceState的调用时机：
 
 只有在Activity真的被系统非正常杀死过，恢复显示Activity的时候，就会调用onRestoreInstanceState。
 
-总结：1. Activity进入后台(如按HOME键，Start另一个Activity)，并且有可能恢复（onResume)，就会调用onSaveInstanceState。调用onSaveInstanceState只是为了万一系统回收，不一定会有用上。
-2. onSaveInstanceState一般是在onStop之前调用，但与onPause的调用顺序不一定。
-3. 文档说明 [http://developer.android.com/intl/zh-cn/reference/android/app/Activity.html#onSaveInstanceState(android.os.Bundle)](http://developer.android.com/intl/zh-cn/reference/android/app/Activity.html#onSaveInstanceState(android.os.Bundle))
+## 总结：
+* 1. Activity进入后台(如按HOME键，Start另一个Activity)，并且有可能恢复（onResume)，就会调用onSaveInstanceState。调用onSaveInstanceState只是为了万一系统回收，不一定会有用上。
+* 2. onSaveInstanceState一般是在onStop之前调用，但与onPause的调用顺序不一定。
+* 3. 文档说明 [http://developer.android.com/intl/zh-cn/reference/android/app/Activity.html#onSaveInstanceState(android.os.Bundle)](http://developer.android.com/intl/zh-cn/reference/android/app/Activity.html#onSaveInstanceState(android.os.Bundle))
