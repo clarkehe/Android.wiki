@@ -1,0 +1,1 @@
+![事件分发流程图](https://github.com/clarkehe/work/blob/master/doc/android_event_dispatch.png)
