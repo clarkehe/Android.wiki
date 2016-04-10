@@ -32,6 +32,40 @@ C.不用改代码，但要重新编译下。MFC的DLL中带了版本号就是这
 你继承一个类就已经是侵入式了。C++可通过纯虚基类或COM，还有模板来避免; Java可通过反射来解决，但反射效率太低，且类型不安全。
 GO语言在设计上就避免接口的侵入式。
 
+JAVA接口的定义与实现
+```
+interface IFoo {  
+    void Bar();  
+}  
+class Foo implements IFoo {   
+    void Bar(){}  
+}  
+```
+
+C++接口的定义与实现
+```
+class IFoo{
+public:
+virtual void Bar() = 0;
+};
+
+class Foo : public IFoo {
+public void Bar() {}
+};
+```
+
+GO语言接口的定义与实现
+```
+type IFoo Interface{
+Bar()
+}
+
+type Foo struct{
+}
+
+func (Foo) Bar() {
+}
+```
 
 2. 函数式编程？
 
