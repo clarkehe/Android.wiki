@@ -37,6 +37,7 @@ JAVA接口的定义与实现
 interface IFoo {  
     void Bar();  
 }  
+
 class Foo implements IFoo {   
     void Bar(){}  
 }  
@@ -54,6 +55,8 @@ public void Bar() {}
 };
 ```
 
+Java与C++**这种必须明确声明自己实现了个接口的方式我们称为侵入式接口**。Java的interface和C++的纯虚基类，能解决一些依赖的问题，但还是侵入式。
+
 GO语言接口的定义与实现
 ```
 type IFoo Interface{
@@ -66,6 +69,8 @@ type Foo struct{
 func (Foo) Bar() {
 }
 ```
+
+在Go语言中，一个类只需要实现了接口要求的所有函数，我们就说这个类实现了该接口。
 
 2. 函数式编程？
 
