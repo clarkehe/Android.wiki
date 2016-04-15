@@ -72,9 +72,13 @@ func (Foo) Bar() {
 
 在Go语言中，一个类只需要实现了接口要求的所有函数，我们就说这个类实现了该接口。
 
-参考资资料
-[模块系统与侵入式](http://blog.csdn.net/chelsea/article/details/446298)
+此外，还有也几个类似的概念：反向控制IoC、依赖注入DI、AOP。
+反向控制Ioc。学习Windows编程时，应该说过”Don't call us, we'll call you“，说的就是反向控制，
+从我们调用变成我们被调用，就是反向控制。framework与library的区别就是：写代码给framework调用，
+library的代码被调用。
 
+参考资料            
+[模块系统与侵入式](http://blog.csdn.net/chelsea/article/details/446298)
 
 2. 函数式编程？
 
