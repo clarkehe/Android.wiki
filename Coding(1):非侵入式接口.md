@@ -72,6 +72,10 @@ func (Foo) Bar() {
 
 在Go语言中，一个类只需要实现了接口要求的所有函数，我们就说这个类实现了该接口。
 
+参考资资料
+[模块系统与侵入式](http://blog.csdn.net/chelsea/article/details/446298)
+
+
 2. 函数式编程？
 
 3. 闭包？
