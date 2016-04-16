@@ -142,6 +142,6 @@ public class ExampleTest {
 看依赖注入的写法，DatabaseThingie实例是作为参数传给Example的，我们可以使用MOCK技术，实现一个MOCK的DatabaseThingie的实例传给Example，并不一定非要真实的DatabaseThingie模块。
 
 参考资料            
-[Dependency Injection Demystified](http://www.jamesshore.com/Blog/Dependency-Injection-Demystified.html)
+[Dependency Injection Demystified](http://www.jamesshore.com/Blog/Dependency-Injection-Demystified.html)       
 [Understanding Dependency Injection](http://ganeshtiwaridotcomdotnp.blogspot.com/2011/05/understanding-dependency-injection-and.html
 )
