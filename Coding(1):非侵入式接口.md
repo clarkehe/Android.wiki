@@ -72,19 +72,23 @@ func (Foo) Bar() {
 
 在Go语言中，一个类只需要实现了接口要求的所有函数，我们就说这个类实现了该接口。
 
-此外，还有也几个类似的概念：反向控制IoC、依赖注入DI、AOP。
-反向控制Ioc。学习Windows编程时，应该说过”Don't call us, we'll call you“，说的就是反向控制，
-从我们调用变成我们被调用，就是反向控制。framework与library的区别就是：写代码给framework调用，
-library的代码被调用。
-
 参考资料            
 [模块系统与侵入式](http://blog.csdn.net/chelsea/article/details/446298)
+
+## 2. 反向控制IoC？       
+此外，还有也几个类似的概念：反向控制IoC、依赖注入DI、AOP。先说反向控制IoC。学习Windows编程时，听说过”Don't call us, we'll call you“，说的就是反向控制，从我们调用变成我们被调用，就是反向控制。framework与library的区别就是：写代码给framework调用，
+library的代码被调用。当然这个界限并不是绝对的，使用framework时，我们有调用framework的代码，也有代码给framework调用。          
+
+反向控制有什么好处呢？降低framework与我们代码的之间依赖。framework是要扩展、升级的，如果framwork之间调用越少，framewok才能容易扩展，向后兼容，我们代码受的影响也越小。两个深度耦合的代码，肯定是会互相影响。还看到一个说法说，便于代码复用。意思是说，自己写的代码，没有耦合framework的代码，逻辑比较独立，可以复用。       
+
+参考资料：       
 [Inversion of Control](http://martinfowler.com/bliki/InversionOfControl.html)
 
-2. 函数式编程？
 
-3. 闭包？
+## 3. 依赖注入DI？      
+为了实现一个功能或逻辑，不同模块代码肯定是要互相调用，不可能一个模块就实现了所有的功能，所以模块之前的依赖肯定是少不了，但这种依赖怎么建立呢？举个参考资料中的例子：
 
-4. Lamdad表达式？
-
-5. 函数响应式编程？
+参考资料            
+[Dependency Injection Demystified](http://www.jamesshore.com/Blog/Dependency-Injection-Demystified.html)
+[Understanding Dependency Injection](http://ganeshtiwaridotcomdotnp.blogspot.com/2011/05/understanding-dependency-injection-and.html
+)
