@@ -102,7 +102,7 @@ public class Example {
   } 
 }
 ```
-类Example调用了DatabaseThingie的方法GetData，可以说Example是依赖DatabaseThingie的。但这种依赖是怎么建议的呢？看Example的构造方法，是在构造时显式的实例化DatabaseThingie。这种依赖是在Example的内部建议的，不是外部注入的，不是依赖注入。
+类Example调用了DatabaseThingie的方法GetData，可以说Example是依赖DatabaseThingie的。但这种依赖是怎么建立的呢？看Example的构造方法，是在构造时显式的实例化DatabaseThingie。这种依赖是在Example的内部建立的，不是外部注入的，不是依赖注入。
 
 ```
 public class Example { 
