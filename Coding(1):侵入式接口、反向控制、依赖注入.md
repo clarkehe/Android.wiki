@@ -1,4 +1,4 @@
-## 1. 侵入式与非侵入式接口？       
+## 1. 侵入式接口？       
 没找到太权威的定义，也不清楚是谁提出来的。找了些资料，感觉说的还是“依赖”的问题。
 先说下依赖问题。从C++开发经验，总结了下有两类依赖：一类是编译时依赖，一类是运行时依赖。          
 
@@ -76,10 +76,9 @@ func (Foo) Bar() {
 [模块系统与侵入式](http://blog.csdn.net/chelsea/article/details/446298)
 
 ## 2. 反向控制IoC？       
-此外，还有也几个类似的概念：反向控制IoC、依赖注入DI、AOP。先说反向控制IoC。学习Windows编程时，听说过”Don't call us, we'll call you“，说的就是反向控制，从我们调用变成我们被调用，就是反向控制。framework与library的区别就是：写代码给framework调用，
-library的代码被调用。当然这个界限并不是绝对的，使用framework时，我们有调用framework的代码，也有代码给framework调用。          
+此外，还有也几个类似的概念：反向控制IoC、依赖注入DI、AOP。先说反向控制IoC。学习Windows编程时，听说过”Don't call us, we'll call you“，说的就是反向控制，从我们调用变成我们被调用。framework与library的区别就是：写代码给framework调用，library的代码被调用。当然这个界限并不是绝对的，使用framework时，我们有调用framework的代码，也有代码给framework调用。          
 
-反向控制有什么好处呢？降低framework与我们代码的之间依赖。framework是要扩展、升级的，如果framwork之间调用越少，framewok才能容易扩展，向后兼容，我们代码受的影响也越小。两个深度耦合的代码，肯定是会互相影响。还看到一个说法说，便于代码复用。意思是说，自己写的代码，没有耦合framework的代码，逻辑比较独立，可以复用。       
+反向控制有什么好处呢？降低framework与我们代码的之间依赖。framework是要扩展、升级的，如果调用framwork越少，framewok才能容易扩展，向后兼容，我们代码受的影响也越小。两个深度耦合的代码，肯定是会互相影响。还看到一个说法说，便于代码复用。意思是说，自己写的代码，没有耦合framework的代码，逻辑比较独立，可以复用。       
 
 参考资料：       
 [Inversion of Control](http://martinfowler.com/bliki/InversionOfControl.html)
@@ -87,6 +86,57 @@ library的代码被调用。当然这个界限并不是绝对的，使用framewo
 
 ## 3. 依赖注入DI？      
 为了实现一个功能或逻辑，不同模块代码肯定是要互相调用，不可能一个模块就实现了所有的功能，所以模块之前的依赖肯定是少不了，但这种依赖怎么建立呢？举个参考资料中的例子：
+
+```
+public class Example { 
+  private DatabaseThingie myDatabase; 
+
+  public Example() { 
+   myDatabase = new DatabaseThingie(); 
+  } 
+
+  public void DoStuff() { 
+    ... 
+    myDatabase.GetData(); 
+    ... 
+  } 
+}
+```
+类Example调用了DatabaseThingie的方法GetData，可以说Example是依赖DatabaseThingie的。但这种依赖是怎么建议的呢？看Example的构造方法，是在构造时显式的实例化DatabaseThingie。这种依赖是在Example的内部建议的，不是外部注入的，不是依赖注入。
+
+```
+public class Example { 
+  private DatabaseThingie myDatabase; 
+
+  public Example(DatabaseThingie useThisDatabaseInstead) { 
+    myDatabase = useThisDatabaseInstead; 
+  }
+
+  public void DoStuff() { 
+    ... 
+    myDatabase.GetData(); 
+    ... 
+  } 
+}
+```
+上面的代码就是依赖注入的。有什么区别呢？看Example的构造方法，DatabaseThingie实例作为参数传入，不是在构造函数内实例化的。这样做，看起来也很简单，做有什么意义呢？
+有一点很容易想到：Example依赖于DatabaseThingie这个具体类了，如果要使用一种不同的Database实现，Example就要修改，不便于扩展。最好具基于Database接口编程。
+```
+public class ExampleTest { 
+  TestDoStuff() { 
+    MockDatabase mockDatabase = new MockDatabase(); 
+
+    // MockDatabase is a subclass of DatabaseThingie, so we can 
+    // "inject" it here: 
+    Example example = new Example(mockDatabase); 
+
+    example.DoStuff(); 
+    mockDatabase.AssertGetDataWasCalled(); 
+  } 
+}
+```
+还一个原因是从单元测试角度说的：如果我们要单独测试Example模块，按照非依赖注入的写法，我们必须要有DatabaseThingie模块才能测试，因为Example在构造中是显示的实例化了DatabaseThingie，这样就达不到对Example单独测试的目的。      
+看依赖注入的写法，DatabaseThingie实例是作为参数传给Example的，我们可以使用MOCK技术，实现一个MOCK的DatabaseThingie的实例传给Example，并不一定非要真实的DatabaseThingie模块。
 
 参考资料            
 [Dependency Injection Demystified](http://www.jamesshore.com/Blog/Dependency-Injection-Demystified.html)
