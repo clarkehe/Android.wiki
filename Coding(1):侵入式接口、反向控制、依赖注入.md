@@ -119,7 +119,7 @@ public class Example {
   } 
 }
 ```
-上面的代码就是依赖注入的。有什么区别呢？看Example的构造方法，DatabaseThingie实例作为参数传入，不是在构造函数内实例化的。这样做，看起来也很简单，做有什么意义呢？
+上面的代码就是依赖注入的。有什么区别呢？看Example的构造方法，DatabaseThingie实例作为参数传入，不是在构造函数内实例化的。这样做，看起来也很简单，做有什么意义呢？              
 有一点很容易想到：Example依赖于DatabaseThingie这个具体类了，如果要使用一种不同的Database实现，Example就要修改，不便于扩展。最好具基于Database接口编程。
 ```
 public class ExampleTest { 
