@@ -79,6 +79,7 @@ library的代码被调用。
 
 参考资料            
 [模块系统与侵入式](http://blog.csdn.net/chelsea/article/details/446298)
+[Inversion of Control](http://martinfowler.com/bliki/InversionOfControl.html)
 
 2. 函数式编程？
 
