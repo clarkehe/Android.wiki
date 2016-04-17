@@ -121,7 +121,7 @@ public class Example {
 ```
 上面的代码就是依赖注入的。有什么区别呢？看Example的构造方法，DatabaseThingie实例作为参数传入，不是在构造函数内实例化的。这样做，看起来也很简单，做有什么意义呢？       
        
-有一点很容易想到：Example依赖于DatabaseThingie这个具体类了，如果要使用一种不同的Database实现，Example就要修改，不便于扩展。最好具基于Database接口编程。
+有一点很容易想到：Example依赖于DatabaseThingie这个具体类了，如果要使用一种不同的Database实现，Example就要修改，不便于扩展。如果没有Examle的源码，就无法修改了。最好是基于Database接口编程。
 
 还一个原因是从单元测试角度说的：如果我们要单独测试Example模块，按照非依赖注入的写法，我们必须要有DatabaseThingie模块才能测试，因为Example在构造中是显示的实例化了DatabaseThingie，这样就达不到对Example单独测试的目的。      
 
