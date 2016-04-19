@@ -1,0 +1,7 @@
+Android绘制系统比较复杂，核心是surfaceFlinger（有很多有经验的开发人员不认识这个独立服务进程），还有很多的概念（类）。从去年就开始断断续续看了一些源码与别人写博客文章，有了一个大概的了解。但不太全面，有细节也不够深入。只能边了解一点，边记录一点，后面再慢慢的串起来。先从Surface讲起吧。
+
+Surface在Android的绘制系统是一个承上启下的类。上向View提供画布Canvas，下向surfaceFlinger提供可显示的缓存。在surfaceFlinger眼中是没有View这些概念的，它只关心图像缓存。View树绘制出来的图像通过Surface提交给了surfaceFlinger进行显示。
+
+在Java层，Surface有两个核心的接口：lockCanvas和unlockCanvasAndPost。lockCanvas返回一个Canvas供View进行绘制，unlockCanvasAndPost则提交绘制的结果。
+
+再看看C++层的Surface。
