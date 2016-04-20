@@ -20,7 +20,7 @@ jobject android_view_Surface_createFromIGraphicBufferProducer(JNIEnv* env,
         return NULL;
     }
 
-    //调用JAVA层Surface的构造方法，Java层是Surface只是一个壳，通过一个long型值引用Native层的Surface
+    //调用JAVA层Surface的构造方法，Java层的Surface只是一个壳，通过一个long型值引用Native层的Surface
     jobject surfaceObj = env->NewObject(gSurfaceClassInfo.clazz,
             gSurfaceClassInfo.ctor, (jlong)surface.get());
     if (surfaceObj == NULL) {
