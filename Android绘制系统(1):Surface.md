@@ -5,3 +5,34 @@ Surface在Android的绘制系统是一个承上启下的类。上向View提供�
 在Java层，Surface有两个核心的接口：lockCanvas和unlockCanvasAndPost。lockCanvas返回一个Canvas供View进行绘制，unlockCanvasAndPost则提交绘制的结果。
 
 再看看C++层的Surface。
+
+反射方法创建Surface([android_view_Surface.cpp](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/jni/android_view_Surface.cpp)）
+```
+jobject android_view_Surface_createFromIGraphicBufferProducer(JNIEnv* env,
+        const sp<IGraphicBufferProducer>& bufferProducer) {
+    if (bufferProducer == NULL) {
+        return NULL;
+    }
+     
+    //Native层Surface的创建，构造参数有一个非常关键的：bufferProducer
+    sp<Surface> surface(new Surface(bufferProducer, true));
+    if (surface == NULL) {
+        return NULL;
+    }
+
+    //调用JAVA层Surface的构造方法，Java层是Surface只是一个壳，通过一个long型值引用Native层的Surface
+    jobject surfaceObj = env->NewObject(gSurfaceClassInfo.clazz,
+            gSurfaceClassInfo.ctor, (jlong)surface.get());
+    if (surfaceObj == NULL) {
+        if (env->ExceptionCheck()) {
+            ALOGE("Could not create instance of Surface from IGraphicBufferProducer.");
+            LOGE_EX(env);
+            env->ExceptionClear();
+        }
+        return NULL;
+    }
+    surface->incStrong(&sRefBaseOwner);
+    return surfaceObj;
+}
+```
+
