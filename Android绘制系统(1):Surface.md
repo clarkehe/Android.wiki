@@ -127,7 +127,7 @@ Surface::Surface(
 
 这就是一个典型的生产-消费者模式。缓存数据的生产者通过Surface（也是通过mGraphicBufferProducer）提交数据，缓存的消费者通过mGraphicBufferConsumer获取数据进行消费。  
 
-ImagerReader（[android_media_ImageReader.cpp](http://androidxref.com/5.0.0_r2/xref/frameworks/base/media/jni/android_media_ImageReader.cpp#660)）使用Surface.
+ImagerReader（[android_media_ImageReader.cpp](http://androidxref.com/5.0.0_r2/xref/frameworks/base/media/jni/android_media_ImageReader.cpp#660)）使用Surface。
 ```
 static void ImageReader_init(JNIEnv* env, jobject thiz, jobject weakThiz,
                              jint width, jint height, jint format, jint maxImages)
