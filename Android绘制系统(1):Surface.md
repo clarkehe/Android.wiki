@@ -118,7 +118,13 @@ Surface::Surface(
     ...
 }
 ```
-前面说过，Surface主要对外提供绘制所需要的缓存，其实真正提供缓存的是mGraphicBufferProducer。mGraphicBufferProducer指向一个缓存队列，在需要缓存空间时，会在缓存队列中找到一个空闲的缓存块。空闲缓存块获取后，先锁定，填充绘制的图像数据，再提交。因此，与mGraphicBufferProducer相对应的，还有一个mGraphicBufferConsumer。缓存在提交后，要被使用，缓存的使用（消费)者（如surfaceFlinger）会保存一个mGraphicBufferConsumer的引用。当mGraphicBufferProducer提交（通知）数据时，通过mGraphicBufferConsumer获取到提交的缓存数据，进行使用（合成、显示）。这就是一个典型的生产-消费者模式。缓存数据的生产者通过Surface（也是通过mGraphicBufferProducer）提交数据，缓存的消费者通过mGraphicBufferConsumer获取数据进行消费。  
+
+### Surface实现分析
+前面说过，Surface主要对外提供绘制所需要的缓存，其实真正提供缓存的是mGraphicBufferProducer。mGraphicBufferProducer指向一个缓存队列，在需要缓存空间时，会在缓存队列中找到一个空闲的缓存块。空闲缓存块获取后，先锁定，填充绘制的图像数据，再提交。   
+
+因此，与mGraphicBufferProducer相对应的，还有一个mGraphicBufferConsumer。缓存在提交后，要被使用，缓存的使用（消费)者（如surfaceFlinger）会保存一个mGraphicBufferConsumer的引用。当mGraphicBufferProducer提交（通知）数据时，通过mGraphicBufferConsumer获取到提交的缓存数据，进行使用（合成、显示）。            
+
+这就是一个典型的生产-消费者模式。缓存数据的生产者通过Surface（也是通过mGraphicBufferProducer）提交数据，缓存的消费者通过mGraphicBufferConsumer获取数据进行消费。  
 
 ImagerReader（[android_media_ImageReader.cpp](http://androidxref.com/5.0.0_r2/xref/frameworks/base/media/jni/android_media_ImageReader.cpp#660)）使用Surface.
 ```
@@ -138,12 +144,11 @@ static void ImageReader_init(JNIEnv* env, jobject thiz, jobject weakThiz,
                                                /*controlledByApp*/true);
     ...
 
-    //ImageReader的消息者
+    //ImageReader的消费者
     ctx->setCpuConsumer(consumer);
 
     //ImageReader的生产者，gbProducer会用来创建Surface
     ctx->setProducer(gbProducer);
-    consumer->setFrameAvailableListener(ctx);
     ....
 }
 
