@@ -15,7 +15,7 @@ class Surface
 public:
 ...
 ```
-Surface对外提供了获取可用缓存的接口，Surface是可以无视ANativeWindow独立存在的（个人理解），比如Skia 2D软绘制时时候。ANativeWindow的实现接口最终都转为对Surface的接口的调用，类似一种接口转换模式。OpenGL在栅格化时，找ANativeWindow要缓存，ANativeWindow自己没有缓存，将请求转给了Surface，由Surface来提供缓存。
+Surface对外提供了获取可用缓存的接口，Surface是可以无视ANativeWindow独立存在的（个人理解），比如Skia 2D软绘制的时候。ANativeWindow的实现接口最终都转为对Surface的接口的调用，类似一种接口转换模式。OpenGL在栅格化时，找ANativeWindow要缓存，ANativeWindow自己没有缓存，将请求转给了Surface，由Surface来提供缓存。
 
 [ViewRootImpl.java](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/java/android/view/ViewRootImpl.java#2534)中软绘制时，Surface的使用。这也是软件绘制的入口及基本流程。
 ```
