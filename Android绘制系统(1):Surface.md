@@ -1,4 +1,4 @@
-Android绘制系统比较复杂，核心是surfaceFlinger（有很多有经验的开发人员不认识这个独立服务进程），还有很多的概念（类）。从去年就开始断断续续看了一些源码与别人写的博客文章，有了一个大概的了解。但不太全面，有细节也不够深入。只能边了解一点，边记录一点，后面再慢慢的串起来。先从Surface讲起吧。
+Android绘制系统比较复杂，核心是surfaceFlinger（很多有经验的开发人员不认识这个独立服务进程），还有很多的概念（类）。从去年就开始断断续续看了一些源码与别人写的博客文章，有了一个大概的了解。但不太全面，有细节也不够深入。只能边了解一点，边记录一点，后面再慢慢的串起来。先从Surface讲起吧。
 
 ### Surface的是什么？
 Surface在Android的绘制系统是一个承上启下的类。上向View提供画布Canvas，下向surfaceFlinger提供可显示的缓存。在surfaceFlinger眼中是没有View这些概念的，它只关心图像缓存。View树绘制出来的图像通过Surface提交给了surfaceFlinger进行合成显示。
@@ -44,6 +44,7 @@ Surface对外提供了获取可用缓存的接口，Surface是可以无视ANativ
         return true;
     }
 ```
+这样Surface在绘制时，有两种使用途径。一种是软绘制的时候，直接使用其lockCanvas与unlockCanvasAndPost接口；另一种是硬件绘制的时候，通过ANativeWindow向OpenGL提供缓存。本质都一样的，都是缓存的获取，数据填充，缓存提交。
 
 ### Surfacer的创建
 Java层Surface对象的创建主要有两种方式。      
