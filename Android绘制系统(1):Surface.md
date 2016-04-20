@@ -2,11 +2,53 @@ Android绘制系统比较复杂，核心是surfaceFlinger（有很多有经验�
 
 Surface在Android的绘制系统是一个承上启下的类。上向View提供画布Canvas，下向surfaceFlinger提供可显示的缓存。在surfaceFlinger眼中是没有View这些概念的，它只关心图像缓存。View树绘制出来的图像通过Surface提交给了surfaceFlinger进行合成显示。
 
-在Java层，Surface有两个核心的接口：lockCanvas和unlockCanvasAndPost。lockCanvas返回一个Canvas供View进行绘制，unlockCanvasAndPost则提交绘制的结果。
+在Java层（[Surface.java](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/java/android/view/Surface.java#37)），Surface有两个核心的接口：lockCanvas和unlockCanvasAndPost。lockCanvas返回一个Canvas供View进行绘制，unlockCanvasAndPost则提交绘制的结果。
 
-再看看C++层的Surface。
+再看看C++层的Surface（[Surface.h](http://androidxref.com/5.0.0_r2/xref/frameworks/native/include/gui/Surface.h#47)、[Surface.cpp](http://androidxref.com/5.0.0_r2/xref/frameworks/native/libs/gui/Surface.cpp#41)）。
 
-反射方法创建Surface([android_view_Surface.cpp](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/jni/android_view_Surface.cpp)）
+Native层的Surface是ANativeWindow（[window.h](https://android.googlesource.com/platform/system/core/+/jb-dev/include/system/window.h#323)）的一个实现。ANativeWindow是Android针对OpenGL ES的窗口实现。ANativeWindow联接了OpenGL与Surface。Surface通过ANativeWindow为OpenGL提供要栅格化时需要的缓存（硬件绘制的时候，将命令转化为像素位图）。
+```
+class Surface
+    : public ANativeObjectBase<ANativeWindow, Surface, RefBase>
+{
+public:
+...
+```
+Surface对外提供了获取可用缓存的接口，Surface是可以无视ANativeWindow独立存在的（个人理解），比如Skia 2D软绘制时时候。ANativeWindow的实现接口最终都转为对Surface的接口的调用，类似一种接口转换模式。OpenGL在栅格化时，找ANativeWindow要缓存，ANativeWindow自己没有缓存，将请求转给了Surface，由Surface来提供缓存。
+
+[ViewRootImpl.java](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/java/android/view/ViewRootImpl.java#2534)中软绘制时，Surface的使用。这也是软件绘制的入口及基本流程。
+```
+/**
+     * @return true if drawing was successful, false if an error occurred
+*/
+    private boolean drawSoftware(Surface surface, AttachInfo attachInfo, int xoff, int yoff,
+            boolean scalingRequired, Rect dirty) {
+
+        // Draw with software renderer.
+        final Canvas canvas;
+        try {
+            canvas = mSurface.lockCanvas(dirty);
+        } 
+        ...
+        try {
+            ...
+            try {
+                ...
+                mView.draw(canvas);
+            }
+            ....
+        } finally {
+            try {
+                surface.unlockCanvasAndPost(canvas);
+            } 
+            ...
+        }
+        return true;
+    }
+```
+
+Java层Surface对象的创建主要有两种方式。          
+一是JAVA反射方法创建。([android_view_Surface.cpp](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/jni/android_view_Surface.cpp)）这种方式用的地方很多。ImageReader的Surface就是这处方式创建。
 ```
 jobject android_view_Surface_createFromIGraphicBufferProducer(JNIEnv* env,
         const sp<IGraphicBufferProducer>& bufferProducer) {
@@ -35,4 +77,34 @@ jobject android_view_Surface_createFromIGraphicBufferProducer(JNIEnv* env,
     return surfaceObj;
 }
 ```
+二是复制创建。([Surface.java] (http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/java/android/view/Surface.java#311))Activity背后的Surface就是这种方式创建的。
+```
+    /**
+     * Copy another surface to this one.  This surface now holds a reference
+     * to the same data as the original surface, and is -not- the owner.
+     * This is for use by the window manager when returning a window surface
+     * back from a client, converting it from the representation being managed
+     * by the window manager to the representation the client uses to draw
+     * in to it.
+     * @hide
+     */
+    public void copyFrom(SurfaceControl other) {
+        if (other == null) {
+            throw new IllegalArgumentException("other must not be null");
+        }
 
+        long surfaceControlPtr = other.mNativeObject;
+        if (surfaceControlPtr == 0) {
+            throw new NullPointerException(
+                    "SurfaceControl native object is null. Are you using a released SurfaceControl?");
+        }
+        long newNativeObject = nativeCreateFromSurfaceControl(surfaceControlPtr);
+
+        synchronized (mLock) {
+            if (mNativeObject != 0) {
+                nativeRelease(mNativeObject);
+            }
+            setNativeObjectLocked(newNativeObject);
+        }
+    }
+```
