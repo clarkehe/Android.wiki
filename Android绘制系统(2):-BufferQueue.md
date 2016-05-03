@@ -1,0 +1,1 @@
+在分析Surface的机制的时候，我们说到Surface就是生产-消费者模型中的生产者。联系生产者与消费者的纽带就是BufferQueue，今天我们谈下这个BufferQueue。
