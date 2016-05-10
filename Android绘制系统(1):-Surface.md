@@ -47,8 +47,17 @@ Surface对外提供了获取可用缓存的接口，Surface是可以无视ANativ
 这样Surface在绘制时，有两种使用途径。一种是软绘制的时候，直接使用其lockCanvas与unlockCanvasAndPost接口；另一种是硬件绘制的时候，通过ANativeWindow向OpenGL提供缓存。本质都一样的，都是缓存的获取，数据填充，缓存提交。
 
 ### Surfacer的创建
-Java层Surface对象的创建主要有两种方式。      
+Java层Surface对象的创建主要有三种方式。      
 一是JAVA反射方法创建([android_view_Surface.cpp](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/jni/android_view_Surface.cpp)），这种方式用的地方很多，ImageReader的Surface就是这处方式创建。
+
+```
+    /* called from android_view_Surface_createFromIGraphicBufferProducer() */
+    private Surface(long nativeObject) {
+        synchronized (mLock) {
+            setNativeObjectLocked(nativeObject);
+        }
+    }
+```
 ```
 jobject android_view_Surface_createFromIGraphicBufferProducer(JNIEnv* env,
         const sp<IGraphicBufferProducer>& bufferProducer) {
@@ -108,6 +117,33 @@ jobject android_view_Surface_createFromIGraphicBufferProducer(JNIEnv* env,
         }
     }
 ```
+第三种是通过SurfaceTexture来创建([Surface.java] (http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/java/android/view/Surface.java#133))，这种方式不太常见。
+使用这种方式，就需要先创建一个SurfaceTexture，而创建SurfaceTexture则需求一个texture id。后面再专门讲SurfaceTexture及其创建。
+```
+    public Surface(SurfaceTexture surfaceTexture) {
+        if (surfaceTexture == null) {
+            throw new IllegalArgumentException("surfaceTexture must not be null");
+        }
+
+        synchronized (mLock) {
+            mName = surfaceTexture.toString();
+            setNativeObjectLocked(nativeCreateFromSurfaceTexture(surfaceTexture));
+        }
+    }
+```
+```
+    /**
+     * Construct a new SurfaceTexture to stream images to a given OpenGL texture.
+     *
+     * @param texName the OpenGL texture object name (e.g. generated via glGenTextures)
+     *
+     * @throws Surface.OutOfResourcesException If the SurfaceTexture cannot be created.
+     */
+    public SurfaceTexture(int texName) {
+        this(texName, false);
+    }
+```
+
 Native层的Surface（[Surface.cpp](http://androidxref.com/5.0.0_r2/xref/frameworks/native/libs/gui/Surface.cpp#41)）创建就一种方法，构造函数中传入一个IGraphicBufferProducer参数。
 ```
 Surface::Surface(
