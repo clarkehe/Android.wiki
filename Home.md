@@ -11,8 +11,8 @@
 [Android(10): 进程保活实战](https://github.com/clarkehe/work/wiki/Android(10):-%E8%BF%9B%E7%A8%8B%E4%BF%9D%E6%B4%BB%E5%AE%9E%E6%88%98)
 
 ### Android绘制系统
-[Android绘制系统(1): Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)
-[Android绘制系统(2): BufferQueue](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(2):-BufferQueue)
+[Android绘制系统(1): Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)          
+[Android绘制系统(2): BufferQueue](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(2):-BufferQueue)              
 [Android绘制系统(3): SurfaceTexture](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(3):-SurfaceTexture)
 
 ### Android性能优化
