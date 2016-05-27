@@ -26,6 +26,8 @@
 [杂谈(2): 沟通与团队合作](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(2):-%E6%B2%9F%E9%80%9A%E4%B8%8E%E5%9B%A2%E9%98%9F%E5%90%88%E4%BD%9C)        
 [杂谈(3): 自省沟通](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(3):-%E8%87%AA%E7%9C%81%E6%B2%9F%E9%80%9A)          
 [杂谈(4): 这个Bug改不改？](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(4):-%E8%BF%99%E4%B8%AABug%E6%94%B9%E4%B8%8D%E6%94%B9%EF%BC%9F)             
+[杂谈(5): 工作沟通要带有目的](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(5):-%E5%B7%A5%E4%BD%9C%E6%B2%9F%E9%80%9A%E8%A6%81%E5%B8%A6%E6%9C%89%E7%9B%AE%E7%9A%84)        
+[杂谈(6): 目标沟通，SMART原则](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(6):-%E7%9B%AE%E6%A0%87%E6%B2%9F%E9%80%9A%EF%BC%8CSMART%E5%8E%9F%E5%88%99)
 
 ### 面试
 [面试(1): 知乎上的经验（汤涛）](https://github.com/clarkehe/work/wiki/%E9%9D%A2%E8%AF%95(1):-%E7%9F%A5%E4%B9%8E%E4%B8%8A%E7%9A%84%E7%BB%8F%E9%AA%8C%EF%BC%88%E6%B1%A4%E6%B6%9B%EF%BC%89)          
