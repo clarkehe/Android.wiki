@@ -35,7 +35,10 @@ ClassLoader是虚拟机用来加载要执行的类。虚拟机在运行JAR或DEX
 }
 ```
 上面代码获取了当前Activity的ClassLoader及其父ClassLoader，运行结果如下：
-
+```
+  classLoader 1 : dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/com.sample-1/base.apk"],nativeLibraryDirectories=[/data/app/com.sample-1/lib/arm, /vendor/lib, /system/lib]]]     
+  classLoader 2 : java.lang.BootClassLoader@8090c88
+```
 从例子我们可以知道，每一个类都有一个PathClassLoader和一个BootClassLoader，这两个类都是系统在运行APP时，自动帮助我们创建的。
 
 ## 2. Android下ClassLoader的实现
