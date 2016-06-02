@@ -80,7 +80,7 @@ public BaseDexClassLoader(String dexPath, File optimizedDirectory,
         this.pathList = new DexPathList(this, dexPath, libraryPath, optimizedDirectory);
     }
 ```
-optimizedDirectory会创建一个DexPathList。
+optimizedDirectory会用于创建一个DexPathList。
 ```
     public DexPathList(ClassLoader definingContext, String dexPath,
             String libraryPath, File optimizedDirectory) {
@@ -155,8 +155,21 @@ lib
 root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"                 
 -rw-r--r-- system   all_a157 23200176 2016-06-02 18:18 data@app@com.xxx.xxx-3@base.apk@classes.dex
 ```
+**归纳成一句话： 加载已安装APK中的DEX文件，用PathClassLoader, 其他它用DexClassLoder。**
 
 ## 什么是分包及其问题？
+分包本质问题是DEX文件中的方法数据不能超过65535，这是DEX文件在设计上的缺陷。当在编译生成DEX文件时，如果方法数超过了65535会编译失败。
+```
+      Error Code:2
+      Output:
+      UNEXPECTED TOP-LEVEL EXCEPTION:
+      com.android.dex.DexIndexOverflowException: Cannot merge new index 65620 into a non-jumbo instruction!
+```
+为了编译通过，要在gradle编译脚本中，打开“multiDexEnabled true”开关。最终会生成classes.dex、classes1.dex等多个dex文件，会一起打包到APK中。有多个dex时，类会包含在那个dex文件是随机的，据了解是有方法可以控制的。
+
+这样分包的问题似乎就已经解决了。实际问题只解决了一半。前面说过，在安装APK时，会对APK包中dex文件生成缓存。如果APK中有多个dex文件呢？在5.0以下的系统中，只会对classes.dex文件生成缓存，其他的classes1.dex等则不会生成缓存。如果这种场景不处理，就会导致在classes1.dex等dex文件中的类加载不到。
+
+为了解决这个问题，google给出support包：android.support.multidex.MultiDex。 在APP初始化回调中通过调用        MultiDex.install(this)来安装除classes.dex外的dex文件，就是对这些dex文件在程序运行时，再生成缓存，这在一定程度上影响了APP的启动速度。
 
 ## 分包的处理与ClassLoader？
 
