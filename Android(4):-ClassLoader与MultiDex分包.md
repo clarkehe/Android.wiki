@@ -140,7 +140,18 @@ optimizedDirectory会创建一个DexPathList。
         return result.getPath();
     }
 ```
-看源码，当optimizedDirectory为空时，则直接创建一个DexFile；不为空，则加载DexFile，并在optimizedDirectory目录生成DEX文件的缓存。原来在安装APK或我们手动加载DEX文件时，系统会对DEX文件进行处理(dexopt)，生成一个相应的缓存文件。加载class时，是从缓存文件中加载的。生成缓存的过程相对耗时。
+看源码，当optimizedDirectory为空时，则直接创建一个DexFile；不为空，则加载DexFile，并在optimizedDirectory目录生成DEX文件的缓存。       
+原来在安装APK或我们手动加载DEX文件时，系统会对DEX文件进行处理(dexopt)，生成一个相应的缓存文件。加载class时，是从缓存文件中加载的。生成缓存的过程相对耗时。       
+安装APK时，apk文件会原样copy到/data/app/包名目录，apk包中的dex文件，会在data/dalvik-cache目录生成缓存。
+```
+root@hammerhead:/data/app/com.xxx.xxx-3 # ls
+base.apk
+lib
+```
+```
+root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"                 
+-rw-r--r-- system   all_a157 23200176 2016-06-02 18:18 data@app@com.xxx.xxx-3@base.apk@classes.dex
+```
 
 什么是分包及其问题？
 分包的处理与ClassLoader？
