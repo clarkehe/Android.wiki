@@ -176,3 +176,8 @@ root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"
 ## 4. 分包处理与ClassLoader？
 
 ## 5. 自定义ClassLoader。
+
+
+参考资料：
+[Android动态加载基础 ClassLoader工作机制](https://segmentfault.com/a/1190000004062880)           
+[android 安装目录介绍](http://blog.csdn.net/qq_23547831/article/details/47659301)
