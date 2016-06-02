@@ -1,5 +1,6 @@
 ## 1. 什么是ClassLoader?                
-ClassLoader是虚拟机用来加载要执行的类。虚拟机在运行JAR或DEX中的代码时，可能会遇到未加载的类（一个类的相关代码只有从DEX文件加载到虚拟机才能执行），这时就需要ClassLoader来加载。在我们平时开发过程似乎是没有感受到ClassLoader的存在，其实它是无处不在的。每一个类都会有一个加载它的ClassLoader，看下面的代码：
+ClassLoader是虚拟机用来加载要执行的类。虚拟机在运行jar或dex中的代码时，可能会遇到未加载的类（一个类的相关代码只有从dex文件加载到虚拟机才能执行），这时就需要ClassLoader来加载。            
+在我们平时开发过程似乎是没有感受到ClassLoader的存在，其实它是无处不在的。每一个类都会有一个加载它的ClassLoader，看下面的代码：
 
 ```
     @Override
@@ -43,13 +44,14 @@ ClassLoader是虚拟机用来加载要执行的类。虚拟机在运行JAR或DEX
 
 ## 2. Android下ClassLoader的实现
 Android实现了一整套的ClassLoader机制，除了上面提到的PathClassLoader，还有其他的ClassLoader实现。不同ClassLoader又有什么区别？
+
 ![class loader](https://github.com/clarkehe/work/blob/master/doc/classloader.png)      
 
 除了系统的BootClassLoader，我们用到的主是要DexClassLoader和PathClassLoader。他们都是从BaseCassLoder继承，在功能与使用上会有一点区别：        
 * DexClassLoader可以加载jar/apk/dex，可以从SD卡中加载未安装的apk；      
 * PathClassLoader只能加载系统中已经安装过的apk；   
    
-我们安装到手机中APK包中的dex文件，都是通过PathClassLoader来加载的。安装与未安装在实现上有什么区别呢？
+我们安装到手机中apk包中的dex文件，都是通过PathClassLoader来加载的。安装与未安装在实现上有什么区别呢？
 ```
 // DexClassLoader.java
 public class DexClassLoader extends BaseDexClassLoader {
@@ -169,7 +171,7 @@ root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"
 
 这样分包的问题似乎就已经解决了。实际问题只解决了一半。前面说过，在安装apk时，会对apk包中dex文件生成缓存。如果apk中有多个dex文件呢？在5.0以下的系统中，只会对classes.dex文件生成缓存，其他的classes1.dex等则不会生成缓存。如果这种场景不处理，就会导致在classes1.dex等dex文件中的类加载不到。
 
-为了解决这个问题，google给出support包：android.support.multidex.MultiDex。 在APP初始化回调中通过调用        MultiDex.install(this)来安装除classes.dex外的dex文件，就是对这些dex文件在程序运行时，再生成缓存，这在一定程度上影响了APP的启动速度。
+为了解决这个问题，google给出support包：android.support.multidex.MultiDex。 在app启动初始化回调中通过调用        MultiDex.install(this)来安装除classes.dex外的dex文件，就是对这些dex文件在程序运行时，再生成缓存。这也在一定程度上影响了APP的启动速度。
 
 ## 4. 分包处理与ClassLoader？
 
