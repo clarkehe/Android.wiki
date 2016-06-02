@@ -171,13 +171,13 @@ root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"
 
 这样分包的问题似乎就已经解决了。实际问题只解决了一半。前面说过，在安装apk时，会对apk包中dex文件生成缓存。如果apk中有多个dex文件呢？在5.0以下的系统中，只会对classes.dex文件生成缓存，其他的classes1.dex等则不会生成缓存。如果这种场景不处理，就会导致在classes1.dex等dex文件中的类加载不到。
 
-为了解决这个问题，google给出support包：android.support.multidex.MultiDex。 在app启动初始化回调中通过调用        MultiDex.install(this)来安装除classes.dex外的dex文件，就是对这些dex文件在程序运行时，再生成缓存。这也在一定程度上影响了APP的启动速度。
+为了解决这个问题，google给出support包：android.support.multidex.MultiDex。 在app启动初始化回调中通过调用        MultiDex.install(this)来安装除classes.dex外的dex文件，就是对这些dex文件在程序运行时，再生成缓存。这也在一定程度上影响了app的启动速度。
 
 ## 4. 分包处理与ClassLoader？
 
 ## 5. 自定义ClassLoader。
 
 
-参考资料：
+参考资料：        
 [Android动态加载基础 ClassLoader工作机制](https://segmentfault.com/a/1190000004062880)           
 [android 安装目录介绍](http://blog.csdn.net/qq_23547831/article/details/47659301)
