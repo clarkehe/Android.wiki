@@ -45,9 +45,10 @@ ClassLoader是虚拟机用来加载要执行的类。虚拟机在运行JAR或DEX
 Android实现了一整套的ClassLoader机制，除了上面提到的PathClassLoader，还有其他的ClassLoader实现。不同ClassLoader又有什么区别？
 ![class loader](https://github.com/clarkehe/work/blob/master/doc/classloader.png)      
 
-除了系统的BootClassLoader，我们用到的主是要DexClassLoader和PathClassLoader。他们都是从BaseCassLoder继承，在功能与使用上会有一点区别：
-DexClassLoader可以加载jar/apk/dex，可以从SD卡中加载未安装的apk；     
-PathClassLoader只能加载系统中已经安装过的apk；      
+除了系统的BootClassLoader，我们用到的主是要DexClassLoader和PathClassLoader。他们都是从BaseCassLoder继承，在功能与使用上会有一点区别：        
+* DexClassLoader可以加载jar/apk/dex，可以从SD卡中加载未安装的apk；      
+* PathClassLoader只能加载系统中已经安装过的apk；   
+   
 我们安装到手机中APK包中的dex文件，都是通过PathClassLoader来加载的。安装与未安装在实现上有什么区别呢？
 ```
 // DexClassLoader.java
