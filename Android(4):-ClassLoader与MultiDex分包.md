@@ -1,4 +1,4 @@
-## 1. 什么是ClassLoader?                
+## 1. 什么是ClassLoader                
 ClassLoader是虚拟机用来加载要执行的类。虚拟机在运行jar或dex中的代码时，可能会遇到未加载的类（一个类的相关代码只有从dex文件加载到虚拟机才能执行），这时就需要ClassLoader来加载。            
 在我们平时开发过程似乎是没有感受到ClassLoader的存在，其实它是无处不在的。每一个类都会有一个加载它的ClassLoader，看下面的代码：
 
@@ -159,7 +159,7 @@ root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"
 ```
 **归纳成一句话： 加载已安装apk中的dex文件，用PathClassLoader, 其他它用DexClassLoder。**
 
-## 3. 分包问题及解决？
+## 3. 分包问题及解决
 分包本质问题是dex文件中的方法数据不能超过65535，这是dex文件在设计上的缺陷。当在编译生成dex文件时，如果方法数超过了65535会编译失败。
 ```
       Error Code:2
@@ -176,9 +176,9 @@ root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"
 ## 4. 分包处理与ClassLoader？
 上面说过google为分包处理提供了support包。但具体实现原理是怎样的呢？还是和classLoader有关：通过反射修改PathClassLoader中DexPathList信息，将classes1.dex等的路径加到DexPathList中。我们打印有分包app中一个Activity的ClassLoader的信息，就可以直观看到。
 
-## 5. ClassLoader的机制。
+## 5. ClassLoader的机制       
 
-## 6. 自定义ClassLoader。
+## 6. 自定义ClassLoader      
 
 参考资料：        
 [Android动态加载基础 ClassLoader工作机制](https://segmentfault.com/a/1190000004062880)           
