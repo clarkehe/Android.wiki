@@ -183,10 +183,26 @@ classLoader 2 : java.lang.BootClassLoader@4159efd0
 通过查看MultiDex的源码，分析大概处理过程如下：         
 * 在app的data目录下，建立文件夹./code_cache/secondary-dexes。          
 * 遍历apk包中的classes1.dex、classes2.dex把它们导出来，并打包成一个zip文件，文件名格式如下：com.xxx.xxx-1.apk.classes2.zip。         
-* 将打包生成的zip文件的全路径，通过反射的方式添加到当前PathClassLoader的DexPathList中。        
+* 将打包生成的zip文件的全路径，通过反射的方式添加到当前PathClassLoader@DexPathList@dexElements中。        
 * 在添加DexPath时，zip文件会被加载，经历dexopt处理生成缓存。        
 * 这样classLoader在加载类时，通过遍历DexPathList，就能找到所有的dex文件。        
+```
+    private static final class V14 {
+        private V14() {
+        }
 
+        private static void install(ClassLoader loader, List<File> additionalClassPathEntries, File optimizedDirectory) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, InvocationTargetException, NoSuchMethodException {
+            Field pathListField = MultiDex.findField(loader, "pathList");
+            Object dexPathList = pathListField.get(loader);
+            MultiDex.expandFieldArray(dexPathList, "dexElements", makeDexElements(dexPathList, new ArrayList(additionalClassPathEntries), optimizedDirectory));
+        }
+
+        private static Object[] makeDexElements(Object dexPathList, ArrayList<File> files, File optimizedDirectory) throws IllegalAccessException, InvocationTargetException, NoSuchMethodException {
+            Method makeDexElements = MultiDex.findMethod(dexPathList, "makeDexElements", new Class[]{ArrayList.class, File.class});
+            return (Object[])((Object[])makeDexElements.invoke(dexPathList, new Object[]{files, optimizedDirectory}));
+        }
+    }
+```
 ## 5. ClassLoader的机制       
 
 ## 6. 自定义ClassLoader      
