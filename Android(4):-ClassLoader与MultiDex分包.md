@@ -149,23 +149,22 @@ optimizedDirectory会用于创建一个DexPathList。
 
 安装apk时，apk文件会原样copy到/data/app/包名目录；apk包中的dex文件，会在data/dalvik-cache目录生成缓存：
 ```
-root@hammerhead:/data/app/com.xxx.xxx-3 # ls
-base.apk
-lib
+root@hammerhead:/data/app/ # ls -al | grep "xxx"  
+-rw-r--r-- system   system   16427213 2016-06-08 20:20 com.xxx.xxx-1.apk
 ```
 ```
-root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"                 
--rw-r--r-- system   all_a157 23200176 2016-06-02 18:18 data@app@com.xxx.xxx-3@base.apk@classes.dex
+root@hammerhead:/data/dalvik-cache/# ls -al | grep "xxx"                 
+-rw-r--r-- system   all_a74  9822872 2016-06-08 20:20 data@app@com.xxx.xxx-1.apk@classes.dex
 ```
 **归纳成一句话： 加载已安装apk中的dex文件，用PathClassLoader, 其他它用DexClassLoder。**
 
 ## 3. 分包问题及解决
 分包本质问题是dex文件中的方法数据不能超过65535，这是dex文件在设计上的缺陷。当在编译生成dex文件时，如果方法数超过了65535会编译失败。
 ```
-      Error Code:2
-      Output:
-      UNEXPECTED TOP-LEVEL EXCEPTION:
-      com.android.dex.DexIndexOverflowException: Cannot merge new index 65620 into a non-jumbo instruction!
+Error Code:2
+Output:
+UNEXPECTED TOP-LEVEL EXCEPTION:
+com.android.dex.DexIndexOverflowException: Cannot merge new index 65620 into a non-jumbo instruction!
 ```
 为了编译通过，要在gradle编译脚本中，打开“multiDexEnabled true”开关。最终会生成classes.dex、classes1.dex等多个dex文件，会一起打包到apk中。有多个dex时，类会包含在那个dex文件是随机的，据了解是有方法可以控制的。
 
@@ -175,6 +174,18 @@ root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"
 
 ## 4. 分包处理与ClassLoader？
 上面说过google为分包处理提供了support包。但具体实现原理是怎样的呢？还是和classLoader有关：通过反射修改PathClassLoader中DexPathList信息，将classes1.dex等的路径加到DexPathList中。我们打印有分包app中一个Activity的ClassLoader的信息，就可以直观看到。
+```
+classLoader 1 : dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/com.xxx.xxx-1.apk", zip file "/data/data/com.xxx.xxx/code_cache/secondary-dexes/com.xxx.xxx-1.apk.classes2.zip"],nativeLibraryDirectories=[/data/app-lib/com.xx-1, /vendor/lib, /system/lib]]]
+classLoader 2 : java.lang.BootClassLoader@4159efd0
+```
+对比之前的的日志，可以发现zip file多了一个，除apk的安装路径外，多了一个"/data/data/com.xxx.xxx/code_cache/secondary-dexes/com.xxx.xxx-1.apk.classes2.zip"。        
+
+通过查看MultiDex的源码，分析大概处理过程如下：
+1. 在app的data目录下，建立文件夹./code_cache/secondary-dexes。       
+2. 遍历apk包中的classes1.dex、classes2.dex把它们导出来，并打包成一个zip文件，文件名格式如下：com.xxx.xxx-1.apk.classes2.zip。         
+3. 将打包生成的zip文件的全路径，通过反射的方式添加到当前PathClassLoader的DexPathList中。      
+4. 在添加DexPath时，zip文件会被加载，经历dexopt处理生成缓存，缓存还是保存在/data/dalvik-cache/目录下。        
+5. 这样classLoader在加载类时，通过遍历DexPathList，就能找到所有的dex文件。
 
 ## 5. ClassLoader的机制       
 
