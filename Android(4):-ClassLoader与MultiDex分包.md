@@ -37,8 +37,8 @@ ClassLoader是虚拟机用来加载要执行的类。虚拟机在运行jar或dex
 ```
 上面代码获取了当前Activity的ClassLoader及其父ClassLoader，运行结果如下：
 ```
-  classLoader 1 : dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/com.sample-1/base.apk"],nativeLibraryDirectories=[/data/app/com.sample-1/lib/arm, /vendor/lib, /system/lib]]]     
-  classLoader 2 : java.lang.BootClassLoader@8090c88
+classLoader 1 : dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/com.sample-1/base.apk"],nativeLibraryDirectories=[/data/app/com.sample-1/lib/arm, /vendor/lib, /system/lib]]]     
+classLoader 2 : java.lang.BootClassLoader@8090c88
 ```
 从例子我们可以知道，每一个类都有一个PathClassLoader和一个BootClassLoader，这两个类都是系统在运行APP时，自动帮助我们创建的。PathClassLoader有两个关键的属性：DexPathList和nativeLibraryDirectories。DexPathList保存了class文件的加载路径，一般都是从安装的APK文件中加载；nativeLibraryDirectories保存了so文件的加载路径。
 
@@ -174,9 +174,11 @@ root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"
 为了解决这个问题，google给出support包：android.support.multidex.MultiDex。 在app启动初始化回调中通过调用        MultiDex.install(this)来安装除classes.dex外的dex文件，就是对这些dex文件在程序运行时，再生成缓存。这也在一定程度上影响了app的启动速度。
 
 ## 4. 分包处理与ClassLoader？
+上面说过google为分包处理提示了support包。但具体实现原理是怎样的呢？还是和classLoader有关，通过反射修改PathClassLoader中DexPathList信息，将classes1.dex等的路径加到DexPathList中。我们打印有分包app中一个Activity的ClassLoader的信息，就可以直观看到。
 
-## 5. 自定义ClassLoader。
+## 5. ClassLoader的机制。
 
+## 6. 自定义ClassLoader。
 
 参考资料：        
 [Android动态加载基础 ClassLoader工作机制](https://segmentfault.com/a/1190000004062880)           
