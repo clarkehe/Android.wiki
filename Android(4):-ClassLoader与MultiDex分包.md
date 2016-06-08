@@ -37,8 +37,8 @@ ClassLoader是虚拟机用来加载要执行的类。虚拟机在运行jar或dex
 ```
 上面代码获取了当前Activity的ClassLoader及其父ClassLoader，运行结果如下：
 ```
-classLoader 1 : dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/com.sample-1/base.apk"],nativeLibraryDirectories=[/data/app/com.sample-1/lib/arm, /vendor/lib, /system/lib]]]     
-classLoader 2 : java.lang.BootClassLoader@8090c88
+classLoader 1 : dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/com.sample-2.apk"],nativeLibraryDirectories=[/data/app-lib/com.sample-2, /vendor/lib, /system/lib]]]       
+classLoader 2 : java.lang.BootClassLoader@8090c88         
 ```
 从例子我们可以知道，每一个类都有一个PathClassLoader和一个BootClassLoader，这两个类都是系统在运行APP时，自动帮助我们创建的。PathClassLoader有两个关键的属性：DexPathList和nativeLibraryDirectories。DexPathList保存了class文件的加载路径，一般都是从安装的APK文件中加载；nativeLibraryDirectories保存了so文件的加载路径。
 
@@ -178,14 +178,14 @@ com.android.dex.DexIndexOverflowException: Cannot merge new index 65620 into a n
 classLoader 1 : dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/com.xxx.xxx-1.apk", zip file "/data/data/com.xxx.xxx/code_cache/secondary-dexes/com.xxx.xxx-1.apk.classes2.zip"],nativeLibraryDirectories=[/data/app-lib/com.xx-1, /vendor/lib, /system/lib]]]
 classLoader 2 : java.lang.BootClassLoader@4159efd0
 ```
-对比之前的的日志，可以发现zip file多了一个，除apk的安装路径外，多了一个"/data/data/com.xxx.xxx/code_cache/secondary-dexes/com.xxx.xxx-1.apk.classes2.zip"。        
+对比之前的的日志，可以发现zip file多了一个，除apk的安装路径外，多了一个"/data/data/com.xxx.xxx/code_cache/secondary-dexes/com.xxx.xxx-1.apk.classes2.zip"。         
 
-通过查看MultiDex的源码，分析大概处理过程如下：
-1. 在app的data目录下，建立文件夹./code_cache/secondary-dexes。       
-2. 遍历apk包中的classes1.dex、classes2.dex把它们导出来，并打包成一个zip文件，文件名格式如下：com.xxx.xxx-1.apk.classes2.zip。         
-3. 将打包生成的zip文件的全路径，通过反射的方式添加到当前PathClassLoader的DexPathList中。      
-4. 在添加DexPath时，zip文件会被加载，经历dexopt处理生成缓存，缓存还是保存在/data/dalvik-cache/目录下。        
-5. 这样classLoader在加载类时，通过遍历DexPathList，就能找到所有的dex文件。
+通过查看MultiDex的源码，分析大概处理过程如下：         
+* 在app的data目录下，建立文件夹./code_cache/secondary-dexes。          
+* 遍历apk包中的classes1.dex、classes2.dex把它们导出来，并打包成一个zip文件，文件名格式如下：com.xxx.xxx-1.apk.classes2.zip。         
+* 将打包生成的zip文件的全路径，通过反射的方式添加到当前PathClassLoader的DexPathList中。        
+* 在添加DexPath时，zip文件会被加载，经历dexopt处理生成缓存。        
+* 这样classLoader在加载类时，通过遍历DexPathList，就能找到所有的dex文件。        
 
 ## 5. ClassLoader的机制       
 
