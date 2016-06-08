@@ -174,7 +174,7 @@ root@hammerhead:/data/dalvik-cache/arm # ls -al | grep "xxx"
 为了解决这个问题，google给出support包：android.support.multidex.MultiDex。 在app启动初始化回调中通过调用        MultiDex.install(this)来安装除classes.dex外的dex文件，就是对这些dex文件在程序运行时，再生成缓存。这也在一定程度上影响了app的启动速度。
 
 ## 4. 分包处理与ClassLoader？
-上面说过google为分包处理提示了support包。但具体实现原理是怎样的呢？还是和classLoader有关，通过反射修改PathClassLoader中DexPathList信息，将classes1.dex等的路径加到DexPathList中。我们打印有分包app中一个Activity的ClassLoader的信息，就可以直观看到。
+上面说过google为分包处理提供了support包。但具体实现原理是怎样的呢？还是和classLoader有关：通过反射修改PathClassLoader中DexPathList信息，将classes1.dex等的路径加到DexPathList中。我们打印有分包app中一个Activity的ClassLoader的信息，就可以直观看到。
 
 ## 5. ClassLoader的机制。
 
