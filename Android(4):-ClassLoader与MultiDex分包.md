@@ -209,7 +209,7 @@ root@msm8226:/data/data/com.xxx.xxx/code_cache/secondary-dexes # ls -al
 -rw------- u0_a83   u0_a83     573047 2014-01-05 03:12 com.xxx.xxx-1.apk.classes2.zip
 ```
 ## 5. ClassLoader的机制       
-ClassLoader的核心工作机制体现在其公开方法上:loadClass。先看下loadClass的源码。
+ClassLoader的核心工作机制体现在其公开方法上:loadClass。先看下loadClass的[源码](http://androidxref.com/4.4.4_r1/xref/libcore/libdvm/src/main/java/java/lang/ClassLoader.java#486)。
 ```
     /**
      * Loads the class with the specified name, optionally linking it after
@@ -262,6 +262,36 @@ ClassLoader的核心工作机制体现在其公开方法上:loadClass。先看�
 
 这样做有个明显的特点，如果一个类被位于树根的ClassLoader加载过，那么在以后整个系统的生命周期内，这个类永远不会被重新加载。      
  
+如果类没有被加载过，父classLoader也没有，则要从当前classLoader中加载，就会调用[findClass](http://androidxref.com/4.4.4_r1/xref/libcore/dalvik/src/main/java/dalvik/system/BaseDexClassLoader.java#52)方法:          
+```
+@Override
+    protected Class<?> findClass(String name) throws ClassNotFoundException {
+        Class clazz = pathList.findClass(name);
+        if (clazz == null) {
+            throw new ClassNotFoundException(name);
+        }
+        return clazz;
+    }
+```
+会调用DexPathList中的[findClass](http://androidxref.com/4.4.4_r1/xref/libcore/dalvik/src/main/java/dalvik/system/DexPathList.java#317)方法:
+```
+    public Class findClass(String name) {
+        for (Element element : dexElements) {
+            DexFile dex = element.dexFile;
+            if (dex != null) {
+                Class clazz = dex.loadClassBinaryName(name, definingContext);
+                if (clazz != null) {
+                    return clazz;
+                }
+            }
+        }
+        return null;
+    }
+```
+遍历所有的DexFile，直到找到类为止。最终解析Dex文件，加载类，都是VM在Native层完成的。          
+
+曾经想过一个问题，类加载的越多，是不是占用的内存也会，能不能把加载的类动态卸载掉。现在看，没有卸载类的接口，或许VM内部已经做了相关优化。
+   
 ## 6. 自定义ClassLoader      
 
 参考资料：        
