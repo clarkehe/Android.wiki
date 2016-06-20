@@ -184,7 +184,7 @@ classLoader 2 : java.lang.BootClassLoader@4159efd0
 * 在app的data目录下，建立文件夹./code_cache/secondary-dexes。          
 * 遍历apk包中的classes1.dex、classes2.dex把它们导出来，并打包成一个zip文件，文件名格式如下：com.xxx.xxx-1.apk.classes2.zip。         
 * 将打包生成的zip文件的全路径，通过反射的方式添加到当前PathClassLoader@DexPathList@dexElements中。        
-* 在添加DexPath时，zip文件会被加载，经历dexopt处理生成缓存。        
+* 在添加DexPath时，zip文件会被加载，经历dexopt处理生成缓存，缓存目录也是./code_cache/secondary-dexes。        
 * 这样classLoader在加载类时，通过遍历DexPathList，就能找到所有的dex文件。        
 ```
     private static final class V14 {
@@ -202,6 +202,11 @@ classLoader 2 : java.lang.BootClassLoader@4159efd0
             return (Object[])((Object[])makeDexElements.invoke(dexPathList, new Object[]{files, optimizedDirectory}));
         }
     }
+```
+```
+root@msm8226:/data/data/com.xxx.xxx/code_cache/secondary-dexes # ls -al                                                                        
+-rw-r--r-- u0_a83   u0_a83    1462880 2014-01-05 03:12 com.xxx.xxx-1.apk.classes2.dex
+-rw------- u0_a83   u0_a83     573047 2014-01-05 03:12 com.xxx.xxx-1.apk.classes2.zip
 ```
 ## 5. ClassLoader的机制       
 
