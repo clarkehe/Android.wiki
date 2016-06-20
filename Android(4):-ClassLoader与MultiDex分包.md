@@ -143,7 +143,7 @@ optimizedDirectory会用于创建一个DexPathList。
         return result.getPath();
     }
 ```
-看源码，当optimizedDirectory为空时，则直接创建一个DexFile；不为空，则加载DexFile，并在optimizedDirectory目录生成DEX文件的缓存。      
+看[源码](http://androidxref.com/4.4.4_r1/xref/libcore/dalvik/src/main/java/dalvik/system/DexPathList.java#206)，当optimizedDirectory为空时，则直接创建一个DexFile；不为空，则加载DexFile，并在optimizedDirectory目录生成DEX文件的缓存。      
   
 原来在安装apk或手动加载dex文件时，系统会对dex文件进行处理(dexopt)，生成一个相应的缓存文件。加载class时，是从缓存文件中加载的。生成缓存的过程相对耗时。生成的缓存文件也比原dex文件要在。        
 
