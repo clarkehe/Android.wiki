@@ -172,7 +172,7 @@ com.android.dex.DexIndexOverflowException: Cannot merge new index 65620 into a n
 
 为了解决这个问题，google给出support包：android.support.multidex.MultiDex。 在app启动初始化回调中通过调用        MultiDex.install(this)来安装除classes.dex外的dex文件，就是对这些dex文件在程序运行时，再生成缓存。这也在一定程度上影响了app的启动速度。
 
-## 4. 分包处理与ClassLoader？
+## 4. 分包与ClassLoader
 上面说过google为分包处理提供了support包。但具体实现原理是怎样的呢？还是和classLoader有关：通过反射修改PathClassLoader中DexPathList信息，将classes1.dex等的路径加到DexPathList中。我们打印有分包app中一个Activity的ClassLoader的信息，就可以直观看到。
 ```
 classLoader 1 : dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/com.xxx.xxx-1.apk", zip file "/data/data/com.xxx.xxx/code_cache/secondary-dexes/com.xxx.xxx-1.apk.classes2.zip"],nativeLibraryDirectories=[/data/app-lib/com.xx-1, /vendor/lib, /system/lib]]]
