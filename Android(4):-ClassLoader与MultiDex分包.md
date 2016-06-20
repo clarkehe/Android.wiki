@@ -209,7 +209,59 @@ root@msm8226:/data/data/com.xxx.xxx/code_cache/secondary-dexes # ls -al
 -rw------- u0_a83   u0_a83     573047 2014-01-05 03:12 com.xxx.xxx-1.apk.classes2.zip
 ```
 ## 5. ClassLoader的机制       
+ClassLoader的核心工作机制体现在其公开方法上:loadClass。先看下loadClass的源码。
+```
+    /**
+     * Loads the class with the specified name, optionally linking it after
+     * loading. The following steps are performed:
+     * <ol>
+     * <li> Call {@link #findLoadedClass(String)} to determine if the requested
+     * class has already been loaded.</li>
+     * <li>If the class has not yet been loaded: Invoke this method on the
+     * parent class loader.</li>
+     * <li>If the class has still not been loaded: Call
+     * {@link #findClass(String)} to find the class.</li>
+     * </ol>
+     * <p>
+     * <strong>Note:</strong> In the Android reference implementation, the
+     * {@code resolve} parameter is ignored; classes are never linked.
+     * </p>
+     *
+     * @return the {@code Class} object.
+     * @param className
+     *            the name of the class to look for.
+     * @param resolve
+     *            Indicates if the class should be resolved after loading. This
+     *            parameter is ignored on the Android reference implementation;
+     *            classes are not resolved.
+     * @throws ClassNotFoundException
+     *             if the class can not be found.
+     */
+    protected Class<?> loadClass(String className, boolean resolve) throws ClassNotFoundException {
+        Class<?> clazz = findLoadedClass(className);
 
+        if (clazz == null) {
+            try {
+                clazz = parent.loadClass(className, false);
+            } catch (ClassNotFoundException e) {
+                // Don't want to see this.
+            }
+
+            if (clazz == null) {
+                clazz = findClass(className);
+            }
+        }
+
+        return clazz;
+    }
+```
+从源码中我们也可以看出，loadClass方法在加载一个类的实例的时候:        
+* 会先查询当前ClassLoader实例是否加载过此类，有就返回；       
+* 如果没有。查询Parent是否已经加载过此类，如果已经加载过，就直接返回Parent加载的类；       
+* 如果继承路线上的ClassLoader都没有加载，才由Child执行类的加载工作；          
+
+这样做有个明显的特点，如果一个类被位于树根的ClassLoader加载过，那么在以后整个系统的生命周期内，这个类永远不会被重新加载。      
+ 
 ## 6. 自定义ClassLoader      
 
 参考资料：        
