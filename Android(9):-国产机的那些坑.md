@@ -9,7 +9,7 @@
 查询了Linux进程状态管理的相关资料，S与T代表的进程的不同状态。
 
  S    Interruptible sleep (waiting for an event to complete)         
- T    Stopped, either by a job control signal or because it is being traced.
+ T    Stopped, either by a job control signal or because it is being traced.           
 参考资料：[Linux 进程状态 说明](http://blog.csdn.net/tianlesoftware/article/details/6457487)
 
 状态T，除了因为进程被调试，还有个原因，是被强制挂起。这里服务进程为什么会被强制挂起呢？经过分析，发现是开启了Oppo手机的省电模式，就会出现这个问题，关了省电模块就正常了。 
@@ -18,7 +18,7 @@
 
 既然进程可能被强制挂起，也能被恢复。在有Root权限的情况，我们可写一个Native的程序对服务进程的状态进程检查，发现被挂起了，可进行恢复。恢复的方式也简单，调用一个系统命令就可以了：       
 
-kill -CONT [pid]
+kill -CONT [pid]         
 参考资料：[How to suspend and bring a background process to foreground](http://unix.stackexchange.com/questions/45025/how-to-suspend-and-bring-a-background-process-to-foreground)
 
 将服务进程强制恢复后，服务进程中的线程就开始执行了，开始有日志输出。
