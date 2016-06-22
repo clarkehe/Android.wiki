@@ -23,6 +23,8 @@ kill -CONT [pid]
 
 参考资料：[How to suspend and bring a background process to foreground](http://unix.stackexchange.com/questions/45025/how-to-suspend-and-bring-a-background-process-to-foreground)
 
+将服务进程强制恢复后，服务进程中的线程就开始执行了，开始有日志输出。
+
 微信也是多进程的App(参考:[微信Android客户端后台保活经验分享](http://www.infoq.com/cn/articles/wechat-android-background-keep-alive))，为了防止微信的CoreService(push)进程也被挂起而收不到消息，oppo手机默认对微信加了白名单。
 
 ### 小米手机收不到静态广播
