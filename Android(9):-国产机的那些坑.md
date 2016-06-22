@@ -12,7 +12,7 @@
  T    Stopped, either by a job control signal or because it is being traced.           
 参考资料：[Linux 进程状态 说明](http://blog.csdn.net/tianlesoftware/article/details/6457487)
 
-状态T，除了因为进程被调试，还有个原因，是被强制挂起。这里服务进程为什么会被强制挂起呢？经过分析，发现是开启了Oppo手机的省电模式，就会出现这个问题，关了省电模块就正常了。 
+状态T，除了因为进程被调试，还有个原因，是被强制挂起。这里服务进程为什么会被强制挂起呢？经过分析，发现是开启了Oppo手机的省电模式，就会出现这个问题，关了省电模式就正常了。 
 
 看来Oppo手机省电模式其中的一策略就是将非活动App的相关进程挂起，不抢占CPU时间片。                 
 
