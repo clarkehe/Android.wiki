@@ -1,6 +1,6 @@
 从PC转到了Android移动开发，之前的开发经验有些还是可能通用的，但移动开发也有一些自己的特点。从技术、产品的角度，大概有以下几点：
 
-1. Binder机制。Binder是整个Android系统的基石。Binder不是什么新技术，但第一次得到广泛运用是在Android上。不仅要了解Binder的技术原理，更要理解Binder后设计思想。Android更加（不能说彻底）淡化进程的概念，就与Binder有关。
+1. Binder机制。Binder是整个Android系统的基石。Binder不是什么新技术，但第一次得到广泛运用是在Android上。不仅要了解Binder的技术原理，更要理解Binder后面的设计思想。Android更加（不能说彻底）淡化进程的概念，就与Binder有关。
 
 2. Low-Memory-Killer机制。现在Android内存虽然也有几G了，但Android系统没有虚拟内存，App进程可能会被回收。
 
