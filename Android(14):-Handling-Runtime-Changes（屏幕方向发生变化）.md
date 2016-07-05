@@ -1,0 +1,1 @@
+https://developer.android.com/guide/topics/resources/runtime-changes.html#HandlingTheChange
