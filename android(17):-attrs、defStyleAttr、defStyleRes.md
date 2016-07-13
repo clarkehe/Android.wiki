@@ -78,7 +78,7 @@
 ```
 看View构造函数的大段注释，可以大概明白：attrs、defStyleAttr、defStyleRes都是用来确定View的属性（比如宽度、高度、背景等）的值，但使用谁提供的属性值有一定的规则。
 
-先单独说下这3个的单独用法。      
+先说下这3个的单独用法。      
 attrs: AttributeSet属性集。    
 属性：
 
