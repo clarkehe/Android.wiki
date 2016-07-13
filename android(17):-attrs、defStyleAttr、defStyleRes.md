@@ -1,4 +1,4 @@
-标题中的三个字符串，是3个变量。最近使用了ListPopupWindow，需要定义样式，对这3个变量作用进行了深入的了解。首先看下ListPopupWindow的构造函数：
+标题中的3个字符串，是3个变量。最近使用了ListPopupWindow，需要定义样式，对这3个变量作用进行了深入的了解。首先看下ListPopupWindow的构造函数：
 ```
     /**
      * Create a new, empty popup window capable of displaying items from a ListAdapter.
@@ -32,7 +32,7 @@
         mLayoutDirection = TextUtilsCompat.getLayoutDirectionFromLocale(locale);
     }
 ```
-看注释，这3个变量都能控制ListPopupWindow的样式，这三个值是什么关系呢？
+看注释，这3个变量都能控制ListPopupWindow的样式，这3个值是什么关系呢？
 
 我们把问题先放一放，我们来看下View的构造函数，发现也有这3个变量。
 
