@@ -76,16 +76,17 @@
                 attrs, com.android.internal.R.styleable.View, defStyleAttr, defStyleRes);
         ....
 ```
-看View构造函数的大段注释，可以大概明白：attrs、defStyle、defStyleRes都是用来确定View的属性（比如宽度、高度、背景等）的值，但使用谁提供的属性值有一定的规则。
+看View构造函数的大段注释，可以大概明白：attrs、defStyleAttr、defStyleRes都是用来确定View的属性（比如宽度、高度、背景等）的值，但使用谁提供的属性值有一定的规则。
 
-先单独说下这3个的单独用法。
-attrs: AttributeSet属性集。
+先单独说下这3个的单独用法。      
+attrs: AttributeSet属性集。    
+属性：
 
+defStyleAttr: 默认样式属性。Android内置一些默认的样式属性。       
 主题：
 
+defStyleAttr: 默认样式资源。          
 样式：
-
-属性：
 
 
 
