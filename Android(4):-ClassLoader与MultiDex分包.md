@@ -2,7 +2,7 @@
 ClassLoader是虚拟机用来加载要执行的类。虚拟机在运行jar或dex中的代码时，可能会遇到未加载的类（一个类的相关代码只有从dex文件加载到虚拟机才能执行），这时就需要ClassLoader来加载。            
 在我们平时开发过程似乎是没有感受到ClassLoader的存在，其实它是无处不在的。每一个类都会有一个加载它的ClassLoader，看下面的代码：
 
-```
+```java
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -52,7 +52,7 @@ Android实现了一整套的ClassLoader机制，除了上面提到的PathClassLo
 * [PathClassLoader](http://androidxref.com/4.4.4_r1/xref/libcore/dalvik/src/main/java/dalvik/system/PathClassLoader.java#37)只能加载系统中已经安装过的apk；   
    
 我们安装到手机中apk包中的dex文件，都是通过PathClassLoader来加载的。安装与未安装在实现上有什么区别呢？
-```
+```java
 // DexClassLoader.java
 public class DexClassLoader extends BaseDexClassLoader {
     public DexClassLoader(String dexPath, String optimizedDirectory,
@@ -74,7 +74,7 @@ public class PathClassLoader extends BaseDexClassLoader {
 }
 ```
 看源码，DexClassLoader比PathClassLoader多一个optimizedDirectory参数，这个参数有什么用。继续看源吗。
-```
+```java
 public BaseDexClassLoader(String dexPath, File optimizedDirectory,
             String libraryPath, ClassLoader parent) {
         super(parent);
@@ -83,7 +83,7 @@ public BaseDexClassLoader(String dexPath, File optimizedDirectory,
     }
 ```
 optimizedDirectory会用于创建一个DexPathList。
-```
+```java
     public DexPathList(ClassLoader definingContext, String dexPath,
             String libraryPath, File optimizedDirectory) {
         ……
