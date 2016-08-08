@@ -8,7 +8,7 @@
 [Android(7): Crash及ANR上报](https://github.com/clarkehe/work/wiki/Android(7):-Crash%E5%8F%8AANR%E4%B8%8A%E6%8A%A5)         
 [Android(8): 代码质量检查](https://github.com/clarkehe/work/wiki/Android(8):-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E6%A3%80%E6%9F%A5)       
 [Android(9): 国产机的那些坑](https://github.com/clarkehe/work/wiki/Android(9):-oppo-r7%E6%89%8B%E6%9C%BA%E5%9C%A8%E5%BC%80%E5%90%AF%E7%9C%81%E7%94%B5%E6%A8%A1%E5%BC%8F%E6%97%B6%EF%BC%8C%E5%90%8E%E5%8F%B0%E6%9C%8D%E5%8A%A1%E8%BF%9B%E7%A8%8B%E4%BC%9A%E6%8C%82%E8%B5%B7)           
-[Android(10): 进程保活实战](https://github.com/clarkehe/work/wiki/Android(10):-%E8%BF%9B%E7%A8%8B%E4%BF%9D%E6%B4%BB%E5%AE%9E%E6%88%98)
+[Android(10): 进程保活实战](https://github.com/clarkehe/work/wiki/Android(10):-%E8%BF%9B%E7%A8%8B%E4%BF%9D%E6%B4%BB%E5%AE%9E%E6%88%98)              
 [Android(11): 代码混淆](https://github.com/clarkehe/work/wiki/Android(11):-%E4%BB%A3%E7%A0%81%E6%B7%B7%E6%B7%86)            
 [Android(12): APK签名](https://github.com/clarkehe/work/wiki/Android(12):-APK%E7%AD%BE%E5%90%8D)      
 [Android(13): 从PC端开发角度看移动端开发](https://github.com/clarkehe/work/wiki/Android(13):-%E4%BB%8EPC%E7%AB%AF%E5%BC%80%E5%8F%91%E8%A7%92%E5%BA%A6%E7%9C%8B%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%BC%80%E5%8F%91)      
@@ -45,7 +45,9 @@
 [杂谈(3): 自省沟通](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(3):-%E8%87%AA%E7%9C%81%E6%B2%9F%E9%80%9A)          
 [杂谈(4): 这个Bug改不改？](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(4):-%E8%BF%99%E4%B8%AABug%E6%94%B9%E4%B8%8D%E6%94%B9%EF%BC%9F)             
 [杂谈(5): 工作沟通要带有目的](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(5):-%E5%B7%A5%E4%BD%9C%E6%B2%9F%E9%80%9A%E8%A6%81%E5%B8%A6%E6%9C%89%E7%9B%AE%E7%9A%84)        
-[杂谈(6): 目标沟通，SMART原则](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(6):-%E7%9B%AE%E6%A0%87%E6%B2%9F%E9%80%9A%EF%BC%8CSMART%E5%8E%9F%E5%88%99)
+[杂谈(6): 目标沟通，SMART原则](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(6):-%E7%9B%AE%E6%A0%87%E6%B2%9F%E9%80%9A%EF%BC%8CSMART%E5%8E%9F%E5%88%99)           
+[杂谈(7): 《情商》读后感之一](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(7):-%E3%80%8A%E6%83%85%E5%95%86%E3%80%8B%E8%AF%BB%E5%90%8E%E6%84%9F%E4%B9%8B%E4%B8%80)                     
+[杂谈(8): 修心，让自己安静下来](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(8):-%E4%BF%AE%E5%BF%83%EF%BC%8C%E8%AE%A9%E8%87%AA%E5%B7%B1%E5%AE%89%E9%9D%99%E4%B8%8B%E6%9D%A5)
 
 ### 面试
 [面试(1): 知乎上的经验（汤涛）](https://github.com/clarkehe/work/wiki/%E9%9D%A2%E8%AF%95(1):-%E7%9F%A5%E4%B9%8E%E4%B8%8A%E7%9A%84%E7%BB%8F%E9%AA%8C%EF%BC%88%E6%B1%A4%E6%B6%9B%EF%BC%89)          
