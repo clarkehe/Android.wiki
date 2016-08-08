@@ -9,6 +9,14 @@
 [Android(8): 代码质量检查](https://github.com/clarkehe/work/wiki/Android(8):-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E6%A3%80%E6%9F%A5)       
 [Android(9): 国产机的那些坑](https://github.com/clarkehe/work/wiki/Android(9):-oppo-r7%E6%89%8B%E6%9C%BA%E5%9C%A8%E5%BC%80%E5%90%AF%E7%9C%81%E7%94%B5%E6%A8%A1%E5%BC%8F%E6%97%B6%EF%BC%8C%E5%90%8E%E5%8F%B0%E6%9C%8D%E5%8A%A1%E8%BF%9B%E7%A8%8B%E4%BC%9A%E6%8C%82%E8%B5%B7)           
 [Android(10): 进程保活实战](https://github.com/clarkehe/work/wiki/Android(10):-%E8%BF%9B%E7%A8%8B%E4%BF%9D%E6%B4%BB%E5%AE%9E%E6%88%98)
+[Android(11): 代码混淆](https://github.com/clarkehe/work/wiki/Android(11):-%E4%BB%A3%E7%A0%81%E6%B7%B7%E6%B7%86)            
+[Android(12): APK签名](https://github.com/clarkehe/work/wiki/Android(12):-APK%E7%AD%BE%E5%90%8D)      
+[Android(13): 从PC端开发角度看移动端开发](https://github.com/clarkehe/work/wiki/Android(13):-%E4%BB%8EPC%E7%AB%AF%E5%BC%80%E5%8F%91%E8%A7%92%E5%BA%A6%E7%9C%8B%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%BC%80%E5%8F%91)      
+[Android(14): Dialog、AlertDialog、PopupWindow、DialogFragment](https://github.com/clarkehe/work/wiki/Android(14):-Dialog%E3%80%81AlertDialog%E3%80%81PopupWindow%E3%80%81DialogFragment)                 
+[Android(15): Handling Runtime Changes（屏幕方向发生变化）](https://github.com/clarkehe/work/wiki/Android(15):-Handling-Runtime-Changes%EF%BC%88%E5%B1%8F%E5%B9%95%E6%96%B9%E5%90%91%E5%8F%91%E7%94%9F%E5%8F%98%E5%8C%96%EF%BC%89)             
+[Android(16): AsyncTask、Thread区别](https://github.com/clarkehe/work/wiki/Android(16):-AsyncTask%E3%80%81Thread%E5%8C%BA%E5%88%AB)             
+[android(17): attrs、defStyleAttr、defStyleRes](https://github.com/clarkehe/work/wiki/android(17):-attrs%E3%80%81defStyleAttr%E3%80%81defStyleRes)              
+[android(18): Fragment常见的坑](https://github.com/clarkehe/work/wiki/android(18):-Fragment%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91)                    
 
 ### Android绘制系统
 [Android绘制系统(1): Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)          
