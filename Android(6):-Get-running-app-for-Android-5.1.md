@@ -103,7 +103,7 @@
         return "";
     }
 ```
-```
+```java
    /**
      跳转，让用户打开权限
     */
@@ -129,7 +129,7 @@
 ```
 
 第二个，访问/proc/[pid]/oom_adj文件。android是基于linux的内核，app启动时，会创建一个主进程，进程的名字就是包名。每一个进程，系统会在/proc下创建一个子目录，进程id就是子目录的名称。每一个进程在/proc/[pid]子目录下，会有一些系统文件(文件夹），其中有一个文件叫oom_adj，这个文件记录了进程对应app的优先级。优化级决定系统在资源不足时，进行回收的顺序；oom_adj值越小，优化级越高，越不容易被回收。系统进程对应oom_adj值是负值，app进程对应oom_adj值>=0。根据android系统的规则，当oom_adj为0时，其对应app就是活动app，这个值会根据app的状态实时变化。因此要判断一个app是不是活动进程，根据其包名找到/proc/[pid]文件，然后读取oom_adj文件就好了。关于这个方案，[Github](https://github.com/jaredrummler/AndroidProcesses)上已经有一个开源的实现，可以参考下。
-```
+```shell
 shell@hammerhead:/proc/173 $ ls -al oom_adj
 -rw-r--r-- root     root            0 2016-08-08 18:59 oom_adj
 shell@hammerhead:/proc/173 $ cat oom_adj
