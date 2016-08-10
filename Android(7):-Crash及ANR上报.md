@@ -47,3 +47,6 @@ public class CatchCrash {
 ```
 
 ANR是反应系统流畅度的，ANR的发生一定程度影响了用户的体验。ANR也是需要监控的指标。
+
+
+https://github.com/SalomonBrys/ANR-WatchDog
