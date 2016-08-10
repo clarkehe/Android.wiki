@@ -45,7 +45,22 @@ public class CatchCrash {
 08-10 20:34:53.761 15317-15457/com.sample E/CatchCrash: uncaughtException, thread:Thread-11103, ex:java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.length()' on a null object reference
 08-10 20:34:53.761 15317-15457/com.sample E/CatchCrash: ***-------------
 ```
-根据Java异常的处理逻辑，代码没有catch处理的异常，最后都会由当前线程的默认UncaughtExceptionHandler进行处理。如果我们用try_catch将上面产生的异常的代码包住，则程序就不会输出上面的异常信息了。
+根据Java异常的处理逻辑，代码没有catch处理的异常，最后都会由线程的默认UncaughtExceptionHandler进行处理。如果我们用try_catch将上面产生的异常的代码包住，则程序就不会输出上面的异常信息了。
+
+这个默认的UncaughtExceptionHandler是一个静态变量，应该是进程初始化时设置的，所有线程共享。另外看代码，每个线程还有一个私有的UncaughtExceptionHandler，默认值是null，需要自己进行设置。
+```java
+    /**
+     * Holds the handler for uncaught exceptions in this Thread,
+     * in case there is one.
+     */
+    private UncaughtExceptionHandler uncaughtHandler;
+
+    /**
+     * Holds the default handler for uncaught exceptions, in case there is one.
+     */
+    private static UncaughtExceptionHandler defaultUncaughtHandler;
+```
+如果设置了私有的UncaughtExceptionHandler，静态UncaughtExceptionHandler则不会生效。
 
 经过调试发现，线程默认的异常处理是由一个叫class com.android.internal.os.RuntimeInit$UncaughtHandler【[源码](http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/com/android/internal/os/RuntimeInit.java#63)】的类实现的。它的处理逻辑是首先输出相关的异常信息，弹出一个对话框让用户确认，对话框消失后，结束进程。
 ```java
