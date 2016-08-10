@@ -45,8 +45,48 @@ public class CatchCrash {
 08-10 20:34:53.761 15317-15457/com.sample E/CatchCrash: uncaughtException, thread:Thread-11103, ex:java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.length()' on a null object reference
 08-10 20:34:53.761 15317-15457/com.sample E/CatchCrash: ***-------------
 ```
+根据Java异常的处理逻辑，代码没有catch处理的异常，最后都会由当前线程的默认UncaughtExceptionHandler进行处理。如果我们用try_catch将上面产生的异常的代码包住，则程序就不会输出上面的异常信息了。
+
+经过调试发现，线程默认的异常处理是由一个叫class com.android.internal.os.RuntimeInit$UncaughtHandler【[源码](http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/com/android/internal/os/RuntimeInit.java#63)】的类实现的。它的处理逻辑是首先输出相关的异常信息，弹出一个对话框让用户确认，对话框消失后，结束进程。
+```java
+    private static class UncaughtHandler implements Thread.UncaughtExceptionHandler {
+        public void uncaughtException(Thread t, Throwable e) {
+            try {
+                // Don't re-enter -- avoid infinite loops if crash-reporting crashes.
+                if (mCrashing) return;
+                mCrashing = true;
+
+                if (mApplicationObject == null) {
+                    Slog.e(TAG, "*** FATAL EXCEPTION IN SYSTEM PROCESS: " + t.getName(), e);
+                } else {
+                    StringBuilder message = new StringBuilder();
+                    message.append("FATAL EXCEPTION: ").append(t.getName()).append("\n");
+                    final String processName = ActivityThread.currentProcessName();
+                    if (processName != null) {
+                        message.append("Process: ").append(processName).append(", ");
+                    }
+                    message.append("PID: ").append(Process.myPid());
+                    Slog.e(TAG, message.toString(), e);
+                }
+
+                // Bring up crash dialog, wait for it to be dismissed
+                ActivityManagerNative.getDefault().handleApplicationCrash(
+                        mApplicationObject, new ApplicationErrorReport.CrashInfo(e));
+            } catch (Throwable t2) {
+                try {
+                    Slog.e(TAG, "Error reporting crash", t2);
+                } catch (Throwable t3) {
+                    // Even Slog.e() fails!  Oh well.
+                }
+            } finally {
+                // Try everything to make sure this process goes away.
+                Process.killProcess(Process.myPid());
+                System.exit(10);
+            }
+        }
+    }
+```
 
 ANR是反应系统流畅度的，ANR的发生一定程度影响了用户的体验。ANR也是需要监控的指标。
-
 
 https://github.com/SalomonBrys/ANR-WatchDog
