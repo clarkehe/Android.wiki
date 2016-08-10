@@ -5,7 +5,7 @@
 [Android(4): ClassLoader与MultiDex分包](https://github.com/clarkehe/work/wiki/Android(4):-ClassLoader%E4%B8%8EMultiDex%E5%88%86%E5%8C%85)         
 [Android(5): Set service foreground with notification](https://github.com/clarkehe/work/wiki/Android(5):-Set-service-foreground-with-notification)             
 [Android(6): Get running app for Android 5.1](https://github.com/clarkehe/work/wiki/Android(6):-Get-running-app-for-Android-5.1)        
-[Android(7): Crash及ANR上报](https://github.com/clarkehe/work/wiki/Android(7):-Crash%E5%8F%8AANR%E4%B8%8A%E6%8A%A5)         
+[Android(7): Crash及ANR捕捉上报](https://github.com/clarkehe/work/wiki/Android(7):-Crash%E5%8F%8AANR%E6%8D%95%E6%8D%89%E4%B8%8A%E6%8A%A5)         
 [Android(8): 代码质量检查](https://github.com/clarkehe/work/wiki/Android(8):-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E6%A3%80%E6%9F%A5)       
 [Android(9): 国产机的那些坑](https://github.com/clarkehe/work/wiki/Android(9):-oppo-r7%E6%89%8B%E6%9C%BA%E5%9C%A8%E5%BC%80%E5%90%AF%E7%9C%81%E7%94%B5%E6%A8%A1%E5%BC%8F%E6%97%B6%EF%BC%8C%E5%90%8E%E5%8F%B0%E6%9C%8D%E5%8A%A1%E8%BF%9B%E7%A8%8B%E4%BC%9A%E6%8C%82%E8%B5%B7)           
 [Android(10): 进程保活实战](https://github.com/clarkehe/work/wiki/Android(10):-%E8%BF%9B%E7%A8%8B%E4%BF%9D%E6%B4%BB%E5%AE%9E%E6%88%98)              
