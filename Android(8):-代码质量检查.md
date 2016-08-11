@@ -59,8 +59,9 @@ apply plugin: 'com.droidtitan.lintcleaner'
 跟LintClean一起，我们还加了另一个功能，就是扫描资源目录下的png、jpg等图片资源文件，当发现文件大小超过100KB，会单独列出来，当成文件过大警告。根据项目的实际经验，一般单张图片大小比较少的情况下需要100K。
 
 【参考资料】          
-[FindBugs](http://findbugs.sourceforge.net/index.html)         
+[FindBugs官网](http://findbugs.sourceforge.net/index.html)         
 [Android Studio配置CheckStyle](http://ju.outofmemory.cn/entry/187977)         
-[huawei_CheckStyle](https://gist.github.com/ownwell/c32878440216f1866842)            
+[huawei_CheckStyle](https://gist.github.com/ownwell/c32878440216f1866842)   
+[CheckStyle官网](http://checkstyle.sourceforge.net/checks.html)                     
 [Android Studio资源自动清理工具 - Lint Cleaner Plugin](http://blog.csdn.net/czhpxl007/article/details/50420079)      
 [Github lint-cleaner-plugin](https://github.com/marcoRS/lint-cleaner-plugin)
