@@ -60,6 +60,7 @@ apply plugin: 'com.droidtitan.lintcleaner'
 
 【参考资料】          
 [FindBugs](http://findbugs.sourceforge.net/index.html)         
-[Android Studio配置CheckStyle](http://ju.outofmemory.cn/entry/187977)          
+[Android Studio配置CheckStyle](http://ju.outofmemory.cn/entry/187977)         
+[huawei_CheckStyle](https://gist.github.com/ownwell/c32878440216f1866842)            
 [Android Studio资源自动清理工具 - Lint Cleaner Plugin](http://blog.csdn.net/czhpxl007/article/details/50420079)      
 [Github lint-cleaner-plugin](https://github.com/marcoRS/lint-cleaner-plugin)
