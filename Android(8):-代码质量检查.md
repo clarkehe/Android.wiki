@@ -52,7 +52,6 @@ dependencies {
   classpath 'com.droidtitan:lint-cleaner-plugin:0.3.0'
 }
 
-apply plugin: 'android'
 apply plugin: 'com.droidtitan.lintcleaner'
 ```
 配置好后，执行gradle lintClean，就可进行检查。有时，有些资源可能是resources.getIdentifier的使用的，这样就要加一些白名单。LintClean也提供了加白名单的功能。检查的结果也是由测试人员编写的脚本进行解析，定位到责任人，形成报告并发送邮件。
