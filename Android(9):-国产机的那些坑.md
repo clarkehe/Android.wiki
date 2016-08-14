@@ -47,4 +47,4 @@ W/BroadcastQueueInjector: Unable to launch app com.xx.xx/10095 for broadcast Int
 广播不可靠，于是改为每次全量扫描app，然后比较差异的方法来解决。
  
 ### 小米、OPPO、华为等悬浮窗权限
-小MI手机是最早对悬浮窗进行管理的系统了（当然，这也跟app乱用悬浮窗，组用户造成很大干扰有关）。后来android系统也自带了悬浮窗的管理，但没有开放出来；OPPO、华为等手机，就在android系统基础上加了管理的入口。
+小MI手机是最早对悬浮窗进行管理的系统了（当然，这也跟app滥用悬浮窗，给用户造成很大干扰有关）。后来android系统也自带了悬浮窗的管理，但没有开放出来；OPPO、华为等手机，就在android系统基础上加了管理的入口。
