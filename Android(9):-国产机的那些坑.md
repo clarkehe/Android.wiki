@@ -25,6 +25,26 @@ kill -CONT [pid]
 
 微信也是多进程的App(参考:[微信Android客户端后台保活经验分享](http://www.infoq.com/cn/articles/wechat-android-background-keep-alive))，为了防止微信的CoreService(push)进程也被挂起而收不到消息，oppo手机默认对微信加了白名单。
 
-### 小米手机收不到静态广播
+如果被挂起的进程有UI，如有悬浮窗口，这个UI的刷新也会停止。
 
+### 小米手机收不到静态广播
+在Manifest中注册的静态广播，即使app没有运行，也应该能收到，系统会在收到广播时，启动注册广播的app。    
+
+由于项目需要，需要监听app安装与卸载时的广播，可在小MI手机上app没有运行时，就收不到广播。测试发现，小米手机有一个app自启动的管理功能，如果app没有设置为请允许自启动，在有注册系统广播时，app不会被启动，也就收不到广播了。
+```java
+        <!--监听系统广播，现在只加了应用安装和卸载，其他的也可以加在这个里面-->
+        <receiver android:name=".screen.SystemBroadcastReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED"/>
+                <action android:name="android.intent.action.PACKAGE_REMOVED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
+```
+```
+W/BroadcastQueueInjector: Unable to launch app com.xx.xx/10095 for broadcast Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.ishehui.X1015 flg=0x4000010 (has extras) }: process is not permitted to autostart
+```
+广播不可靠，于是改为每次全量扫描app，然后比较差异的方法来解决。
+ 
 ### 小米、OPPO、华为等悬浮窗权限
+小MI手机是最早对悬浮窗进行管理的系统了（当然，这也跟app乱用悬浮窗，组用户造成很大干扰有关）。后来android系统也自带了悬浮窗的管理，但没有开放出来；OPPO、华为等手机，就在android系统基础上加了管理的入口。
