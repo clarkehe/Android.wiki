@@ -15,7 +15,7 @@
 [Android(14): Dialog、AlertDialog、PopupWindow、DialogFragment](https://github.com/clarkehe/work/wiki/Android(14):-Dialog%E3%80%81AlertDialog%E3%80%81PopupWindow%E3%80%81DialogFragment)                 
 [Android(15): Handling Runtime Changes（屏幕方向发生变化）](https://github.com/clarkehe/work/wiki/Android(15):-Handling-Runtime-Changes%EF%BC%88%E5%B1%8F%E5%B9%95%E6%96%B9%E5%90%91%E5%8F%91%E7%94%9F%E5%8F%98%E5%8C%96%EF%BC%89)             
 [Android(16): AsyncTask、Thread区别](https://github.com/clarkehe/work/wiki/Android(16):-AsyncTask%E3%80%81Thread%E5%8C%BA%E5%88%AB)             
-[android(17): attrs、defStyleAttr、defStyleRes](https://github.com/clarkehe/work/wiki/android(17):-attrs%E3%80%81defStyleAttr%E3%80%81defStyleRes)              
+[android(17): View三大属性参数：attrs、defStyleAttr、defStyleRes](https://github.com/clarkehe/work/wiki/android(17):-View%E4%B8%89%E5%A4%A7%E5%B1%9E%E6%80%A7%E5%8F%82%E6%95%B0%EF%BC%9Aattrs%E3%80%81defStyleAttr%E3%80%81defStyleRes)              
 [android(18): Fragment常见的坑](https://github.com/clarkehe/work/wiki/android(18):-Fragment%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91)                    
 
 ### Android绘制系统
