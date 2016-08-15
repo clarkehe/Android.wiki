@@ -35,6 +35,9 @@
 [Android性能(1): 使用SysTrace定位及优化性能问题实战](https://github.com/clarkehe/work/wiki/Android%E6%80%A7%E8%83%BD(1):-%E4%BD%BF%E7%94%A8SysTrace%E5%AE%9A%E4%BD%8D%E5%8F%8A%E4%BC%98%E5%8C%96%E6%80%A7%E8%83%BD%E9%97%AE%E9%A2%98%E5%AE%9E%E6%88%98)        
 [Android性能(2): TraceView](https://github.com/clarkehe/work/wiki/Android%E6%80%A7%E8%83%BD(2):-TraceView)
 
+###热补丁
+[热补丁(1): 补丁方案及原理](https://github.com/clarkehe/work/wiki/%E7%83%AD%E8%A1%A5%E4%B8%81(1):-%E8%A1%A5%E4%B8%81%E6%96%B9%E6%A1%88%E5%8F%8A%E5%8E%9F%E7%90%86)           
+
 ### Coding
 [Coding(1): 侵入式接口、反向控制、依赖注入](https://github.com/clarkehe/work/wiki/Coding(1):-%E4%BE%B5%E5%85%A5%E5%BC%8F%E6%8E%A5%E5%8F%A3%E3%80%81%E5%8F%8D%E5%90%91%E6%8E%A7%E5%88%B6%E3%80%81%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5)              
 [Coding(2): 函数式编程、响应函数式编程](https://github.com/clarkehe/work/wiki/Coding(2):-%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B%E3%80%81%E5%93%8D%E5%BA%94%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B)             
