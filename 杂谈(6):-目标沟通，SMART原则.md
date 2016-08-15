@@ -6,7 +6,7 @@
 S: Specific     具体的      
 M: Measurable   可量化的       
 A: Attainable   可达成的      
-R: Relevant     相关的  （还有一种说法：Realistic 现实性)
+R: Relevant     相关的  （还有一种说法：Realistic 现实性)        
 T: Time         有明确时间      
  
 与小伙伴沟通目标，要在上面5个方面达成一致。        
