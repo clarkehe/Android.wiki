@@ -145,7 +145,7 @@ optimizedDirectory会用于创建一个DexPathList。
 ```
 看[源码](http://androidxref.com/4.4.4_r1/xref/libcore/dalvik/src/main/java/dalvik/system/DexPathList.java#206)，当optimizedDirectory为空时，则直接创建一个DexFile；不为空，则加载DexFile，并在optimizedDirectory目录生成DEX文件的缓存。      
   
-原来在安装apk或手动加载dex文件时，系统会对dex文件进行处理(dexopt)，生成一个相应的缓存文件。加载class时，是从缓存文件中加载的。生成缓存的过程相对耗时。生成的缓存文件也比原dex文件要在。        
+原来在安装apk或手动加载dex文件时，系统会对dex文件进行处理(dexopt)，生成一个相应的缓存文件。加载class时，是从缓存文件中加载的。生成缓存的过程相对耗时。生成的缓存文件也比原dex文件要大。        
 
 安装apk时，apk文件会原样copy到/data/app/包名目录；apk包中的dex文件，会在data/dalvik-cache目录生成缓存：
 ```
@@ -166,9 +166,9 @@ Output:
 UNEXPECTED TOP-LEVEL EXCEPTION:
 com.android.dex.DexIndexOverflowException: Cannot merge new index 65620 into a non-jumbo instruction!
 ```
-为了编译通过，要在gradle编译脚本中，打开“multiDexEnabled true”开关。最终会生成classes.dex、classes1.dex等多个dex文件，会一起打包到apk中。有多个dex时，类会包含在那个dex文件是随机的，据了解是有方法可以控制的。
+为了编译通过，要在gradle编译脚本中，打开“multiDexEnabled true”开关。最终会生成classes.dex、classes1.dex等多个dex文件，会一起打包到apk中。有多个dex时，类会包含在那个dex文件是随机的（默认的情况，在manifest中注册的组件类会放在主dex)，据了解是有方法可以控制的。
 
-这样分包的问题似乎就已经解决了。实际问题只解决了一半。前面说过，在安装apk时，会对apk包中dex文件生成缓存。如果apk中有多个dex文件呢？在5.0以下(5.0及以上系统使用的是ART虚拟机，在安装时对APK的处理有所不同）的系统中，只会对classes.dex文件生成缓存，其他的classes1.dex等则不会生成缓存。如果这种场景不处理，就会导致在classes1.dex等dex文件中的类加载不到。
+这样分包的问题似乎就已经解决了。实际问题只解决了一半。前面说过，在安装apk时，会对apk包中dex文件生成缓存。如果apk中有多个dex文件呢？在5.0以下(5.0及以上系统使用的是ART虚拟机，在安装时对APK的处理有所不同）的系统中，只会对classes.dex文件生成缓存，其他的classesN.dex等则不会生成缓存。如果这种场景不处理，就会导致在classesN.dex等dex文件中的类加载不到。
 
 为了解决这个问题，google给出support包：android.support.multidex.MultiDex。 在app启动初始化回调中通过调用        MultiDex.install(this)来安装除classes.dex外的dex文件，就是对这些dex文件在程序运行时，再生成缓存。这也在一定程度上影响了app的启动速度。
 
