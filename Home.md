@@ -16,7 +16,9 @@
 [Android(15): Handling Runtime Changes（屏幕方向发生变化）](https://github.com/clarkehe/work/wiki/Android(15):-Handling-Runtime-Changes%EF%BC%88%E5%B1%8F%E5%B9%95%E6%96%B9%E5%90%91%E5%8F%91%E7%94%9F%E5%8F%98%E5%8C%96%EF%BC%89)             
 [Android(16): AsyncTask、Thread区别](https://github.com/clarkehe/work/wiki/Android(16):-AsyncTask%E3%80%81Thread%E5%8C%BA%E5%88%AB)             
 [android(17): View三大属性参数：attrs、defStyleAttr、defStyleRes](https://github.com/clarkehe/work/wiki/android(17):-View%E4%B8%89%E5%A4%A7%E5%B1%9E%E6%80%A7%E5%8F%82%E6%95%B0%EF%BC%9Aattrs%E3%80%81defStyleAttr%E3%80%81defStyleRes)              
-[android(18): Fragment常见的坑](https://github.com/clarkehe/work/wiki/android(18):-Fragment%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91)                    
+[android(18): Fragment常见的坑](https://github.com/clarkehe/work/wiki/android(18):-Fragment%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91)      
+[Android(19): ViewController的设计](https://github.com/clarkehe/work/wiki/Android(19):-ViewController%E7%9A%84%E8%AE%BE%E8%AE%A1)                 
+[Android(20): 下拉刷新的实现](https://github.com/clarkehe/work/wiki/Android(20):-%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0%E7%9A%84%E5%AE%9E%E7%8E%B0)       
 
 ### Android绘制系统
 [Android绘制系统(1): Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)          
