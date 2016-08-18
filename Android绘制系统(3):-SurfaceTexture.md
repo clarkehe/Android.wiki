@@ -289,6 +289,79 @@ int copyPixels(
 ```
 当材质宽高等属性相同时，就是内存的拷贝；当不同时，进行了转换。
 
-**通过对材质创建、绑定，设置bitmap到材质，我们可以知道，材质有唯一的ID, 对应一个EGLTextureObject，将通过GGLSurface持有内存空间。这个空间是二唯的，保存着图像信息。**
+**通过对材质创建、绑定，设置bitmap到材质，我们可以知道，材质有唯一的ID, 对应一个EGLTextureObject，通过GGLSurface持有内存空间。这个空间是二唯的，保存着图像信息。**
 
 说完成了Texture，我们回到SurfaceTexture。
+
+
+先看下JAVA层，SurfaceTexture的创建。
+```java
+    /**
+     * Construct a new SurfaceTexture to stream images to a given OpenGL texture.
+     *
+     * In single buffered mode the application is responsible for serializing access to the image
+     * content buffer. Each time the image content is to be updated, the
+     * {@link #releaseTexImage()} method must be called before the image content producer takes
+     * ownership of the buffer. For example, when producing image content with the NDK
+     * ANativeWindow_lock and ANativeWindow_unlockAndPost functions, {@link #releaseTexImage()}
+     * must be called before each ANativeWindow_lock, or that call will fail. When producing
+     * image content with OpenGL ES, {@link #releaseTexImage()} must be called before the first
+     * OpenGL ES function call each frame.
+     *
+     * @param texName the OpenGL texture object name (e.g. generated via glGenTextures)
+     * @param singleBufferMode whether the SurfaceTexture will be in single buffered mode.
+     *
+     * @throws Surface.OutOfResourcesException If the SurfaceTexture cannot be created.
+     */
+    public SurfaceTexture(int texName, boolean singleBufferMode) {
+        mCreatorLooper = Looper.myLooper();
+        nativeInit(false, texName, singleBufferMode, new WeakReference<SurfaceTexture>(this));
+    }
+```
+第一个参数int texName，就是创建的材质ID，批一个是缓存模式，先不理。SurfaceTexture在JAVA层就是一个壳，真正的初始化是在Native导。
+```c
+static void SurfaceTexture_init(JNIEnv* env, jobject thiz, jboolean isDetached,
+        jint texName, jboolean singleBufferMode, jobject weakThiz)
+{
+    sp<IGraphicBufferProducer> producer;
+    sp<IGraphicBufferConsumer> consumer;
+    BufferQueue::createBufferQueue(&producer, &consumer);
+
+    if (singleBufferMode) {
+        consumer->disableAsyncBuffer();
+        consumer->setDefaultMaxBufferCount(1);
+    }
+
+    sp<GLConsumer> surfaceTexture;
+    if (isDetached) {
+        surfaceTexture = new GLConsumer(consumer, GL_TEXTURE_EXTERNAL_OES,
+                true, true);
+    } else {
+        surfaceTexture = new GLConsumer(consumer, texName,
+                GL_TEXTURE_EXTERNAL_OES, true, true);
+    }
+
+    if (surfaceTexture == 0) {
+        jniThrowException(env, OutOfResourcesException,
+                "Unable to create native SurfaceTexture");
+        return;
+    }
+    SurfaceTexture_setSurfaceTexture(env, thiz, surfaceTexture);
+    SurfaceTexture_setProducer(env, thiz, producer);
+
+    jclass clazz = env->GetObjectClass(thiz);
+    if (clazz == NULL) {
+        jniThrowRuntimeException(env,
+                "Can't find android/graphics/SurfaceTexture");
+        return;
+    }
+
+    sp<JNISurfaceTextureContext> ctx(new JNISurfaceTextureContext(env, weakThiz,
+            clazz));
+    surfaceTexture->setFrameAvailableListener(ctx);
+    SurfaceTexture_setFrameAvailableListener(env, thiz, ctx);
+}
+```
+又看到了producer与consumer，前面说过Surface是生成者，SurfaceTexture是消费者，这果就可以证明。SurfaceTexture在Native层的实现就是GLConsumer，isDetached＝false时，GLConsumer引用了consumer及材质ID texName。
+
+接下来分析下GLConsumer的功能，及如何使用consumer与texName的。
