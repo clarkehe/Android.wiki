@@ -209,3 +209,86 @@ int createTextureSurface(ogles_context_t* c,
     return 0;
 }
 ```
+在level=0时，getAndBindActiveTextureObject获取当前活动材质，就是我一开始create与bind的材质；接着调用了EGLTextureObject的reallocate方法。
+```c
+status_t EGLTextureObject::reallocate(
+        GLint level, int w, int h, int s,
+        int format, int compressedFormat, int bpr)
+{
+    const size_t size = h * bpr;
+    if (level == 0)
+    {
+        if (size!=mSize || !surface.data) {
+            if (mSize && surface.data) {
+                free(surface.data);
+            }
+            surface.data = (GGLubyte*)malloc(size);
+            if (!surface.data) {
+                mSize = 0;
+                mIsComplete = false;
+                return NO_MEMORY;
+            }
+            mSize = size;
+        }
+        surface.version = sizeof(GGLSurface);
+        surface.width  = w;
+        surface.height = h;
+        surface.stride = s;
+        surface.format = format;
+        surface.compressedFormat = compressedFormat;
+        if (mMipmaps)
+            freeMipmaps();
+        mIsComplete = true;
+    }
+    else
+    {
+       ....
+    }
+    return NO_ERROR;
+}
+```
+surface是EGLTextureObject的成员变量“GGLSurface  surface;”，当surface.data为NULL或重新分配大小与已经分配大小不等时，调用malloc分配的内存空间，并设置了surface的其他属性。从这里可以看出，材质ID对应一个EGLTextureObject对象，surface成员分配内存空间。
+
+createTextureSurface函数本质就是为EGLTextureObject对象的surface分配内存，并返回这个surface。surface创建好了接着就是copyPixels。
+```c
+int copyPixels(
+        ogles_context_t* c,
+        const GGLSurface& dst,
+        GLint xoffset, GLint yoffset,
+        const GGLSurface& src,
+        GLint x, GLint y, GLsizei w, GLsizei h)
+{
+    if ((dst.format == src.format) &&
+        (dst.stride == src.stride) &&
+        (dst.width == src.width) &&
+        (dst.height == src.height) &&
+        (dst.stride > 0) &&
+        ((x|y) == 0) &&
+        ((xoffset|yoffset) == 0))
+    {
+        // this is a common case...
+        const GGLFormat& pixelFormat(c->rasterizer.formats[src.format]);
+        const size_t size = src.height * src.stride * pixelFormat.size;
+        memcpy(dst.data, src.data, size);
+        return 0;
+    }
+
+    // use pixel-flinger to handle all the conversions
+    GGLContext* ggl = getRasterizer(c);
+    if (!ggl) {
+        // the only reason this would fail is because we ran out of memory
+        return GL_OUT_OF_MEMORY;
+    }
+
+    ggl->colorBuffer(ggl, &dst);
+    ggl->bindTexture(ggl, &src);
+    ggl->texCoord2i(ggl, x-xoffset, y-yoffset);
+    ggl->recti(ggl, xoffset, yoffset, xoffset+w, yoffset+h);
+    return 0;
+}
+```
+当材质宽高等属性相同时，就是内存的拷贝；当不同时，进行了转换。
+
+**通过对材质创建、绑定，设置bitmap到材质，我们可以知道，材质有唯一的ID, 对应一个EGLTextureObject，将通过GGLSurface持有内存空间。这个空间是二唯的，保存着图像信息。**
+
+说完成了Texture，我们回到SurfaceTexture。
