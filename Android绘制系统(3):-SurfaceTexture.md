@@ -318,7 +318,7 @@ int copyPixels(
         nativeInit(false, texName, singleBufferMode, new WeakReference<SurfaceTexture>(this));
     }
 ```
-第一个参数int texName，就是创建的材质ID，批一个是缓存模式，先不理。SurfaceTexture在JAVA层就是一个壳，真正的初始化是在Native导。
+第一个参数int texName，就是创建的材质ID，批一个是缓存模式，先不理。SurfaceTexture在JAVA层就是一个壳，真正的初始化是在Native层。
 ```c
 static void SurfaceTexture_init(JNIEnv* env, jobject thiz, jboolean isDetached,
         jint texName, jboolean singleBufferMode, jobject weakThiz)
