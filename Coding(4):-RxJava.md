@@ -1,4 +1,6 @@
-RxJava是ReactiveX的JAVA实现。ReactiveX是一种编程模型，官网描述如下：
+最近接触到了RxJava，了解其功能及使用，并引入到项目中。通过RxJava取代之前通过设置回调来调用异步接口的方式，对RxJava背后的“思想”有了一个大概的了解。
+
+RxJava是ReactiveX的Java实现。ReactiveX是一种编程模型，官网描述如下：
 ```
 ReactiveX is a library for composing asynchronous and event-based programs by using observable sequences.
 ```
@@ -85,7 +87,7 @@ void funDoSomething(){
 ｝
 ```
 
-如果操作逻辑中第一步、第二步都是异常的，按照使用的回调的逻辑，我们会这么写代码：
+如果操作逻辑中第一步、第二步都是异常的，按照使用回调的逻辑，我们会这么写代码：
 ```java
 interface IResultCallBack{
     void onResult(int retValue)
