@@ -144,6 +144,6 @@ RxJava更强的能力体现在其Operator上，提供了各种原生的运算逻
 
 [参考资料]            
 [RxJava Essentials 中文翻译版](http://rxjava.yuxingxin.com/)               
-[ReactiveX介绍](http://reactivex.io/intro.html)
+[ReactiveX介绍](http://reactivex.io/intro.html)               
 [RxJava 进阶之用例总结(part1)](http://www.jianshu.com/p/0f926fda682b)                   
 [Grokking RxJava系列](http://blog.danlew.net/2014/09/15/grokking-rxjava-part-1/)
