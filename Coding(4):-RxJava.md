@@ -142,7 +142,7 @@ void funDoSomething(){
      };
 ｝
 ```
-RxJava更强的能力体现在其Operator上，提供了各种原生的运算逻辑。
+RxJava更强的能力体现在其Operator上，提供了各种原生的运算逻辑，可查看参考资料的用的法。
 
 [参考资料]            
 [RxJava Essentials 中文翻译版](http://rxjava.yuxingxin.com/)               
