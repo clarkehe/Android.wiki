@@ -110,7 +110,7 @@ void funDoSomething(){
 ```
 这样就出现了回调的嵌套，一层回调就有一层代码的缩进，整个代码逻辑更不直观。
 
-RxJava可以有更直观的实现，通过flatMap将两个异步的操作串起来，将原来嵌套的逻辑，变成了链式的串行逻辑。
+RxJava可以有更直观的实现，通过flatMap将两个异步的操作串起来，将原来嵌套的逻辑，变成了链式的串行逻辑。当操作的逻辑越复杂，RxJava这种直观的优势体现的越明显。
 ```java
 Observable<Integer> doStep1();
 Observable<Integer> doStep2(int retValue);
