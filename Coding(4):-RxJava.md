@@ -142,7 +142,7 @@ void funDoSomething(){
      };
 ｝
 ```
-RxJava还有两个比较重要的特性，一个是Schedule，用于线程的高度；另一个体现在Operator上，提供了各种原生的运算逻辑，可查看参考资料的用的法。
+RxJava还有两个比较重要的特性，一个是Schedule，用于线程的调度；另一个体现在Operator上，提供了各种原生的运算逻辑，可查看参考资料的用的法。
 
 [参考资料]            
 [RxJava Essentials 中文翻译版](http://rxjava.yuxingxin.com/)               
