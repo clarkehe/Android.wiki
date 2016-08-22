@@ -82,6 +82,7 @@ void funDoSomething(){
 
         @Override
         public void onNext(int result) {
+        // got result
         }
      });
 ｝
