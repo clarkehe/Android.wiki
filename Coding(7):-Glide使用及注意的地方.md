@@ -29,6 +29,17 @@
 
 要点2：如果在xml中ImageView的宽高设置为wrap_content，在取缓存时，宽高值为手机的分辨率；在保存缓存时，宽高为图片实际大小。ImageView宽高设置为wrap_content时从bitmap池取缓存，会取不到。因此，尽量给ImageView设置一个大小，或在Glide接口中提供大小。
 
+Bitmap池中的bitmap都是不再使用的，如果判断bitmap不再使用呢？
+```
+    @Override
+    public synchronized boolean put(Bitmap bitmap) {
+        final int width = bitmap.getWidth();
+        final int height = bitmap.getHeight();
+        Log.d(TAG, "put, width:" + width + ",height:" + height);
+        return super.put(bitmap);
+    }
+```
+
 【参考资料】                            
 [Glide 系列预览](http://mrfu.me/2016/02/27/Glide_Caching_Basics/)
 [[Android] Glide 图片缓存机制](http://blog.qiji.tech/archives/10029)
