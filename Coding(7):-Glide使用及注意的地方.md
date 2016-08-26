@@ -29,7 +29,7 @@
 
 要点2：如果在xml中ImageView的宽高设置为wrap_content，在取缓存时，宽高值为手机的分辨率；在保存缓存时，宽高为图片实际大小。ImageView宽高设置为wrap_content时从bitmap池取缓存，会取不到。因此，尽量给ImageView设置一个大小，或在Glide接口中提供大小。
 
-Bitmap池中的bitmap都是不再使用的，如果判断bitmap不再使用呢？
+Bitmap池中的Bitmap都是不再使用的(可以被回收，不影响功能），内存缓存中的Bitmap也是一样，如何判断Bitmap不再使用了呢？
 ```
     @Override
     public synchronized boolean put(Bitmap bitmap) {
@@ -39,6 +39,9 @@ Bitmap池中的bitmap都是不再使用的，如果判断bitmap不再使用呢�
         return super.put(bitmap);
     }
 ```
+要点1：当回收Bitmap时，首先考虑放到内存缓存，供下次复用。如果内存缓存空间不够，则会按照LRU规则淘汰一些放到Bitmap池，如果Bitmap池空间不够，就回收了，释放内存。              
+
+要点2：
 
 【参考资料】                            
 [Glide 系列预览](http://mrfu.me/2016/02/27/Glide_Caching_Basics/)
