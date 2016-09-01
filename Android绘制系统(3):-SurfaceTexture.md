@@ -362,6 +362,6 @@ static void SurfaceTexture_init(JNIEnv* env, jobject thiz, jboolean isDetached,
     SurfaceTexture_setFrameAvailableListener(env, thiz, ctx);
 }
 ```
-又看到了producer与consumer，前面说过Surface是生成者，SurfaceTexture是消费者，这里就可以证明。SurfaceTexture在Native层的实现就是GLConsumer，isDetached＝false时，GLConsumer引用了consumer及材质ID texName。
+又看到了producer与consumer，前面说过Surface是生成者，SurfaceTexture是消费者，这里就可以证明。**SurfaceTexture在Native层的实现就是GLConsumer**，isDetached＝false时，GLConsumer引用了consumer及材质ID texName。
 
 接下来分析下GLConsumer的功能，及如何使用consumer与texName的。
