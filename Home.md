@@ -20,7 +20,7 @@
 [Android(19): ViewController的设计](https://github.com/clarkehe/work/wiki/Android(19):-ViewController%E7%9A%84%E8%AE%BE%E8%AE%A1)                 
 [Android(20): 下拉刷新的实现](https://github.com/clarkehe/work/wiki/Android(20):-%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0%E7%9A%84%E5%AE%9E%E7%8E%B0)       
 
-### Android绘制系统
+### 绘制系统
 [Android绘制系统(1): Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)          
 [Android绘制系统(2): BufferQueue](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(2):-BufferQueue)              
 [Android绘制系统(3): SurfaceTexture](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(3):-SurfaceTexture)
@@ -29,18 +29,18 @@
 [网络(1): 两个概念，延迟与丢包率](https://github.com/clarkehe/work/wiki/%E7%BD%91%E7%BB%9C(1):-%E4%B8%A4%E4%B8%AA%E6%A6%82%E5%BF%B5%EF%BC%8C%E5%BB%B6%E8%BF%9F%E4%B8%8E%E4%B8%A2%E5%8C%85%E7%8E%87)      
 [网络(2): 域名劫持](https://github.com/clarkehe/work/wiki/%E7%BD%91%E7%BB%9C(2):-%E5%9F%9F%E5%90%8D%E5%8A%AB%E6%8C%81)
 
-###内存
+### 内存
 [Android内存(1): app占用内存分析](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(1):-app%E5%8D%A0%E7%94%A8%E5%86%85%E5%AD%98%E5%88%86%E6%9E%90)                 
 [Android内存(2): 内存缓存LruCache实现原理](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(2):-%E5%86%85%E5%AD%98%E7%BC%93%E5%AD%98LruCache%E5%AE%9E%E7%8E%B0%E5%8E%9F%E7%90%86)
 
-###省电
+### 省电
 [Android休眠机制](https://github.com/clarkehe/work/wiki/Android%E4%BC%91%E7%9C%A0%E6%9C%BA%E5%88%B6)           
 
-### Android性能优化
+### 性能优化
 [Android性能(1): 使用SysTrace定位及优化性能问题实战](https://github.com/clarkehe/work/wiki/Android%E6%80%A7%E8%83%BD(1):-%E4%BD%BF%E7%94%A8SysTrace%E5%AE%9A%E4%BD%8D%E5%8F%8A%E4%BC%98%E5%8C%96%E6%80%A7%E8%83%BD%E9%97%AE%E9%A2%98%E5%AE%9E%E6%88%98)        
 [Android性能(2): TraceView](https://github.com/clarkehe/work/wiki/Android%E6%80%A7%E8%83%BD(2):-TraceView)
 
-###热补丁
+### 热补丁
 [热补丁(1): 补丁方案及原理](https://github.com/clarkehe/work/wiki/%E7%83%AD%E8%A1%A5%E4%B8%81(1):-%E8%A1%A5%E4%B8%81%E6%96%B9%E6%A1%88%E5%8F%8A%E5%8E%9F%E7%90%86)           
 
 ### Coding
