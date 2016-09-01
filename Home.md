@@ -31,7 +31,7 @@
 
 ### 内存
 [Android内存(1): app占用内存分析](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(1):-app%E5%8D%A0%E7%94%A8%E5%86%85%E5%AD%98%E5%88%86%E6%9E%90)                 
-[Android内存(2): 内存缓存LruCache实现原理](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(2):-%E5%86%85%E5%AD%98%E7%BC%93%E5%AD%98LruCache%E5%AE%9E%E7%8E%B0%E5%8E%9F%E7%90%86)
+[Android内存(2): 内存缓存LruCache实现原理](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(2):-%E5%86%85%E5%AD%98%E7%BC%93%E5%AD%98LruCache%E5%AE%9E%E7%8E%B0%E5%8E%9F%E7%90%86)                 
 [Android进程回收机制](https://github.com/clarkehe/work/wiki/Android%E8%BF%9B%E7%A8%8B%E5%9B%9E%E6%94%B6%E6%9C%BA%E5%88%B6)          
 
 ### 省电
