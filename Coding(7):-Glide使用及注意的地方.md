@@ -44,7 +44,8 @@ Bitmap池中的Bitmap都是不再使用的(可以被回收，不影响功能）�
 要点2：
 
 【参考资料】                            
-[Glide 系列预览](http://mrfu.me/2016/02/27/Glide_Caching_Basics/)
-[[Android] Glide 图片缓存机制](http://blog.qiji.tech/archives/10029)
+[Glide 系列预览](http://mrfu.me/2016/02/27/Glide_Caching_Basics/)               
+[[Android] Glide 图片缓存机制](http://blog.qiji.tech/archives/10029)            
+[Google推荐的图片加载库Glide介绍](http://jcodecraeer.com/a/anzhuokaifa/androidkaifa/2015/0327/2650.html)
 
 
