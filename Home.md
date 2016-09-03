@@ -52,7 +52,9 @@
 [Coding(3): 闭包、Lambda表达式](https://github.com/clarkehe/work/wiki/Coding(3):-%E9%97%AD%E5%8C%85%E3%80%81Lambda%E8%A1%A8%E8%BE%BE%E5%BC%8F)                          
 [Coding(4): RxJava](https://github.com/clarkehe/work/wiki/Coding(4):-RxJava)               
 [Coding(5): 抽象思维](https://github.com/clarkehe/work/wiki/Coding(5):-%E6%8A%BD%E8%B1%A1%E6%80%9D%E7%BB%B4)            
-[Coding(6): 注解及ButterKnife](https://github.com/clarkehe/work/wiki/Coding(6):-%E6%B3%A8%E8%A7%A3%E5%8F%8AButterKnife)               
+[Coding(6): 注解及ButterKnife](https://github.com/clarkehe/work/wiki/Coding(6):-%E6%B3%A8%E8%A7%A3%E5%8F%8AButterKnife)        
+[Coding(7): Glide使用及注意的地方](https://github.com/clarkehe/work/wiki/Coding(7):-Glide%E4%BD%BF%E7%94%A8%E5%8F%8A%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)             
+       
 ###视频编解码
 [视频(1): 编码模式](https://github.com/clarkehe/work/wiki/%E8%A7%86%E9%A2%91(1):-%E7%BC%96%E7%A0%81%E6%A8%A1%E5%BC%8F)
 
