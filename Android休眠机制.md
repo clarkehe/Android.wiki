@@ -50,6 +50,8 @@ app处理后台逻辑最常见的是使用service，开始想是不是应该是�
           nextPollTimeoutMillis = (int) Math.min(msg.when - now, Integer.MAX_VALUE);
        } 
      }
+    ...
+   ｝
 ```
 next是MessageQueue.java中的函数，主要功能是从队列中取出可以处理的消息。对于延迟消息，有一个处理的时间点(when属性)。在取消息是，会判断消息的是否到期，就是使用当时时间和这个when属性进行比较，这都没什么问题。**问题在于计算时间的函数：SystemClock.uptimeMillis()，这个函数获取的是自系统启动以来的时间，但不包括系统休眠的时间。**
 
