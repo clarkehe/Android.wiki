@@ -18,4 +18,43 @@ mTokenRefreshHandler.sendEmptyMessageDelayed(REFRESH_TOKEN, delaySecMillis < 0 ?
 
 仔细分析后发现，在等待延迟消息更新票据的这段时间内，app都是在后台运行。想起之前遇到的一个问题，vivo手机在开始省电模式后，将所有后台app的进程挂起。测试的手机是Nexus 5，没有这样一个省电就挂起进程的逻辑。**但问题应该还是跟app在后台运行有关。**
 
-app处理后台逻辑最常见的是使用service，开始想是不是应该是这个延迟更新逻辑放到一个service。        
+app处理后台逻辑最常见的是使用service，开始想是不是应该是这个延迟更新逻辑放到一个service就正常了。但也不是太确定，但可以确定的是应该什么“坑”我们还是知道。于是google了下android background app相关资料，果然在一篇文章中提到了休眠与alarm的技术。
+
+为了简化问题，写了一个测试程序，每隔一分钟发一个延迟消息。打日志发现，延迟消息在手机熄屏休眠后，延迟的时间变长了。如果手机保持充电且不熄屏，延迟消息很准时的就处理了。看来延迟消息确实受手机休眠的影响。为什么会这样尼，分析了下消息机制相关代码，找到了下面的关键代码。
+```java
+    /**
+     * Returns milliseconds since boot, not counting time spent in deep sleep.
+     *
+     * @return milliseconds of non-sleep uptime since boot.
+     */
+    native public static long uptimeMillis();
+
+    public final boolean sendMessageDelayed(Message msg, long delayMillis)
+    {
+        if (delayMillis < 0) {
+            delayMillis = 0;
+        }
+        return sendMessageAtTime(msg, SystemClock.uptimeMillis() + delayMillis);
+    }
+
+   Message next()
+   {
+     ...
+     // Try to retrieve the next message.  Return if found.
+     final long now = SystemClock.uptimeMillis();
+     Message prevMsg = null;
+     Message msg = mMessages;
+     if (msg != null) {
+      if (now < msg.when) {
+          // Next message is not ready.  Set a timeout to wake up when it is ready.
+          nextPollTimeoutMillis = (int) Math.min(msg.when - now, Integer.MAX_VALUE);
+       } 
+     }
+```
+next是MessageQueue.java中的函数，主要功能是从队列中取出可以处理的消息。对于延迟消息，有一个处理的时间点(when属性)。在取消息是，会判断消息的是否到期，就是使用当时时间和这个when属性进行比较，这都没什么问题。问题在于计算时间的函数：SystemClock.uptimeMillis()，这个函数获取的是自系统启动以来的时间，但不包括系统休眠的时间。
+
+举个例子，在发送延迟消息时，uptimeMillis的值是0，消息延迟2小时，msg.when = 2小时。如果在0.5小时后，手机进入了休眠且持续了1.5小时，接着手机激活，退出休眠，此时2个小时已经过去了，延迟消息应该处理了了。但按上面逻辑，虽然过了2个小时，now的值是0.5，now < msg.when，消息延迟的时间还没到。
+
+延迟2个小时后处理的消息，虽然实际时间已经过了2个小时，可由于手机休眠了1.5个消息，消息机制认为才过了0.5个小时，所有消息就没有处理。归纳一句话**：延迟消息会因为手机休眠而进一步延迟**。
+
+回到实际的问题，当手机挂了近两个小时，看日志发现没有票据更新的逻辑，是因为对于消息机制而言，2个小时确定还没有到。所以2个小时的延迟，会因为手机的休眠，实际延迟会大于2个小时。票据超过2个小时没更新，再使用当然会提示过期。
