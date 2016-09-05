@@ -62,11 +62,13 @@ Uptime: 9384089 Realtime: 16290323
   PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
 
 ```
-所有内存大小数值单位是kB；upTime是系统启动以来的时间，不包括休眠时间；Realtime是也是启动时间，但包括休眠时间。upTime与Realtime单位都是微秒。             
+Applications Memory Usage (kB)：所有内存大小数值单位是kB。        
+Uptime: 9384089 Realtime: 16290323：upTime是系统启动以来的时间，不包括休眠时间；Realtime是也是启动时间，但包括休眠时间。upTime与Realtime单位都是微秒。        
 
-### 二、虚拟机内存（Dalvik Heap）
+接着就是内存信息的详细展示，是一个二维的表格，纵向是内存是否共享及是否修改的角度，横向就是内存用途的角度。下面从用途的角度说下各个内存空间的使用及实现。
+Native内存（Native Heap）        
 
-### 三、Native内存
+虚拟机内存（Dalvik Heap）
 
 http://www.programering.com/a/MDNyEzNwATg.html   
 http://stackoverflow.com/questions/2298208/how-do-i-discover-memory-usage-of-my-application-in-android     
