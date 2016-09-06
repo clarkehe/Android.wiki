@@ -3,7 +3,7 @@ android是基于java的开发，做java开发相对简单，不像C++要关心�
 ### 一、内存基本概念     
 
 **虚拟地址空间和物理地址空间**             
-内存是程序运行时的存储地址空间，可分为虚拟地址空间和物理地址空间。虚拟地址空间是相对进程而言的，每个进程都有独立的地址空间（如32位程序都有4GB的虚拟空间）。物理地址空间就是由硬件（内存条）提供的存储空间，物理地址空间被所有进程共享。
+内存是程序运行时的存储地址空间，可分为虚拟地址空间和物理地址空间。虚拟地址空间是相对进程而言的，每个进程都有独立的地址空间（如32位程序都有4GB的虚拟地址空间）。物理地址空间就是由硬件（内存条）提供的存储空间，物理地址空间被所有进程共享。
 
 从程序角度看，我们谈到的地址空间一般是虚拟地址空间，通过malloc或new分配的内存都虚拟地址空间的内存。虚拟地址空间与物理地址空间的都是以page为最小管理单元，page的大小因系统而异，一般都是4KB。虚拟地址空间有到物理地址空间的映射，如果要访问的虚拟地址空间没有映射到物理地址空间，操作系统会产生缺页中断，将虚拟地址空间映射到物理地址空间。
 
@@ -23,14 +23,16 @@ android底层基于linux，不过android是没有交换区的（为什么没有�
 
 在进程中，用的最多就是堆空间了，有系统创建的，有程序自己创建的。堆空间比较灵活，由程序自己创建与销毁。进程根据不同的需求创建各种堆空间，这些堆空间可以被访问。后面在分析app的内存时，会有各种用途的内存空间，不要被各种名称所迷惑，它们作本质上都是堆空间。堆空间本质就是由系统分配的一块连续虚拟地址空间。
 
-**USS和PSS**             
-从内存是否包括共享内存的角度，可分为USS和PSS。       
+**Private RAM和Shared RAM**             
+从内存是否包括共享内存的角度，可分为Private RAM和Shared RAM。       
 
 Private (Clean and Dirty) RAM (Unique Set Size)           
 私有内存，被app单独占用（没有与其他进程共享）的内存。如果app进程退出的话，系统可以回收这么多内存。      
  
-Proportional Set Size (PSS)        
-按比例分配占用内存，除了Private RAM，PSS还包括与其他进程共享的内存，在计算进程这部分内存大小时，按比例计算。PSS一般是大于Private RAM的。
+Shared RAM
+两个或多个进程共享的地址空间。虽然两个进程的虚拟地址空间是独立的，但都对应同一份物理地址空间。
+
+在android时，有一个描述app占用（物理）内存大小概念：按比例分配占用内存（Proportional Set Size），简称PSS。PSS = Private RAM + 按比例计算的Shared RAM。除了Private RAM，PSS还包括与其他进程共享的内存，在计算进程这部分内存大小时，按比例计算。PSS一般是大于Private RAM的。          
 
 **Clean RAM和Dirty RAM**         
 从内存是否被修改的角度，可分为Clean RAM和Dirty RAM。         
@@ -41,9 +43,9 @@ Clean RAM
 Dirty RAM     
 相关，如果内存的内容有修改过，就是Dirty RAM。 参照linux的说法：Dirty means "might need writing to disk or swap." 就是说这部分内存要么一直占着，如果要回收使用，必须将其内存写到磁盘或交换区，否则就会造成数据丢失。
 
-USS和PSS、Clean RAM和Dirty RAM都是针对堆(heap)空间而言的。结合这两个的两个角度，可以有4种类型堆内存。
+Private RAM和Shared RAM、Clean RAM和Dirty RAM都是针对堆(heap)内存而言的。结合这两个的两个角度，可以有4种类型堆内存。
 
-私有内存（USS）一般是Dirty的，如虚拟机或native中通过new分配的内存，也有Clean的，如so或dex的内存映射区域。共享内存（PSS）一般都是Clean的，如共享的代码或资源，也有Dirty，比较少。
+私有内存（Private）一般是Dirty的，如虚拟机或native中通过new分配的内存，也有Clean的，如so或dex的内存映射区域。共享内存（Shared）一般都是Clean的，如共享的代码或资源，也有Dirty，比较少。
 
 如果共享的内存是Dirty（有修改）的，这个修改会影响到共享这个内存的所有进程（类似于进程间的全局状态量）。有一种情况是：Clean的共享内存，如果其中一个进程要修改，这个进程会复制一份出来，成为私有Dirty内存，这样修改就不会影响其他共享进程。
 
@@ -52,7 +54,7 @@ USS和PSS、Clean RAM和Dirty RAM都是针对堆(heap)空间而言的。结合�
 ```shell
 adb shell dumpsys meminfo <package_name|pid> [-d]
 //The -d flag prints more info related to Dalvik and ART memory usage.
-``            
+```            
 运行测试的app，在命令行输入下面的命令，就可以看到app的占用内存的基本信息。
 ```
 //Nexus 5 Android 4.4.4
