@@ -23,6 +23,8 @@ android底层基于linux，不过android是没有交换区的（为什么没有�
 
 在进程中，用的最多就是堆空间了，有系统创建的，有程序自己创建的。堆空间比较灵活，由程序自己创建与销毁。进程根据不同的需求创建各种堆空间，这些堆空间可以被访问。后面在分析app的内存时，会有各种用途的内存空间，不要被各种名称所迷惑，它们作本质上都是堆空间。堆空间本质就是由系统分配的一块连续虚拟地址空间。
 
+栈也是一块连续的地址空间，用于存储临时变量或函数调用中传递的参数。栈的空间由程序运行时根据需要进行分配，使用完即释放。通常我们说的函数调用栈，就是这个栈。在函数调用过程中，参数和一些临时变量会保存在栈中（压栈），函数调用越深，占用栈的空间也就越大。在函数从内向外一步一步返回时，栈的空间也不断被释放（出栈）。
+
 **Private RAM和Shared RAM**             
 从内存是否包括共享内存的角度，可分为Private RAM和Shared RAM。       
 
@@ -32,7 +34,7 @@ Private RAM (Unique Set Size)
 Shared RAM               
 两个或多个进程共享的地址空间。虽然两个进程的虚拟地址空间是独立的，但都对应同一份物理地址空间。
 
-在android时，有一个描述app占用（物理）内存大小概念：按比例分配占用内存（Proportional Set Size），简称PSS。PSS = Private RAM + 按比例计算的Shared RAM。除了Private RAM，PSS还包括与其他进程共享的内存，在计算进程这部分内存大小时，按比例计算。PSS一般是大于Private RAM的。          
+在android，有一个描述app占用（物理）内存大小概念：**按比例分配占用内存（Proportional Set Size）**，简称PSS。PSS = Private RAM + 按比例计算的Shared RAM。除了Private RAM，PSS还包括与其他进程共享的内存，在计算进程这部分内存大小时，按比例计算。PSS一般是大于Private RAM的。          
 
 **Clean RAM和Dirty RAM**         
 从内存是否被修改的角度，可分为Clean RAM和Dirty RAM。         
@@ -98,10 +100,22 @@ Applications Memory Usage (kB)：所有内存大小数值单位是kB。
      
 Uptime: 9384089 Realtime: 16290323：upTime是系统启动以来的时间，不包括休眠时间；Realtime是也是启动时间，但包括休眠时间。upTime与Realtime单位都是微秒。        
 
-Native内存（Native Heap）        
+**Native Heap**       
+Native是在c/c++层分配的地址空间。如用malloc或mmap分配的内存空间，就会计算到Native Heap。
 
-虚拟机内存（Dalvik Heap）
+**Dalvik Heap**            
+在虚拟机(Dalvik）中分配的内存，java中new对象就是从Dalvik Heap分配内存。Dalvik Heap是内存的再次分配，Dalvik先申请一块Native的堆空间（好像是通过mmap分配的），然后将这块空间再次分配给new的对象。GC就是将不再被引用的对象回收，释放对象占用的内存空间。
 
+Dalvik Other：               
+Stack：              
+Other dev：           
+.so mmap：so（native动态链接库）的内存映射空间。      
+.apk mmap：apk包文件的内存映射空间。
+.ttf mmap：字体文件的的内存映射空间。         
+.dex mmap：dex文件的内存映射空间。         
+Other mmap：其他的一些的内存映射空间。         
+
+【参考资料】                   
 http://www.programering.com/a/MDNyEzNwATg.html   
 http://stackoverflow.com/questions/2298208/how-do-i-discover-memory-usage-of-my-application-in-android     
 https://developer.android.com/studio/profile/investigate-ram.html#LogMessages
