@@ -110,8 +110,8 @@ Dalvik Other：
 Stack：              
 Other dev：           
 .so mmap：so（native动态链接库）的内存映射空间。      
-.apk mmap：apk包文件的内存映射空间。
-.ttf mmap：字体文件的的内存映射空间。         
+.apk mmap：apk包文件的内存映射空间。      
+.ttf mmap：字体文件的的内存映射空间。                
 .dex mmap：dex文件的内存映射空间。         
 Other mmap：其他的一些的内存映射空间。         
 
