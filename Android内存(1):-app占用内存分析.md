@@ -26,10 +26,10 @@ android底层基于linux，不过android是没有交换区的（为什么没有�
 **Private RAM和Shared RAM**             
 从内存是否包括共享内存的角度，可分为Private RAM和Shared RAM。       
 
-Private (Clean and Dirty) RAM (Unique Set Size)           
+Private RAM (Unique Set Size)           
 私有内存，被app单独占用（没有与其他进程共享）的内存。如果app进程退出的话，系统可以回收这么多内存。      
  
-Shared RAM
+Shared RAM               
 两个或多个进程共享的地址空间。虽然两个进程的虚拟地址空间是独立的，但都对应同一份物理地址空间。
 
 在android时，有一个描述app占用（物理）内存大小概念：按比例分配占用内存（Proportional Set Size），简称PSS。PSS = Private RAM + 按比例计算的Shared RAM。除了Private RAM，PSS还包括与其他进程共享的内存，在计算进程这部分内存大小时，按比例计算。PSS一般是大于Private RAM的。          
