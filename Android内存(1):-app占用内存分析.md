@@ -115,6 +115,11 @@ Other dev：
 .dex mmap：dex文件的内存映射空间。         
 Other mmap：其他的一些的内存映射空间。         
 
+### 三、Dalvik Heap
+对于android开发，特别要要关注Dalvik Heap，在java层运行的代码的内存分配与释放都在Dalvik Heap。内存相关的问题大都由Dalvik Heap引发的。
+
+前面说过，Dalvik Heap是内存的再次分配，相当于一个内存池。app进程都是从进程由zerote中fork出来的，进程应该有虚拟机初始化的逻辑。虚拟机可看成进程中一个native模块（或组件)，它会向系统申请一块内存，这块内存用于java对象的空间分配。            
+
 【参考资料】                   
 http://www.programering.com/a/MDNyEzNwATg.html   
 http://stackoverflow.com/questions/2298208/how-do-i-discover-memory-usage-of-my-application-in-android     
