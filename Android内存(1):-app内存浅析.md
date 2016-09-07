@@ -106,6 +106,7 @@ Native是在c/c++层分配的地址空间。如用malloc或mmap分配的内存�
 **Dalvik Heap**            
 在虚拟机(Dalvik）中分配的内存，java中new对象就是从Dalvik Heap分配内存。Dalvik Heap是内存的再次分配，Dalvik先申请一块Native的堆空间（好像是通过mmap分配的），然后将这块空间再次分配给new的对象。GC就是将不再被引用的对象回收，释放对象占用的内存空间。
 
+其他的都是系统创建与使用的一些内存空间，可能了解下。
 Dalvik Other：虚拟机其他内存空间。               
 Stack：栈空间。              
 Other dev：安卓属性系统服务和安卓进程间通信binder机制所用的设备文件内存映射。           
@@ -138,7 +139,7 @@ Log.d(TAG, "largeMaxMemory:" + largeMaxMemory);
 09-07 20:12:14.498 13901-13901/? D/MainActivity: maxMemory:192
 09-07 20:12:14.498 13901-13901/? D/MainActivity: largeMaxMemory:512
 ```
-不能把Large Heap作为解决内存问题的第一手段，设置Large Heap虽然可以解决一些问题，但会导致APP的后台的存活率降低。
+不能把Large Heap作为解决内存问题的第一手段，设置Large Heap虽然可以解决一些问题，但会导致APP的后台的存活率降低。作为合格的程序员，我们的任务是用有限的内存实现无限的功能。问题总是会有，但方法总比问题多，下面会简单说下常见的内存问题，每个内存问题会在后面结果实际的例子进行详细的分析。
 
 ### 三、常见内存问题
 **内存泄露（Memory Leak)**         
