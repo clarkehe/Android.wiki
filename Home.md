@@ -36,6 +36,7 @@
 [Android内存(4): GC机制(low memory killer)](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(4):-GC%E6%9C%BA%E5%88%B6)                                    
 
 ### 省电
+[手机休眠引发的“血案”](https://github.com/clarkehe/work/wiki/%E6%89%8B%E6%9C%BA%E4%BC%91%E7%9C%A0%E5%BC%95%E5%8F%91%E7%9A%84%E2%80%9C%E8%A1%80%E6%A1%88%E2%80%9D)                   
 [Android休眠机制](https://github.com/clarkehe/work/wiki/Android%E4%BC%91%E7%9C%A0%E6%9C%BA%E5%88%B6)           
 
 ### 性能优化
