@@ -106,24 +106,31 @@ Native是在c/c++层分配的地址空间。如用malloc或mmap分配的内存�
 **Dalvik Heap**            
 在虚拟机(Dalvik）中分配的内存，java中new对象就是从Dalvik Heap分配内存。Dalvik Heap是内存的再次分配，Dalvik先申请一块Native的堆空间（好像是通过mmap分配的），然后将这块空间再次分配给new的对象。GC就是将不再被引用的对象回收，释放对象占用的内存空间。
 
-Dalvik Other：               
-Stack：              
-Other dev：           
+Dalvik Other：虚拟机其他内存空间。               
+Stack：栈空间。              
+Other dev：安卓属性系统服务和安卓进程间通信binder机制所用的设备文件内存映射。           
 .so mmap：so（native动态链接库）的内存映射空间。      
 .apk mmap：apk包文件的内存映射空间。      
 .ttf mmap：字体文件的的内存映射空间。                
 .dex mmap：dex文件的内存映射空间。         
-Other mmap：其他的一些的内存映射空间。         
+Other mmap：包括全部其他非匿名内存映射的东东。例如：安卓框架动态链接库/system/framework/*.odex； unicode编码动态链接库/system/usr/*.dat等； [vectors]貌似ARM特有的东西；代码段/system/bin/app_process；程序中通过执行系统调用运行的链接器/system/bin/linker。             
+Graphics：UI渲染占据的内存空间。每个Activity都有一个Surface，Surface会引用绘制缓存。              
+GL：OpenGL??         
+Unknown: 其他??           
+
+有一个测试的妹子（有时发现测试对有些问题的研究比开发还有深度）对app用到内存总结了一张表，挺全面的，可以参考下。
+![Android MemInfo](https://github.com/clarkehe/work/blob/master/doc/android_meminfo.jpg)
 
 ### 三、Dalvik Heap
-对于android开发，特别要要关注Dalvik Heap，在java层运行的代码的内存分配与释放都在Dalvik Heap。内存相关的问题大都由Dalvik Heap引发的。
+对于android开发，特别要关注Dalvik Heap，在java层运行的代码的内存分配与释放都在Dalvik Heap。内存相关的问题大都由Dalvik Heap引发的。
 
 前面说过，Dalvik Heap是内存的再次分配，相当于一个内存池。app进程都是从进程由zygote中fork出来的，进程应该有虚拟机初始化的逻辑。虚拟机可看成进程中一个native模块（或组件)，它会向系统申请一块内存，这块内存用于java对象的空间分配。所有分配的java对象虚拟机都有记录，虚拟机中有一个专门的GC线程，它会根据规则检查java对象的引用关系，如果有对象没有再被引用，它就会主动回收这个java对象，释放它占有的内存空间。GC机制在一定程度上解决了C++中面临时的内存问题，简单化的程序开发、调试的难度，但也有一定的负作用。在后面的文章中专门讲下GC机制与问题。
 
 Dalvik Heap是虚拟机中的内存空间，它的大小也是有一定限制，因为内存资源总是有限的。这也是OOM问题的来由。Dalvik Heap的大小因手机和系统而异，可以通过系统接口获取。
 ```java
-``            
-
+    
+```     
+       
 【参考资料】                   
 http://www.programering.com/a/MDNyEzNwATg.html   
 http://stackoverflow.com/questions/2298208/how-do-i-discover-memory-usage-of-my-application-in-android     
