@@ -1,4 +1,4 @@
-android是基于java的开发，做java开发相对简单，不像C++要关心内存，各种内存问题搞的焦头烂额。但是否真的就完全不用关心内存问题了呢？不行。**android也有一些内存问题，内存泄露、OOM、内存占用过多，GC回收导致性能下降等。**这里不讲这些具体的问题，主要分析下一个app会用到那些内存，以及这些内存的特点，这些内存在使用上有什么要注意的地方。
+android是基于java的开发，做java开发相对简单，不像C++要关心内存，各种内存问题搞的焦头烂额。但是否真的就完全不用关心内存问题了呢？不行。**android也有一些内存问题，内存泄露、内存溢出（OOM）、内存占用过多，GC回收导致性能下降等。**这里不讲这些具体的问题，主要分析下一个app会用到那些内存，以及这些内存的特点，这些内存在使用上有什么要注意的地方。
 
 ### 一、内存基本概念     
 
@@ -118,19 +118,37 @@ Graphics：UI渲染占据的内存空间。每个Activity都有一个Surface，S
 GL：OpenGL??         
 Unknown: 其他??           
 
-有一个测试的妹子（有时发现测试对有些问题的研究比开发还有深度）对app用到内存总结了一张表，挺全面的，可以参考下。
+有一个测试的妹子（有时发现测试对有些问题的研究比开发还有深度）对app用到内存总结了一张表，挺全面的，可以参考下。            
 ![Android MemInfo](https://github.com/clarkehe/work/blob/master/doc/android_meminfo.jpg)
 
 ### 三、Dalvik Heap
-对于android开发，特别要关注Dalvik Heap，在java层运行的代码的内存分配与释放都在Dalvik Heap。内存相关的问题大都由Dalvik Heap引发的。
+对于android开发，重点要关注Dalvik Heap，在java层运行的代码的内存分配与释放都在Dalvik Heap。内存相关的问题大都由Dalvik Heap引发的。
 
 前面说过，Dalvik Heap是内存的再次分配，相当于一个内存池。app进程都是从进程由zygote中fork出来的，进程应该有虚拟机初始化的逻辑。虚拟机可看成进程中一个native模块（或组件)，它会向系统申请一块内存，这块内存用于java对象的空间分配。所有分配的java对象虚拟机都有记录，虚拟机中有一个专门的GC线程，它会根据规则检查java对象的引用关系，如果有对象没有再被引用，它就会主动回收这个java对象，释放它占有的内存空间。GC机制在一定程度上解决了C++中面临时的内存问题，简单化的程序开发、调试的难度，但也有一定的负作用。在后面的文章中专门讲下GC机制与问题。
 
-Dalvik Heap是虚拟机中的内存空间，它的大小也是有一定限制，因为内存资源总是有限的。这也是OOM问题的来由。Dalvik Heap的大小因手机和系统而异，可以通过系统接口获取。
+Dalvik Heap是虚拟机中的内存空间，它的大小也是有一定限制，因为内存资源总是有限的。这也是OOM问题的来由。Dalvik Heap的大小因手机和系统而异，可以通过系统接口获取（单位是MB）。
 ```java
-    
+int maxMemory = ((ActivityManager)getSystemService(Context.ACTIVITY_SERVICE)).getMemoryClass();
+int largeMaxMemory = ((ActivityManager)getSystemService(Context.ACTIVITY_SERVICE)).getLargeMemoryClass();
+Log.d(TAG, "maxMemory:" + maxMemory);
+Log.d(TAG, "largeMaxMemory:" + largeMaxMemory);   
 ```     
-       
+除了普通堆大小，还有一个Large Heap大小，对于内存密集的APP可以使用Large Heap。Large Heap可在工程的manifest文件中配置。在Nexus 4(4.4.4)手机上，普通堆大小与Large Heap大小，分别为：
+```
+09-07 20:12:14.498 13901-13901/? D/MainActivity: maxMemory:192
+09-07 20:12:14.498 13901-13901/? D/MainActivity: largeMaxMemory:512
+```
+不能把Large Heap作为解决内存问题的第一手段，设置Large Heap虽然可以解决一些问题，但会导致APP的后台的存活率降低。
+
+### 三、常见内存问题
+**内存泄露（Memory Leak)**         
+
+**内存溢出（Out of Memory)**         
+     
+**内存占用过多**
+
+**GC导致性能下降**
+
 【参考资料】                   
 http://www.programering.com/a/MDNyEzNwATg.html   
 http://stackoverflow.com/questions/2298208/how-do-i-discover-memory-usage-of-my-application-in-android     
