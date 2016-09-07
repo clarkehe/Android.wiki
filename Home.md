@@ -33,9 +33,7 @@
 [Android内存(1): app内存浅析](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(1):-app%E5%86%85%E5%AD%98%E6%B5%85%E6%9E%90)                 
 [Android内存(2): 内存缓存之LruCache](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(2):-%E5%86%85%E5%AD%98%E7%BC%93%E5%AD%98%E4%B9%8BLruCache)                  
 [Android内存(3): 进程回收机制(low memory killer)](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(3):-%E8%BF%9B%E7%A8%8B%E5%9B%9E%E6%94%B6%E6%9C%BA%E5%88%B6(low-memory-killer))                                 
-[Android内存(4): GC机制(low memory killer)](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(4):-GC%E6%9C%BA%E5%88%B6)                                 
-
-[Android进程回收机制](https://github.com/clarkehe/work/wiki/Android%E8%BF%9B%E7%A8%8B%E5%9B%9E%E6%94%B6%E6%9C%BA%E5%88%B6)          
+[Android内存(4): GC机制(low memory killer)](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(4):-GC%E6%9C%BA%E5%88%B6)                                    
 
 ### 省电
 [Android休眠机制](https://github.com/clarkehe/work/wiki/Android%E4%BC%91%E7%9C%A0%E6%9C%BA%E5%88%B6)           
