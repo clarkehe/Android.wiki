@@ -83,7 +83,7 @@
 
 
 ### 产品
-产品1：我对产品的看法             
+产品1：[我对产品的看法](https://github.com/clarkehe/work/wiki/%E6%88%91%E5%AF%B9%E4%BA%A7%E5%93%81%E7%9A%84%E7%9C%8B%E6%B3%95)             
 产品2（转）[Pony对QQMail的邮件摘录](http://wenku.baidu.com/view/d7f60a8471fe910ef12df8a0.html)
 
 ### 转载
