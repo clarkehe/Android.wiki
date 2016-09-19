@@ -15,7 +15,7 @@ Android略有不同，是引用了Early suspend的概念。这个机制定义了
 
 Android系统进入休眠的过程大概如下：       
 （1）系统开机后进入Active状态，此时系统开始计时，当计时时间到了或者用户按下了开关键，系统会进入Early suspend状态，如果在Early suspend状态有任何用户activity发生，比如按键等，将重置系统计数器，同时重新进入Active状态。        
-（2）如果在Early suspend状态系统判断没有partial wake lock，则进入真正的suspend状态，即sleep状态。此时，系统CPU进入休眠。      
+（2）如果在Early suspend状态系统判断没有partial wake lock，则进入真正的suspend状态，即sleep状态。此时，系统CPU进入休眠（深度休眠）。      
 （3）系统处于sleep状态时，如果检测到任何一个可以唤醒系统的条件，则CPU会从sleep中唤醒，并回到Active状态。 
 
 Android有一个控制系统休眠的机制叫Wake Lock，App也是通过这个机制来控制系统是否进入休眠状态。
