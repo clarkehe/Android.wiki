@@ -379,7 +379,7 @@ SurfaceTexture在java层有一个重要的接口：
 ```
 这个接口的作用就是从image stream(也就是作为producer的Surface）取出最近的帧来更新材质图像（就是构造中传给SurfaceTexture的texName）。
 
-这个接口最终在Native的实现的，这就到了C++层的GLConsumer。updateTexImage最张会调用GLConsumer的updateTexImage()方法（[源码](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/jni/android/graphics/SurfaceTexture.cpp#287)）。
+这个接口最终在Native的实现的，这就到了C++层的GLConsumer。updateTexImage最后会调用GLConsumer的updateTexImage()方法（[源码](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/jni/android/graphics/SurfaceTexture.cpp#287)）。
 ```c++
 status_t GLConsumer::updateTexImage() {
     ATRACE_CALL();
@@ -463,7 +463,7 @@ status_t GLConsumer::bindTextureImageLocked() {
 ```
 bindTextureImageLocked逻辑也很简单，glBindTexture生成texName对应的EGLTextureObject对象，接着通过工具类EglImage变量mCurrentTextureImage实现最终的绑定。
 
-补充说下的是，acquireBufferLocked获取的是帧图像的缓存，这个缓存被mCurrentTextureImage（EglImage）引用，最终生成了EGLImageKHR mEglImage，最终的绑定是mEglImage与材质之间的绑定。
+补充说下的是，acquireBufferLocked获取的是帧图像的缓存，这个缓存被mCurrentTextureImage（EglImage）引用，生成了EGLImageKHR mEglImage，最终的绑定是mEglImage与材质之间的绑定。可看下面的代码，就可理清有关系。
 
 ```c++
 status_t GLConsumer::acquireBufferLocked(BufferQueue::BufferItem *item,
