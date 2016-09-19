@@ -41,7 +41,7 @@ Wake Lock有几种不同的类型，各种锁的类型对CPU 、屏幕、键盘�
 （3）SCREEN_BRIGHT_WAKE_LOCK：保持CPU 运转，允许保持屏幕高亮显示，允许关闭键盘灯；                  
 （4）FULL_WAKE_LOCK：保持CPU 运转，保持屏幕高亮显示，键盘灯也保持亮度。                 
 
-有人有图总结了不同电源状态(电源状态就是对应上面四种不同类型的wake lock)条件下，设备的状态及休眠过程。
+有人用图总结了不同电源状态(电源状态就是对应上面四种不同类型的wake lock)条件下，设备的状态及休眠过程。
 
 ![wake type](https://github.com/clarkehe/work/blob/master/doc/wake_type.jpg)
 ![wake type and sleep](https://github.com/clarkehe/work/blob/master/doc/wake_type_and_sleep.jpg)
