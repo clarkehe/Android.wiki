@@ -84,7 +84,9 @@
 
 ### 产品
 产品1：[我对产品的看法](https://github.com/clarkehe/work/wiki/%E6%88%91%E5%AF%B9%E4%BA%A7%E5%93%81%E7%9A%84%E7%9C%8B%E6%B3%95)             
-产品2（转）[Pony对QQMail的邮件摘录](http://wenku.baidu.com/view/d7f60a8471fe910ef12df8a0.html)
+产品2（转）[Pony对QQMail的邮件摘录](http://wenku.baidu.com/view/d7f60a8471fe910ef12df8a0.html)            
+产品3（转）[马化腾培训教材：让产品自己召人](http://wenku.baidu.com/view/5c53dd27ccbff121dd3683fd.html)          
+产品4（转）[产品设计与用户体验--马化腾](http://wenku.baidu.com/view/a226ad6483d049649a66581d.html)          
 
 ### 转载
 [转载1: 我在Facebook的十点经验分享](https://github.com/clarkehe/work/wiki/%E8%BD%AC%E8%BD%BD1:-%E6%88%91%E5%9C%A8Facebook%E7%9A%84%E5%8D%81%E7%82%B9%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB)   
