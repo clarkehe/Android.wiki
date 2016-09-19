@@ -548,4 +548,4 @@ void GLConsumer::EglImage::bindToTextureTarget(uint32_t texTarget) {
     glEGLImageTargetTexture2DOES(texTarget, (GLeglImageOES)mEglImage);
 }
 ```
-这样整个SurfaceTexture的逻辑就清楚了，本质就是GLConsumer，引用着一个材质texName，从生成者Surface中获取最新帧缓存，并绑定到TexName。
+**这样整个SurfaceTexture的逻辑就清楚了，本质就是GLConsumer，引用着一个材质texName，从生成者Surface中获取最新帧缓存，并绑定到TexName。**
