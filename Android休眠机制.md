@@ -20,9 +20,9 @@ Android系统进入休眠的过程大概如下：
 （2）如果在Early suspend状态系统判断没有partial wake lock，则进入真正的suspend状态，即sleep状态。此时，系统CPU进入休眠（深度休眠）。      
 （3）系统处于sleep状态时，如果检测到任何一个可以唤醒系统的条件，则CPU会从sleep中唤醒，并回到Active状态（也有可能回到Early suspend状态）。 
 
-Wake lock是android电源管理中很重要的机制。它是一种锁的机制, 只要有任务拿着这个锁, 系统就无法进入休眠, 可以被用户态进程和内核线程获得。这个锁可以是有超时的或者是没有超时的, 超时的锁会在时间过去以后自动解锁。如果没有锁了或者超时了, 内核就会启动标准linux的那套休眠机制机制来进入休眠。
+Wake Lock是android电源管理中很重要的机制。它是一种锁的机制, 只要有任务拿着这个锁, 系统就无法进入休眠, 可以被用户态进程和内核线程获得。这个锁可以是有超时的或者是没有超时的, 超时的锁会在时间过去以后自动解锁。如果没有锁了或者超时了, 内核就会启动标准linux的那套休眠机制机制来进入休眠。
 
-只要有一个wake lock是active的，系统是无法休眠的，而android的app可以申请这样的wake lock，app有bug了，系统就无法休眠。app获取wake lock的代码如下：
+只要有一个Wake Lock是active的，系统是无法休眠的，而android的app可以申请这样的Wake Lock，app有bug了，系统就无法休眠。app获取wake lock的代码如下：
 
 ```java
 PowerManager pm = (PowerManager) mContext.getSystemService(Context.POWER_SERVICE);
@@ -35,13 +35,13 @@ if (wakeLock != null) {
   wakeLock = null;
 }
 ```
-
-wake lock有几种不同的类型，各种锁的类型对CPU 、屏幕、键盘的影响不同：            
+Wake Lock有几种不同的类型，各种锁的类型对CPU 、屏幕、键盘的影响不同：            
 （1）PARTIAL_WAKE_LOCK:保持CPU 运转，屏幕和键盘灯有可能是关闭的；                          
 （1）SCREEN_DIM_WAKE_LOCK：保持CPU 运转，允许保持屏幕显示但有可能是灰的，允许关闭键盘灯；                     
 （1）SCREEN_BRIGHT_WAKE_LOCK：保持CPU 运转，允许保持屏幕高亮显示，允许关闭键盘灯；                  
 （1）FULL_WAKE_LOCK：保持CPU 运转，保持屏幕高亮显示，键盘灯也保持亮度。                 
  
 有人有图总结了不同电源状态(电源状态就是对应上面四种不同类型的wake lock)条件下，设备的状态及休眠过程。
+
 ![wake type](https://github.com/clarkehe/work/blob/master/doc/wake_type.jpg)
 ![wake type and sleep](https://github.com/clarkehe/work/blob/master/doc/wake_type_and_sleep.jpg)
