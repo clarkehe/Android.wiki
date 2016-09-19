@@ -11,9 +11,11 @@
 
 冻结进程是内核把进程列表中所有的进程的状态都设置为停止，并且保存下所有进程的上下文。所有的进程都还在，只在进入了supspend的状态，可以通过命令行参数suspend或恢复某个进程。在oppo手机上就曾发现，如果设置手机为省电模式，系统会将后台app的所有进程全部supspend，虽然手机还没有进入休眠状态。如果手机已经root，可通过命令行对suspend的进程进行恢复。
 
-Android略有不同，是引用了Early suspend的概念。这个机制定义了在suspend的早期，关闭显示屏的时候，一些和显示屏相关的设备，比如背光、重力感应器和触摸屏等设备都应该被关掉。Earyl suspend应该是在熄屏后，提前将一些不会用到的设置关闭。
+Android略有不同，是引用了Early suspend的概念。这个机制定义了在suspend的早期，关闭显示屏的时候，一些和显示屏相关的设备，比如背光、重力感应器和触摸屏等设备都应该被关掉。Earyl suspend应该是在熄屏后，提前将一些不会用到的设备关闭。
 
 Android系统进入休眠的过程大概如下：       
 （1）系统开机后进入Active状态，此时系统开始计时，当计时时间到了或者用户按下了开关键，系统会进入Early suspend状态，如果在Early suspend状态有任何用户activity发生，比如按键等，将重置系统计数器，同时重新进入Active状态。        
 （2）如果在Early suspend状态系统判断没有partial wake lock，则进入真正的suspend状态，即sleep状态。此时，系统CPU进入休眠。      
-（3）系统处于sleep状态时，如果检测到任何一个可以唤醒系统的条件，则CPU会从sleep中唤醒，并回到Active状态。        
+（3）系统处于sleep状态时，如果检测到任何一个可以唤醒系统的条件，则CPU会从sleep中唤醒，并回到Active状态。 
+
+Android有一个控制系统休眠的机制叫Wake Lock，App也是通过这个机制来控制系统是否进入休眠状态。
