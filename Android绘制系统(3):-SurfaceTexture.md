@@ -31,7 +31,7 @@ Android里可以通过OpenGL接口创建一个材质，返回就是材质ID。
         GlUtil.checkGlError("loadImageTexture");
 ```
 
-最后，将位图关联到材质。
+最后，将位图关联到材质（也可以不关联位图，不关联的话，就只有EGLTextureObject对象，但EGLTextureObject不持有图像数据）。
 ```java
         //会自动关联到上面Bind的材质（就是当前的活动材质），材质会对应一个EGLTextureObject对象, 这个对象通过GGLSurface会分配空间。
         //这里是把bitmap的像素点，复制到了材质的缓存。材质可能理解为OpenGL环境的中一幅位图。
@@ -318,7 +318,7 @@ int copyPixels(
         nativeInit(false, texName, singleBufferMode, new WeakReference<SurfaceTexture>(this));
     }
 ```
-第一个参数int texName，就是创建的材质ID，批一个是缓存模式，先不理。SurfaceTexture在JAVA层就是一个壳，真正的初始化是在Native层。
+第一个参数int texName，就是创建的材质ID，批一个是缓存模式，先不理。SurfaceTexture在JAVA层就是一个壳，真正的初始化是在Native层（[源码](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/jni/android/graphics/SurfaceTexture.cpp#230)）。
 ```c
 static void SurfaceTexture_init(JNIEnv* env, jobject thiz, jboolean isDetached,
         jint texName, jboolean singleBufferMode, jobject weakThiz)
@@ -365,3 +365,187 @@ static void SurfaceTexture_init(JNIEnv* env, jobject thiz, jboolean isDetached,
 又看到了producer与consumer，前面说过Surface是生成者，SurfaceTexture是消费者，这里就可以证明。**SurfaceTexture在Native层的实现就是GLConsumer**，isDetached＝false时，GLConsumer引用了consumer及材质ID texName。
 
 接下来分析下GLConsumer的功能，及如何使用consumer与texName的。
+
+SurfaceTexture在java层有一个重要的接口：
+```java
+    /**
+     * Update the texture image to the most recent frame from the image stream.  This may only be
+     * called while the OpenGL ES context that owns the texture is current on the calling thread.
+     * It will implicitly bind its texture to the GL_TEXTURE_EXTERNAL_OES texture target.
+     */
+    public void updateTexImage() {
+        nativeUpdateTexImage();
+    }
+```
+这个接口的作用就是从image stream(也就是作为producer的Surface）取出最近的帧来更新材质图像（就是构造中传给SurfaceTexture的texName）。
+
+这个接口最终在Native的实现的，这就到了C++层的GLConsumer。updateTexImage最张会调用GLConsumer的updateTexImage()方法（[源码](http://androidxref.com/5.0.0_r2/xref/frameworks/base/core/jni/android/graphics/SurfaceTexture.cpp#287)）。
+```c++
+status_t GLConsumer::updateTexImage() {
+    ATRACE_CALL();
+    ST_LOGV("updateTexImage");
+    Mutex::Autolock lock(mMutex);
+
+    if (mAbandoned) {
+        ST_LOGE("updateTexImage: GLConsumer is abandoned!");
+        return NO_INIT;
+    }
+
+    // Make sure the EGL state is the same as in previous calls.
+    status_t err = checkAndUpdateEglStateLocked();
+    if (err != NO_ERROR) {
+        return err;
+    }
+
+    BufferQueue::BufferItem item;
+
+    // Acquire the next buffer.
+    // In asynchronous mode the list is guaranteed to be one buffer
+    // deep, while in synchronous mode we use the oldest buffer.
+    err = acquireBufferLocked(&item, 0);
+    if (err != NO_ERROR) {
+        if (err == BufferQueue::NO_BUFFER_AVAILABLE) {
+            // We always bind the texture even if we don't update its contents.
+            ST_LOGV("updateTexImage: no buffers were available");
+            glBindTexture(mTexTarget, mTexName);
+            err = NO_ERROR;
+        } else {
+            ST_LOGE("updateTexImage: acquire failed: %s (%d)",
+                strerror(-err), err);
+        }
+        return err;
+    }
+
+    // Release the previous buffer.
+    err = updateAndReleaseLocked(item);
+    if (err != NO_ERROR) {
+        // We always bind the texture.
+        glBindTexture(mTexTarget, mTexName);
+        return err;
+    }
+
+    // Bind the new buffer to the GL texture, and wait until it's ready.
+    return bindTextureImageLocked();
+}
+```
+updateTexImage大概分三步，首先获取最近帧的buffer，接着释放上次获取的buffer，最后一步最关键将buffer绑定到材质。
+```c++
+status_t GLConsumer::bindTextureImageLocked() {
+    if (mEglDisplay == EGL_NO_DISPLAY) {
+        ALOGE("bindTextureImage: invalid display");
+        return INVALID_OPERATION;
+    }
+
+    GLint error;
+    while ((error = glGetError()) != GL_NO_ERROR) {
+        ST_LOGW("bindTextureImage: clearing GL error: %#04x", error);
+    }
+
+    glBindTexture(mTexTarget, mTexName);
+    if (mCurrentTexture == BufferQueue::INVALID_BUFFER_SLOT &&
+            mCurrentTextureImage == NULL) {
+        ST_LOGE("bindTextureImage: no currently-bound texture");
+        return NO_INIT;
+    }
+
+    status_t err = mCurrentTextureImage->createIfNeeded(mEglDisplay,
+                                                        mCurrentCrop);
+    if (err != NO_ERROR) {
+        ST_LOGW("bindTextureImage: can't create image on display=%p slot=%d",
+                mEglDisplay, mCurrentTexture);
+        return UNKNOWN_ERROR;
+    }
+    mCurrentTextureImage->bindToTextureTarget(mTexTarget);
+    ...
+    // Wait for the new buffer to be ready.
+    return doGLFenceWaitLocked();
+}
+```
+bindTextureImageLocked逻辑也很简单，glBindTexture生成texName对应的EGLTextureObject对象，接着通过工具类EglImage变量mCurrentTextureImage实现最终的绑定。
+
+补充说下的是，acquireBufferLocked获取的是帧图像的缓存，这个缓存被mCurrentTextureImage（EglImage）引用，最终生成了EGLImageKHR mEglImage，最终的绑定是mEglImage与材质之间的绑定。
+
+```c++
+status_t GLConsumer::acquireBufferLocked(BufferQueue::BufferItem *item,
+        nsecs_t presentWhen) {
+    status_t err = ConsumerBase::acquireBufferLocked(item, presentWhen);
+    if (err != NO_ERROR) {
+        return err;
+    }
+
+    // If item->mGraphicBuffer is not null, this buffer has not been acquired
+    // before, so any prior EglImage created is using a stale buffer. This
+    // replaces any old EglImage with a new one (using the new buffer).
+    if (item->mGraphicBuffer != NULL) {
+        int slot = item->mBuf;
+        mEglSlots[slot].mEglImage = new EglImage(item->mGraphicBuffer);
+    }
+
+    return NO_ERROR;
+}
+
+status_t GLConsumer::updateAndReleaseLocked(const BufferQueue::BufferItem& item)
+{
+...
+    // Update the GLConsumer state.
+    mCurrentTexture = buf;
+    mCurrentTextureImage = mEglSlots[buf].mEglImage;
+...
+    return err;
+}
+
+GLConsumer::EglImage::EglImage(sp<GraphicBuffer> graphicBuffer) :
+    mGraphicBuffer(graphicBuffer),
+    mEglImage(EGL_NO_IMAGE_KHR),
+    mEglDisplay(EGL_NO_DISPLAY) {
+}
+
+status_t GLConsumer::EglImage::createIfNeeded(EGLDisplay eglDisplay,
+                                              const Rect& cropRect,
+                                              bool forceCreation) {
+...
+    // If there's no image, create one.
+    if (mEglImage == EGL_NO_IMAGE_KHR) {
+        mEglDisplay = eglDisplay;
+        mCropRect = cropRect;
+        mEglImage = createImage(mEglDisplay, mGraphicBuffer, mCropRect);
+    }
+...
+    return OK;
+}
+
+EGLImageKHR GLConsumer::EglImage::createImage(EGLDisplay dpy,
+        const sp<GraphicBuffer>& graphicBuffer, const Rect& crop) {
+    EGLClientBuffer cbuf = (EGLClientBuffer)graphicBuffer->getNativeBuffer();
+    EGLint attrs[] = {
+        EGL_IMAGE_PRESERVED_KHR,        EGL_TRUE,
+        EGL_IMAGE_CROP_LEFT_ANDROID,    crop.left,
+        EGL_IMAGE_CROP_TOP_ANDROID,     crop.top,
+        EGL_IMAGE_CROP_RIGHT_ANDROID,   crop.right,
+        EGL_IMAGE_CROP_BOTTOM_ANDROID,  crop.bottom,
+        EGL_NONE,
+    };
+    if (!crop.isValid()) {
+        // No crop rect to set, so terminate the attrib array before the crop.
+        attrs[2] = EGL_NONE;
+    } else if (!isEglImageCroppable(crop)) {
+        // The crop rect is not at the origin, so we can't set the crop on the
+        // EGLImage because that's not allowed by the EGL_ANDROID_image_crop
+        // extension.  In the future we can add a layered extension that
+        // removes this restriction if there is hardware that can support it.
+        attrs[2] = EGL_NONE;
+    }
+    EGLImageKHR image = eglCreateImageKHR(dpy, EGL_NO_CONTEXT,
+            EGL_NATIVE_BUFFER_ANDROID, cbuf, attrs);
+    if (image == EGL_NO_IMAGE_KHR) {
+        EGLint error = eglGetError();
+        ALOGE("error creating EGLImage: %#x", error);
+    }
+    return image;
+}
+
+void GLConsumer::EglImage::bindToTextureTarget(uint32_t texTarget) {
+    glEGLImageTargetTexture2DOES(texTarget, (GLeglImageOES)mEglImage);
+}
+```
+这样整个SurfaceTexture的逻辑就清楚了，本质就是GLConsumer，引用着一个材质texName，从生成者Surface中获取最新帧缓存，并绑定到TexName。
