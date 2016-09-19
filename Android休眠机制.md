@@ -32,7 +32,7 @@ wakeLock.acquire();
 //别忘了在操作完毕之后释放掉
 if (wakeLock != null) {
    wakeLock.release();
-  wakeLock = null;
+   wakeLock = null;
 }
 ```
 Wake Lock有几种不同的类型，各种锁的类型对CPU 、屏幕、键盘的影响不同：            
