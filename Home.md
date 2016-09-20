@@ -1,4 +1,4 @@
-### Android技术
+### Android
 [Android(1): Activity生命周期中的onSaveInstanceState](https://github.com/clarkehe/work/wiki/Android(1):-Activity%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%AD%E7%9A%84onSaveInstanceState)          
 [Android(2): 事件分发机制](https://github.com/clarkehe/work/wiki/Android(2):-%E4%BA%8B%E4%BB%B6%E5%88%86%E5%8F%91%E6%9C%BA%E5%88%B6)        
 [Android(3): Service Intent must be explicit 异常解决](https://github.com/clarkehe/work/wiki/Android(3):-Service-Intent-must-be-explicit-%E5%BC%82%E5%B8%B8%E8%A7%A3%E5%86%B3)           
@@ -10,8 +10,7 @@
 [Android(9): 国产机的那些坑](https://github.com/clarkehe/work/wiki/Android(9):-%E5%9B%BD%E4%BA%A7%E6%9C%BA%E7%9A%84%E9%82%A3%E4%BA%9B%E5%9D%91)           
 [Android(10): 进程保活实战](https://github.com/clarkehe/work/wiki/Android(10):-%E8%BF%9B%E7%A8%8B%E4%BF%9D%E6%B4%BB%E5%AE%9E%E6%88%98)              
 [Android(11): 代码混淆](https://github.com/clarkehe/work/wiki/Android(11):-%E4%BB%A3%E7%A0%81%E6%B7%B7%E6%B7%86)            
-[Android(12): APK签名](https://github.com/clarkehe/work/wiki/Android(12):-APK%E7%AD%BE%E5%90%8D)      
-[Android(13): 从PC端开发角度看移动端开发](https://github.com/clarkehe/work/wiki/Android(13):-%E4%BB%8EPC%E7%AB%AF%E5%BC%80%E5%8F%91%E8%A7%92%E5%BA%A6%E7%9C%8B%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%BC%80%E5%8F%91)      
+[Android(12): APK签名](https://github.com/clarkehe/work/wiki/Android(12):-APK%E7%AD%BE%E5%90%8D)           
 [Android(14): Dialog、AlertDialog、PopupWindow、DialogFragment](https://github.com/clarkehe/work/wiki/Android(14):-Dialog%E3%80%81AlertDialog%E3%80%81PopupWindow%E3%80%81DialogFragment)                 
 [Android(15): Handling Runtime Changes（屏幕方向发生变化）](https://github.com/clarkehe/work/wiki/Android(15):-Handling-Runtime-Changes%EF%BC%88%E5%B1%8F%E5%B9%95%E6%96%B9%E5%90%91%E5%8F%91%E7%94%9F%E5%8F%98%E5%8C%96%EF%BC%89)             
 [Android(16): AsyncTask、Thread区别](https://github.com/clarkehe/work/wiki/Android(16):-AsyncTask%E3%80%81Thread%E5%8C%BA%E5%88%AB)             
@@ -21,9 +20,9 @@
 [Android(20): 下拉刷新的实现](https://github.com/clarkehe/work/wiki/Android(20):-%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0%E7%9A%84%E5%AE%9E%E7%8E%B0)       
 
 ### 绘制系统
-[Android绘制系统(1): Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)          
-[Android绘制系统(2): BufferQueue](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(2):-BufferQueue)              
-[Android绘制系统(3): SurfaceTexture](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(3):-SurfaceTexture)
+[绘制系统(1): Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)          
+[绘制系统(2): BufferQueue](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(2):-BufferQueue)              
+[绘制系统(3): SurfaceTexture](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(3):-SurfaceTexture)
 
 ### 网络
 [网络(1): 两个概念，延迟与丢包率](https://github.com/clarkehe/work/wiki/%E7%BD%91%E7%BB%9C(1):-%E4%B8%A4%E4%B8%AA%E6%A6%82%E5%BF%B5%EF%BC%8C%E5%BB%B6%E8%BF%9F%E4%B8%8E%E4%B8%A2%E5%8C%85%E7%8E%87)      
@@ -51,7 +50,7 @@
 
 ### H5
 
-### Coding
+### Coding及技术
 [Coding(1): 侵入式接口、反向控制、依赖注入](https://github.com/clarkehe/work/wiki/Coding(1):-%E4%BE%B5%E5%85%A5%E5%BC%8F%E6%8E%A5%E5%8F%A3%E3%80%81%E5%8F%8D%E5%90%91%E6%8E%A7%E5%88%B6%E3%80%81%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5)              
 [Coding(2): 函数式编程、响应函数式编程](https://github.com/clarkehe/work/wiki/Coding(2):-%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B%E3%80%81%E5%93%8D%E5%BA%94%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B)             
 [Coding(3): 闭包、Lambda表达式](https://github.com/clarkehe/work/wiki/Coding(3):-%E9%97%AD%E5%8C%85%E3%80%81Lambda%E8%A1%A8%E8%BE%BE%E5%BC%8F)                          
@@ -59,6 +58,9 @@
 [Coding(5): 抽象思维](https://github.com/clarkehe/work/wiki/Coding(5):-%E6%8A%BD%E8%B1%A1%E6%80%9D%E7%BB%B4)            
 [Coding(6): 注解及ButterKnife](https://github.com/clarkehe/work/wiki/Coding(6):-%E6%B3%A8%E8%A7%A3%E5%8F%8AButterKnife)        
 [Coding(7): Glide使用及注意的地方](https://github.com/clarkehe/work/wiki/Coding(7):-Glide%E4%BD%BF%E7%94%A8%E5%8F%8A%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)             
+[Coding(8): 从PC角度看移动端开发技术](https://github.com/clarkehe/work/wiki/Android(13):-%E4%BB%8EPC%E7%AB%AF%E5%BC%80%E5%8F%91%E8%A7%92%E5%BA%A6%E7%9C%8B%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%BC%80%E5%8F%91) 
+
+###架构
        
 ###视频编解码
 [视频(1): 编码模式](https://github.com/clarkehe/work/wiki/%E8%A7%86%E9%A2%91(1):-%E7%BC%96%E7%A0%81%E6%A8%A1%E5%BC%8F)
@@ -80,7 +82,6 @@
 ### 项目经验
 [项目经验(1): 手游宝一年的总结](https://github.com/clarkehe/work/wiki/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E9%AA%8C(1):-%E6%89%8B%E6%B8%B8%E5%AE%9D%E4%B8%80%E5%B9%B4%E7%9A%84%E6%80%BB%E7%BB%93)           
 [项目经验(2): 评价与考核](https://github.com/clarkehe/work/wiki/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E9%AA%8C(2):-%E8%AF%84%E4%BB%B7%E4%B8%8E%E8%80%83%E6%A0%B8)            
-
 
 ### 产品
 产品1：[我对产品的看法](https://github.com/clarkehe/work/wiki/%E6%88%91%E5%AF%B9%E4%BA%A7%E5%93%81%E7%9A%84%E7%9C%8B%E6%B3%95)             
