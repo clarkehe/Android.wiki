@@ -66,7 +66,7 @@ Wake Lock有几种不同的类型，各种锁的类型对CPU 、屏幕、键盘�
 * 在指定的时刻到来时执行某项操作。如你已经设定了一个闹钟时间，当该时间到来时，AlarmManager就为我们广播一个已设定的Intent，通过这个intent来执行一些操作。
 * 以指定的时间间隔周期性的执行某项操作。
 
-使用alarm，使用的系统接供的接口就可以了，可以参考[官方文档](https://developer.android.com/reference/android/app/AlarmManager.html)。
+使用alarm，使用系统接供的接口就可以了，可以参考[官方文档](https://developer.android.com/reference/android/app/AlarmManager.html)。
 ```java
     public void set(int type, long triggerAtMillis, PendingIntent operation) {
         setImpl(type, triggerAtMillis, legacyExactLength(), 0, 0, operation, null, null);
