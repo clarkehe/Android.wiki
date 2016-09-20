@@ -2,6 +2,7 @@
 
 现在手机电池的容量有了一定提升，但容量还是有限的，好多智能机型都不支持换电池。在有限的电量前提下，智能机功能强，应用多，电量消耗就是一个问题。至少能做一天一充吧，不然android智能机用起来，电池就是一个很大的硬伤。
 
+### Android休眠机制
 为了解决在有限电池容量条件下，尽可能提升电池的续航能力，android系统引休眠机制。PC和MAC笔记本也有这个机制，相对而言，android系统的休眠机制更复杂些。android内核基于Linux，休眠机制也是基于Linux的，但有一些不同。
 
 通常在Linux中，休眠主要分三个主要的步骤：      
@@ -20,6 +21,7 @@ Android系统进入休眠的过程大概如下：
 （2）如果在Early suspend状态系统判断没有partial wake lock，则进入真正的suspend状态，即sleep状态。此时，系统CPU进入休眠（深度休眠）。      
 （3）系统处于sleep状态时，如果检测到任何一个可以唤醒系统的条件，则CPU会从sleep中唤醒，并回到Active状态（也有可能回到Early suspend状态）。 
 
+### Wake Lock
 Wake Lock是android电源管理中很重要的机制。它是一种锁的机制, 只要有任务拿着这个锁, 系统就无法进入休眠, 可以被用户态进程和内核线程获得。这个锁可以是有超时的或者是没有超时的, 超时的锁会在时间过去以后自动解锁。如果没有锁了或者超时了, 内核就会启动标准linux的那套休眠机制机制来进入休眠。
 
 只要有一个Wake Lock是active的，系统是无法休眠的，而android的app可以申请这样的Wake Lock，app有bug了，系统就无法休眠。app获取wake lock的代码如下：
@@ -45,3 +47,7 @@ Wake Lock有几种不同的类型，各种锁的类型对CPU 、屏幕、键盘�
 
 ![wake type](https://github.com/clarkehe/work/blob/master/doc/wake_type.jpg)
 ![wake type and sleep](https://github.com/clarkehe/work/blob/master/doc/wake_type_and_sleep.jpg)
+
+### Android唤醒机制
+
+### AlarmManager
