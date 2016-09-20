@@ -59,3 +59,26 @@ Wake Lock有几种不同的类型，各种锁的类型对CPU 、屏幕、键盘�
 ![wake type and sleep](https://github.com/clarkehe/work/blob/master/doc/wake_type_and_sleep.jpg)
 
 ### AlarmManager
+说到休眠，就必须讲到AlarmManager。系统在进入休眠后，进程suspend，CPU进入休眠状态。可能有些任务或事情在系统休眠后也要能执行或完成，如闹钟，wx要能在后台正常接收消息等，这就就要借助alarm机制。
+
+系统在休眠后，只有系统时钟RTC（Real Time Clock）在进行工作，RTC是一个独立的硬件时钟，可以在CPU休眠时正常运行，在预设的时间到达时，通过中断唤醒CPU。AlarmManager是Android系统封装的用于管理RTC的模块。AlarmManager有两种形式：
+
+* 在指定的时刻到来时执行某项操作。如你已经设定了一个闹钟时间，当该时间到来时，AlarmManager就为我们广播一个已设定的Intent，通过这个intent来执行一些操作。
+* 以指定的时间间隔周期性的执行某项操作。
+
+使用alarm，使用的系统接供的接口就可以了，可以参考[官方文档](https://developer.android.com/reference/android/app/AlarmManager.html)。
+```java
+    public void set(int type, long triggerAtMillis, PendingIntent operation) {
+        setImpl(type, triggerAtMillis, legacyExactLength(), 0, 0, operation, null, null);
+    }
+
+    public void setRepeating(int type, long triggerAtMillis,
+            long intervalMillis, PendingIntent operation) {
+        setImpl(type, triggerAtMillis, legacyExactLength(), intervalMillis, 0, operation, null,
+                null);
+    }
+```
+
+使用alarm要注意2个问题：
+* alarm会唤醒CPU，频繁的操作也会耗电。
+* alarm的时间精度。由于每个app都能独立设置alarm，4.4+后系统为了避免alarm频繁唤醒CPU，会将alarm集中处理，这也影响了alram的时间精度。如果要设置时间精确的alarm，可参考文档。
