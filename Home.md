@@ -83,6 +83,7 @@
 ### 项目经验
 [项目经验(1): 手游宝一年的总结](https://github.com/clarkehe/work/wiki/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E9%AA%8C(1):-%E6%89%8B%E6%B8%B8%E5%AE%9D%E4%B8%80%E5%B9%B4%E7%9A%84%E6%80%BB%E7%BB%93)           
 [项目经验(2): 评价与考核](https://github.com/clarkehe/work/wiki/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E9%AA%8C(2):-%E8%AF%84%E4%BB%B7%E4%B8%8E%E8%80%83%E6%A0%B8)            
+项目经验3：[技术Leader的职责](https://github.com/clarkehe/work/wiki/%E4%BD%9C%E4%B8%BA%E6%8A%80%E6%9C%AFLeader%E7%9A%84%E8%81%8C%E8%B4%A3)
 
 ### 产品
 产品1：[我对产品的看法](https://github.com/clarkehe/work/wiki/%E6%88%91%E5%AF%B9%E4%BA%A7%E5%93%81%E7%9A%84%E7%9C%8B%E6%B3%95)             
