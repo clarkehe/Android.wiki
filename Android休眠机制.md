@@ -20,14 +20,14 @@ Linux系统的休眠主要包括三个主要的步骤：
 
 在oppo手机上就曾发现，如果设置手机为省电模式，系统会将后台app的所有进程全部supspend，虽然手机还没有进入休眠状态。如果手机已经root，可通过命令行对suspend的进程进行（唤醒）恢复。
 
-Android略有不同，引入了Early suspend的概念。这个机制定义了在suspend的早期，关闭显示屏的时候，一些和显示屏相关的设备，比如背光、重力感应器和触摸屏等设备都应该被关掉。但是此时系统可能还有持有wake lock的任务在运行，如音乐播放，或者扫描sd卡上的文件等，这个时候整个系统还不能进入真正休眠，直到所有的wake lock都没释放。Earyl suspend是在熄屏后，提前将一些不会用到的设备关闭。
+Android略有不同，引入了Early suspend的概念。这个机制定义了在suspend的早期，关闭显示屏的时候，一些和显示屏相关的设备，比如背光、重力感应器和触摸屏等设备都应该被关掉。但是此时系统可能还有持有wake lock的任务在运行，如音乐播放，或者扫描sd卡上的文件等，这个时候整个系统还不能进入真正休眠，直到所有的wake lock都没释放。Early suspend是在熄屏后，提前将一些不会用到的设备关闭。
 
 与Early suspend相对应，Android还有一个Late resume的概念。Late resume是指Android退出休眠后，唤醒在Early suspend关闭的设备。唤醒与休眠的顺序是相反的。
 
 Android系统进入休眠的过程大概如下：       
 * 系统开机后进入Active状态，此时系统开始计时。当不操作手机的休眠计时时间到了或者用户按下了电源键，系统会进入Early suspend状态。如果在Early suspend状态有任何用户activity发生，比如按键、充电等，将重置系统计数器，同时重新进入Active状态。        
 * 如果在Early suspend状态系统判断没有partial wake lock，则进入真正的suspend状态，即sleep状态。此时，系统CPU进入休眠（深度休眠）。      
-* 系统处于sleep状态时，如果检测到任何一个可以唤醒系统的条件（如按下电源键、开始充电、alarm等），则CPU会从sleep中唤醒，并回到Active状态（也有可能回到Early suspend状态）。            
+* 系统处于sleep状态时，如果检测到任何一个可以唤醒系统的条件（如按下电源键、开始充电、alarm、来电、短信等），则CPU会从sleep中唤醒，并回到Active状态（也有可能回到Early suspend状态）。            
 
 ![sleep](https://github.com/clarkehe/work/blob/master/doc/sleep_diagram.gif)    ![wake](https://github.com/clarkehe/work/blob/master/doc/wake_diagram.gif)
 
@@ -81,4 +81,4 @@ Wake Lock有几种不同的类型，各种锁的类型对CPU 、屏幕、键盘�
 
 使用alarm要注意2个问题：
 * alarm会唤醒CPU，频繁的操作也会耗电。
-* alarm的时间精度。由于每个app都能独立设置alarm，4.4+后系统为了避免alarm频繁唤醒CPU，会将alarm集中处理，这也影响了alram的时间精度。如果要设置时间精确的alarm，可参考文档。
+* alarm的时间精度。由于每个app都能独立设置alarm，4.4+后系统为了避免alarm频繁唤醒CPU，会将alarm集中处理(对齐），这也影响了alram的时间精度。如果要设置时间精确的alarm，可参考文档。
