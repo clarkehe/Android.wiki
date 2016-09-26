@@ -55,7 +55,7 @@ android.support.v4.app.BackStackRecord.commitAllowingStateLoss(ProGuard:617)
 ```
 还有一种方法时，将Add Fragment的时机延迟到Activity的onResume方法。
 
-异常2也是Host Activity的生命周期问题。在Add Fragment时，Host Activity是已经Destroy了。此时Add Fragment已经没有会任何意义了。处理起来很简单，在Add Fragment前判断下Host Activity的状态，如果Destroy了，就直接返回。
+异常2也是Host Activity的生命周期问题。在Add Fragment时，Host Activity是已经Destroy了。此时Add Fragment已经没有意义了。处理起来很简单，在Add Fragment前判断下Host Activity的状态，如果Destroy了，就直接返回。
 ```java
         if (fragmentActivity == null || fragmentActivity.isFinishing() || isAdded()) {
             return;
