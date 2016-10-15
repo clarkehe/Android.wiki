@@ -1,24 +1,4 @@
-### Android
-[Android(1): Activity生命周期中的onSaveInstanceState](https://github.com/clarkehe/work/wiki/Android(1):-Activity%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%AD%E7%9A%84onSaveInstanceState)          
-[Android(2): 事件分发机制](https://github.com/clarkehe/work/wiki/Android(2):-%E4%BA%8B%E4%BB%B6%E5%88%86%E5%8F%91%E6%9C%BA%E5%88%B6)        
-[Android(3): Service Intent must be explicit 异常解决](https://github.com/clarkehe/work/wiki/Android(3):-Service-Intent-must-be-explicit-%E5%BC%82%E5%B8%B8%E8%A7%A3%E5%86%B3)           
-[Android(4): ClassLoader与MultiDex分包](https://github.com/clarkehe/work/wiki/Android(4):-ClassLoader%E4%B8%8EMultiDex%E5%88%86%E5%8C%85)         
-[Android(5): Set service foreground with notification](https://github.com/clarkehe/work/wiki/Android(5):-Set-service-foreground-with-notification)             
-[Android(6): Get running app for Android 5.1](https://github.com/clarkehe/work/wiki/Android(6):-Get-running-app-for-Android-5.1)        
-[Android(7): Crash及ANR捕捉上报](https://github.com/clarkehe/work/wiki/Android(7):-Crash%E5%8F%8AANR%E6%8D%95%E6%8D%89%E4%B8%8A%E6%8A%A5)         
-[Android(8): 代码质量检查](https://github.com/clarkehe/work/wiki/Android(8):-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E6%A3%80%E6%9F%A5)       
-[Android(9): 国产机的那些坑](https://github.com/clarkehe/work/wiki/Android(9):-%E5%9B%BD%E4%BA%A7%E6%9C%BA%E7%9A%84%E9%82%A3%E4%BA%9B%E5%9D%91)           
-[Android(10): 进程保活实战](https://github.com/clarkehe/work/wiki/Android(10):-%E8%BF%9B%E7%A8%8B%E4%BF%9D%E6%B4%BB%E5%AE%9E%E6%88%98)              
-[Android(11): 代码混淆](https://github.com/clarkehe/work/wiki/Android(11):-%E4%BB%A3%E7%A0%81%E6%B7%B7%E6%B7%86)            
-[Android(12): APK签名](https://github.com/clarkehe/work/wiki/Android(12):-APK%E7%AD%BE%E5%90%8D)           
-[Android(14): Dialog、AlertDialog、PopupWindow、DialogFragment](https://github.com/clarkehe/work/wiki/Android(14):-Dialog%E3%80%81AlertDialog%E3%80%81PopupWindow%E3%80%81DialogFragment)                 
-[Android(15): Handling Runtime Changes（屏幕方向发生变化）](https://github.com/clarkehe/work/wiki/Android(15):-Handling-Runtime-Changes%EF%BC%88%E5%B1%8F%E5%B9%95%E6%96%B9%E5%90%91%E5%8F%91%E7%94%9F%E5%8F%98%E5%8C%96%EF%BC%89)             
-[Android(16): AsyncTask、Thread区别](https://github.com/clarkehe/work/wiki/Android(16):-AsyncTask%E3%80%81Thread%E5%8C%BA%E5%88%AB)             
-[android(17): View三大属性参数：attrs、defStyleAttr、defStyleRes](https://github.com/clarkehe/work/wiki/android(17):-View%E4%B8%89%E5%A4%A7%E5%B1%9E%E6%80%A7%E5%8F%82%E6%95%B0%EF%BC%9Aattrs%E3%80%81defStyleAttr%E3%80%81defStyleRes)              
-[android(18): Fragment常见的坑](https://github.com/clarkehe/work/wiki/android(18):-Fragment%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91)      
-[Android(19): ViewController的设计](https://github.com/clarkehe/work/wiki/Android(19):-ViewController%E7%9A%84%E8%AE%BE%E8%AE%A1)                 
-[Android(20): 下拉刷新的实现](https://github.com/clarkehe/work/wiki/Android(20):-%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0%E7%9A%84%E5%AE%9E%E7%8E%B0)       
-
+      
 ### Binder与Ashm
 
 ### 绘制系统
@@ -53,6 +33,11 @@
 
 ### H5
 
+###架构
+       
+###视频编解码
+[视频(1): 编码模式](https://github.com/clarkehe/work/wiki/%E8%A7%86%E9%A2%91(1):-%E7%BC%96%E7%A0%81%E6%A8%A1%E5%BC%8F)
+
 ### 测试
 
 ### Coding技术
@@ -63,10 +48,26 @@
 [Coding(6): 注解及ButterKnife](https://github.com/clarkehe/work/wiki/Coding(6):-%E6%B3%A8%E8%A7%A3%E5%8F%8AButterKnife)        
 [Coding(7): Glide使用及注意的地方](https://github.com/clarkehe/work/wiki/Coding(7):-Glide%E4%BD%BF%E7%94%A8%E5%8F%8A%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)             
 
-###架构
-       
-###视频编解码
-[视频(1): 编码模式](https://github.com/clarkehe/work/wiki/%E8%A7%86%E9%A2%91(1):-%E7%BC%96%E7%A0%81%E6%A8%A1%E5%BC%8F)
+### Android相关
+[Android(1): Activity生命周期中的onSaveInstanceState](https://github.com/clarkehe/work/wiki/Android(1):-Activity%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%AD%E7%9A%84onSaveInstanceState)          
+[Android(2): 事件分发机制](https://github.com/clarkehe/work/wiki/Android(2):-%E4%BA%8B%E4%BB%B6%E5%88%86%E5%8F%91%E6%9C%BA%E5%88%B6)        
+[Android(3): Service Intent must be explicit 异常解决](https://github.com/clarkehe/work/wiki/Android(3):-Service-Intent-must-be-explicit-%E5%BC%82%E5%B8%B8%E8%A7%A3%E5%86%B3)           
+[Android(4): ClassLoader与MultiDex分包](https://github.com/clarkehe/work/wiki/Android(4):-ClassLoader%E4%B8%8EMultiDex%E5%88%86%E5%8C%85)         
+[Android(5): Set service foreground with notification](https://github.com/clarkehe/work/wiki/Android(5):-Set-service-foreground-with-notification)             
+[Android(6): Get running app for Android 5.1](https://github.com/clarkehe/work/wiki/Android(6):-Get-running-app-for-Android-5.1)        
+[Android(7): Crash及ANR捕捉上报](https://github.com/clarkehe/work/wiki/Android(7):-Crash%E5%8F%8AANR%E6%8D%95%E6%8D%89%E4%B8%8A%E6%8A%A5)         
+[Android(8): 代码质量检查](https://github.com/clarkehe/work/wiki/Android(8):-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E6%A3%80%E6%9F%A5)       
+[Android(9): 国产机的那些坑](https://github.com/clarkehe/work/wiki/Android(9):-%E5%9B%BD%E4%BA%A7%E6%9C%BA%E7%9A%84%E9%82%A3%E4%BA%9B%E5%9D%91)           
+[Android(10): 进程保活实战](https://github.com/clarkehe/work/wiki/Android(10):-%E8%BF%9B%E7%A8%8B%E4%BF%9D%E6%B4%BB%E5%AE%9E%E6%88%98)              
+[Android(11): 代码混淆](https://github.com/clarkehe/work/wiki/Android(11):-%E4%BB%A3%E7%A0%81%E6%B7%B7%E6%B7%86)            
+[Android(12): APK签名](https://github.com/clarkehe/work/wiki/Android(12):-APK%E7%AD%BE%E5%90%8D)           
+[Android(14): Dialog、AlertDialog、PopupWindow、DialogFragment](https://github.com/clarkehe/work/wiki/Android(14):-Dialog%E3%80%81AlertDialog%E3%80%81PopupWindow%E3%80%81DialogFragment)                 
+[Android(15): Handling Runtime Changes（屏幕方向发生变化）](https://github.com/clarkehe/work/wiki/Android(15):-Handling-Runtime-Changes%EF%BC%88%E5%B1%8F%E5%B9%95%E6%96%B9%E5%90%91%E5%8F%91%E7%94%9F%E5%8F%98%E5%8C%96%EF%BC%89)             
+[Android(16): AsyncTask、Thread区别](https://github.com/clarkehe/work/wiki/Android(16):-AsyncTask%E3%80%81Thread%E5%8C%BA%E5%88%AB)             
+[android(17): View三大属性参数：attrs、defStyleAttr、defStyleRes](https://github.com/clarkehe/work/wiki/android(17):-View%E4%B8%89%E5%A4%A7%E5%B1%9E%E6%80%A7%E5%8F%82%E6%95%B0%EF%BC%9Aattrs%E3%80%81defStyleAttr%E3%80%81defStyleRes)              
+[android(18): Fragment常见的坑](https://github.com/clarkehe/work/wiki/android(18):-Fragment%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91)      
+[Android(19): ViewController的设计](https://github.com/clarkehe/work/wiki/Android(19):-ViewController%E7%9A%84%E8%AE%BE%E8%AE%A1)                 
+[Android(20): 下拉刷新的实现](https://github.com/clarkehe/work/wiki/Android(20):-%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0%E7%9A%84%E5%AE%9E%E7%8E%B0) 
 
 ### 杂谈
 [从PC角度看移动端开发技术](https://github.com/clarkehe/work/wiki/Android(13):-%E4%BB%8EPC%E7%AB%AF%E5%BC%80%E5%8F%91%E8%A7%92%E5%BA%A6%E7%9C%8B%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%BC%80%E5%8F%91)     
