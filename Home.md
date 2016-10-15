@@ -55,15 +55,13 @@
 
 ### 测试
 
-### Coding及技术
+### Coding技术
 [Coding(1): 侵入式接口、反向控制、依赖注入](https://github.com/clarkehe/work/wiki/Coding(1):-%E4%BE%B5%E5%85%A5%E5%BC%8F%E6%8E%A5%E5%8F%A3%E3%80%81%E5%8F%8D%E5%90%91%E6%8E%A7%E5%88%B6%E3%80%81%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5)              
 [Coding(2): 函数式编程、响应函数式编程](https://github.com/clarkehe/work/wiki/Coding(2):-%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B%E3%80%81%E5%93%8D%E5%BA%94%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B)             
 [Coding(3): 闭包、Lambda表达式](https://github.com/clarkehe/work/wiki/Coding(3):-%E9%97%AD%E5%8C%85%E3%80%81Lambda%E8%A1%A8%E8%BE%BE%E5%BC%8F)                          
 [Coding(4): RxJava](https://github.com/clarkehe/work/wiki/Coding(4):-RxJava)               
-[Coding(5): 抽象思维](https://github.com/clarkehe/work/wiki/Coding(5):-%E6%8A%BD%E8%B1%A1%E6%80%9D%E7%BB%B4)            
 [Coding(6): 注解及ButterKnife](https://github.com/clarkehe/work/wiki/Coding(6):-%E6%B3%A8%E8%A7%A3%E5%8F%8AButterKnife)        
 [Coding(7): Glide使用及注意的地方](https://github.com/clarkehe/work/wiki/Coding(7):-Glide%E4%BD%BF%E7%94%A8%E5%8F%8A%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)             
-[Coding(8): 从PC角度看移动端开发技术](https://github.com/clarkehe/work/wiki/Android(13):-%E4%BB%8EPC%E7%AB%AF%E5%BC%80%E5%8F%91%E8%A7%92%E5%BA%A6%E7%9C%8B%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%BC%80%E5%8F%91) 
 
 ###架构
        
@@ -71,6 +69,8 @@
 [视频(1): 编码模式](https://github.com/clarkehe/work/wiki/%E8%A7%86%E9%A2%91(1):-%E7%BC%96%E7%A0%81%E6%A8%A1%E5%BC%8F)
 
 ### 杂谈
+[从PC角度看移动端开发技术](https://github.com/clarkehe/work/wiki/Android(13):-%E4%BB%8EPC%E7%AB%AF%E5%BC%80%E5%8F%91%E8%A7%92%E5%BA%A6%E7%9C%8B%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%BC%80%E5%8F%91)     
+[抽象思维](https://github.com/clarkehe/work/wiki/Coding(5):-%E6%8A%BD%E8%B1%A1%E6%80%9D%E7%BB%B4)            
 [杂谈(1): 技术方案的选择也要考虑用户的价值与利益](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(1):-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88%E7%9A%84%E9%80%89%E6%8B%A9%E4%B9%9F%E8%A6%81%E8%80%83%E8%99%91%E7%94%A8%E6%88%B7%E7%9A%84%E4%BB%B7%E5%80%BC%E4%B8%8E%E5%88%A9%E7%9B%8A)               
 [杂谈(2): 沟通与团队合作](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(2):-%E6%B2%9F%E9%80%9A%E4%B8%8E%E5%9B%A2%E9%98%9F%E5%90%88%E4%BD%9C)        
 [杂谈(3): 自省沟通](https://github.com/clarkehe/work/wiki/%E6%9D%82%E8%B0%88(3):-%E8%87%AA%E7%9C%81%E6%B2%9F%E9%80%9A)          
