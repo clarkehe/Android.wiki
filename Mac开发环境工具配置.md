@@ -13,7 +13,7 @@
 
 7. 合并分支
 
-Git的详细了解，可参考[Git Pro](https://git-scm.com/book/zh/v2)。
+Git的详细了解，可参考[Git Pro](https://git-scm.com/book/zh/v2)。可以在[github](https://try.github.io/levels/1/challenges/1)在线练习git的相关命令。
 
 ### 环境变量的设置
 
