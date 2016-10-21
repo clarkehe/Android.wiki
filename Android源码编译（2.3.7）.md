@@ -8,6 +8,21 @@
 **环境配置**
 * Java        
 Java的配置要注意是官方Jdk还是OpenJdk，另外还是注意版本，详细看官方描述。我使用是的官方JDK1.6，到Oracle官网下载bin文件。怎么安装bin文件，详细步骤如下：
+
+修改文件/etc/profile，加入：
+export JAVA_HOME=/usr/jdk1.6.0_45
+export PATH=$PATH:$JAVA_HOME/bin
+
+在命令行配置（本质就是创建符号链接，在不同版本JAVA之前切换）：
+sudo update-alternatives --install /usr/bin/java java   /usr/jdk1.6.0_45/bin/java 300
+sudo update-alternatives --install /usr/bin/javac javac /usr/jdk1.6.0_45/bin/javac 300
+（  --install <link> <name> <path> <priority>
+    [--slave <link> <name> <path>] ...
+                           在系统中加入一组替换项.）
+sudo update-alternatives --config java
+sudo update-alternatives --config javac
+（  --config <name>          列出 <名称> 替换组中的可选项，并就使用其中
+                                 哪一个，征询用户的意见.）
 * 依赖组件       
 依赖组件看按照官网描述，就可以了。遇到了一个问题就是其中一个组件的安装有问题，解决如下。
 * GCC G++       
