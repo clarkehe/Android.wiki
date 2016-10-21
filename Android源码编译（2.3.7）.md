@@ -19,6 +19,6 @@ Ubuntu12.04自带的gcc、G++版本是4.6，代码会编译不过。要使用4.4
 ### 编译源码
 遇到的问题
 lib32z-dev没有安装
-gcc-multilib g++-multilib 要使用4.4版本
+gcc-multilib g++-multilib 要使用4.4版本 sudo apt-get install g++-4.4-multilib
 
 ### 运行镜像
