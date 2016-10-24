@@ -44,3 +44,4 @@ lib32z-dev没有安装
 gcc-multilib g++-multilib 要使用4.4版本 sudo apt-get install g++-4.4-multilib
 
 ### 运行镜像
+http://stackoverflow.com/questions/4841908/sdl-init-failure-reason-is-no-available-video-device
