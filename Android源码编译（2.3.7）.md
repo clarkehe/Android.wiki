@@ -30,6 +30,8 @@ sudo update-alternatives --config javac
 ```
 * 依赖组件       
 依赖组件看按照官网描述，就可以了。遇到了一个问题就是其中一个组件的安装有问题，解决如下。
+安装libgl1-mesa-glx:i386，会有提示，但不能安装libgl1-mesa-dri:i386，否则会导致ubuntu不能正常启动。
+
 * GCC G++       
 Ubuntu12.04自带的gcc、G++版本是4.6，代码会编译不过。要使用4.4版本，安装命令如下：
 * 其他     
