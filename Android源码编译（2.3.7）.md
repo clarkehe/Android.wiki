@@ -34,7 +34,20 @@ sudo update-alternatives --config javac
 
 * GCC G++       
 Ubuntu12.04自带的gcc、G++版本是4.6，代码会编译不过。要使用4.4版本，安装命令如下：
+```
+sudo apt-get install gcc-4.4 g++-4.4
+#在/usr/bin目录
+sudo mv gcc gcc.bak
+sudo mv g++ g++.bak
+sudo ln -s gcc gcc-4.4
+sudo ln -s g++ g++-4.4
+```
 * 其他     
+问题：/usr/bin/ld: cannot find -lz collect2: ld returned 1 exit status     
+解决：sudo apt-get install libz-dev       
+
+问题：MediaScanner.cpp中有几处const char *转char *编译报错
+解决：修改源码（大概有4、5处）
 
 ### 下载源码
 
