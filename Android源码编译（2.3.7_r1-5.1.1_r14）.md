@@ -56,6 +56,33 @@ sudo mv g++ g++.bak
 sudo ln -s gcc gcc-4.4
 sudo ln -s g++ g++-4.4
 ```
+### 下载源码
+下载源码，参考官方网描述，选择好分支，用repo同步就可以了。
+
+这里重点说下代理配置的问题，没代理，组件无法下载安装，代码也下载不了。
+
+在命令行（终端），通过export http_proxy=“http://xxx.com:8080/” 设置http协议代理。但每次都要设置，比较麻烦，可以保存到配置文件。   
+打开文件
+```
+sudo gedit /etc/enviroment
+```
+加入配置
+```
+export http_proxy="http://xxx.com:8080/"
+export https_proxy="http://xxx.com:8080/"
+export HTTP_PROXY="http://xxx.com:8080/"
+export HTTPS_PROXY="http://xxx.com:8080/"
+```
+apt-get install安装组件也要配置代理。        
+打开文件
+```
+ sudo gedit /etc/apt/apt.conf
+```
+加入配置（注意行尾有个分号）
+```
+Acquire::http::proxy "http://xxx.com:8080/";
+Acquire::https::proxy "http://xxx.com:8080/";
+```
 
 ### 编译问题    
 **问题**: /usr/bin/ld: cannot find -lz collect2: ld returned 1 exit status     
