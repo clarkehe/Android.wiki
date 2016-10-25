@@ -67,7 +67,7 @@ sudo ln -s g++ g++-4.4
 **问题**: multilib没有安装       
 **解决**: sudo apt-get install g++-4.4-multilib         
 
-看网上有人遇到了其的一些问题，可自行google参考。           
+看网上有人在编译时遇到了其他的一些问题，可自行google参考。           
 
 ### 运行镜像
 编译2.3.7，lunch选择的build type是模拟器，选择的选项是generic（不能选emulator，会编译不过），generic编译出来就是模拟器的镜像文件。编译完成后，在命令行运行：emulator，模拟器就会运行，加载镜像。（emulator所在路径，在lunch的时候已经加到PATH路径了。）     
@@ -77,4 +77,3 @@ sudo ln -s g++ g++-4.4
 编译5.1.1_r14，则是针对Nexu 5真机。在编译前，要先下载Nexus 5对应5.1.1版本的二进制文件，就是一个脚本文件，放在源码根目录执行，脚本会在vendor目录复制一些文件(so及一些配置文件）。lunch选择的budid type是Nexus 5（序号是14)，接着用make -j4进行编译。编译完成后，在out的子目录得到system.img、boot.img等镜像文件，用fastboot将这些文件刷入Nexus 5真机。
 
 **相对工厂镜像包(factory image)，源码编译出来的只是大部分的镜像文件，像bootloader和radio的镜像，还是要从工厂镜像包中提取。可以先刷入完整的工厂镜像，再刷入源码编译出来的镜像文件。**
-
