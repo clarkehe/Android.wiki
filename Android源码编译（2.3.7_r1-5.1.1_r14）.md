@@ -11,7 +11,7 @@
 Java的配置要注意是官方Jdk还是OpenJdk，另外还要注意版本，详细看官方描述。
 
 编译2.3.6要使用官方Jdk1.6，到Oracle官网下载bin文件。下载文件jdk-6u45-linux-x64.bin放到/usr目录，在命令行下执行bin文件，就会解压到jdk1.6.0_45目录。
-在命令行配置（本质就是创建符号链接，在不同版本java之前切换）：
+在命令行配置（本质就是创建符号链接，在不同版本java之间切换）：
 ```
 sudo update-alternatives --install /usr/bin/java java   /usr/jdk1.6.0_45/bin/java 300
 sudo update-alternatives --install /usr/bin/javac javac /usr/jdk1.6.0_45/bin/javac 300
