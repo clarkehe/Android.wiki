@@ -3,60 +3,78 @@
 **操作系统**        
 源码是交叉编译，要选择编译的平台，现在只支持Ubuntu和Mac系统，Windows系统不支持。可能在Windows系统下编译，要配置的东西比较多，官方也没有给出指引。根据官网描述，编译不同版本的源码，要注意两个方面：操作系统版本、是否要64位系统。
 
-考虑到方便，建议还是使用Ubuntu系统，用虚拟机安装指定版本。我是编译2.3.7源码，下载的是Ubuntu 12.04 64位版本镜像，安装在虚拟机上。
+考虑到方便，建议还是使用Ubuntu系统，用虚拟机安装指定版本。我是编译2.3.7_r1和5.1.1_r14这两个分支的源码，下载的是Ubuntu 12.04 64位版本镜像，安装在虚拟机上。
 
-还有一个坑，要提前说下，就是为下载源码准备的磁盘空间一定要足够大，特别是下载4.0+的源码；再加上编译占用的空间，至少要做准备200GB左右的空间。我开始只准备了50G的空间，就去下载4.4的代码，空间占满了，代码还没下载完，只能改成下载2.3.7的代码。
+还有一个坑，要提前说下，就是为下载源码准备的磁盘空间一定要足够大，特别是下载4.0+的源码；再加上编译占用的空间，至少要做准备200GB左右的空间。我开始只准备了50G的空间，就去下载4.4的代码，空间占满了，代码还没下载完，只能改成下载2.3.7的代码，后面又编译了5.1.1的代码。
 
-**环境配置**
-* Java        
-Java的配置要注意是官方Jdk还是OpenJdk，另外还是注意版本，详细看官方描述。我使用是的官方JDK1.6，到Oracle官网下载bin文件。怎么安装bin文件，详细步骤如下：
+**Java**        
+Java的配置要注意是官方Jdk还是OpenJdk，另外还要注意版本，详细看官方描述。
 
-修改文件/etc/profile，加入：
+编译2.3.6要使用官方Jdk1.6，到Oracle官网下载bin文件。下载文件jdk-6u45-linux-x64.bin放到/usr目录，在命令行下执行bin文件，就会解压到jdk1.6.0_45目录。
+在命令行配置（本质就是创建符号链接，在不同版本java之前切换）：
+```
+sudo update-alternatives --install /usr/bin/java java   /usr/jdk1.6.0_45/bin/java 300
+sudo update-alternatives --install /usr/bin/javac javac /usr/jdk1.6.0_45/bin/javac 300
+sudo update-alternatives --config java
+sudo update-alternatives --config javac
+```
+网上有资料说要，修改文件/etc/profile，加入下面的配置，实际没有必要。update-alternatives会在/usr/bin目录下创建到java符号链接，/usr/bin默认已经加到$PATH变量了。装了多个版本的java时，加了下面的配置还有副作用。
 ```
 export JAVA_HOME=/usr/jdk1.6.0_45
 export PATH=$PATH:$JAVA_HOME/bin
 ```
-在命令行配置（本质就是创建符号链接，在不同版本JAVA之前切换）：
+编译5.1.1则需要openJdk 1.7，这个很简单，用命令行安装就可以了。
 ```
-sudo update-alternatives --install /usr/bin/java java   /usr/jdk1.6.0_45/bin/java 300
-sudo update-alternatives --install /usr/bin/javac javac /usr/jdk1.6.0_45/bin/javac 300
-（  --install <link> <name> <path> <priority>
-    [--slave <link> <name> <path>] ...
-                           在系统中加入一组替换项.）
+sudo apt-get install openjdk-7-jdk
+```
+安装完，再用update-alternatives配置下当前的java版本。
+```
 sudo update-alternatives --config java
 sudo update-alternatives --config javac
-（  --config <name>          列出 <名称> 替换组中的可选项，并就使用其中
-                                 哪一个，征询用户的意见.）
 ```
-* 依赖组件       
-依赖组件看按照官网描述，就可以了。遇到了一个问题就是其中一个组件的安装有问题，解决如下。
-安装libgl1-mesa-glx:i386，会有提示，但不能安装libgl1-mesa-dri:i386，否则会导致ubuntu不能正常启动（http://bbs.chipspark.com/forum.php?mod=viewthread&tid=7958）。
 
-* GCC G++       
-Ubuntu12.04自带的gcc、G++版本是4.6，代码会编译不过。要使用4.4版本，安装命令如下：
+**依赖组件**       
+依赖组件看按照官网描述，看官网描述，要安装下面的组件。
+```
+$ sudo apt-get install git gnupg flex bison gperf build-essential \
+  zip curl libc6-dev libncurses5-dev:i386 x11proto-core-dev \
+  libx11-dev:i386 libreadline6-dev:i386 libgl1-mesa-glx:i386 \
+  libgl1-mesa-dev g++-multilib mingw32 tofrodos \
+  python-markdown libxml2-utils xsltproc zlib1g-dev:i386
+$ sudo ln -s /usr/lib/i386-linux-gnu/mesa/libGL.so.1 /usr/lib/i386-linux-gnu/libGL.so
+```
+这里有个大坑。安装libgl1-mesa-glx:i386，会提示版本不兼容之类，建议安装libgl1-mesa-dri:i386。安装libgl1-mesa-dri:i386后，会导致ubuntu不能正常启动，卡在启动界面。（解决方案参考：http://bbs.chipspark.com/forum.php?mod=viewthread&tid=7958   ）
+
+**建议不要安装libgl1-mesa-glx:i386，也不要安装libgl1-mesa-dri:i386。**
+
+**gcc g++**       
+Ubuntu12.04自带的gcc、g++版本是4.6，代码会编译不过。要使用4.4版本，安装命令如下（在/usr/bin目录）：
 ```
 sudo apt-get install gcc-4.4 g++-4.4
-#在/usr/bin目录
 sudo mv gcc gcc.bak
 sudo mv g++ g++.bak
 sudo ln -s gcc gcc-4.4
 sudo ln -s g++ g++-4.4
 ```
-* 其他     
-问题：/usr/bin/ld: cannot find -lz collect2: ld returned 1 exit status     
-解决：sudo apt-get install libz-dev       
 
-问题：MediaScanner.cpp中有几处const char *转char *编译报错
-解决：修改源码（大概有4、5处）
+### 编译问题    
+**问题**: /usr/bin/ld: cannot find -lz collect2: ld returned 1 exit status     
+**解决**: sudo apt-get install libz-dev       
 
-### 下载源码
+**问题**:（编译2.3.7）：MediaScanner.cpp中有几处const字符串转换编译报错               
+**解决**: 修改源码（大概有4、5处）        
 
-### 编译源码
-遇到的问题
-lib32z-dev没有安装
-gcc-multilib g++-multilib 要使用4.4版本 sudo apt-get install g++-4.4-multilib
+**问题**: multilib没有安装       
+**解决**: sudo apt-get install g++-4.4-multilib         
+
+看网上有人遇到了其的一些问题，可自行google参考。           
 
 ### 运行镜像
-http://stackoverflow.com/questions/4841908/sdl-init-failure-reason-is-no-available-video-device
+编译2.3.7，lunch选择的build type是模拟器，选择的选项是generic（不能选emulator，会编译不过），generic编译出来就是模拟器的镜像文件。编译完成后，在命令行运行：emulator，模拟器就会运行，加载镜像。（emulator所在路径，在lunch的时候已经加到PATH路径了。）     
 
-http://androidforums.com/threads/guide-how-to-flash-a-nexus-factory-image-manually.706533/
+我运行emulator的时候报错了，参考（http://stackoverflow.com/questions/4841908/sdl-init-failure-reason-is-no-available-video-device）  安装了必要组件，就正常的。
+
+编译5.1.1_r14，则是针对Nexu 5真机。在编译前，要先下载Nexus 5对应5.1.1版本的二进制文件，就是一个脚本文件，放在源码根目录执行，脚本会在vendor目录复现一些文件(so及一些配置文件）。lunch选择Nexus 5的编译选项（好像是14)，接着用make -j4进行编译。编译完成后，在out的子子目录得到system.img、boot.img等镜像文件。用fastboot将这些文件刷入Nexus 5就可正常运行。
+
+**相对工厂镜像包(factory image)，源码编译出来的只是大部分的镜像文件，像bootloader和radio的镜像，还是要从工厂镜像包中提取。可以先刷入完整的工厂镜像，再刷入源码编译出来的镜像文件。**
+
