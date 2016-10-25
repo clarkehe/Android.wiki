@@ -18,12 +18,12 @@ sudo update-alternatives --install /usr/bin/javac javac /usr/jdk1.6.0_45/bin/jav
 sudo update-alternatives --config java
 sudo update-alternatives --config javac
 ```
-网上有资料说要，修改文件/etc/profile，加入下面的配置，实际没有必要。update-alternatives会在/usr/bin目录下创建到java符号链接，/usr/bin默认已经加到$PATH变量了。装了多个版本的java时，加了下面的配置还有副作用。
+网上有资料说要，修改文件/etc/profile，加入下面的配置，实际没有必要。update-alternatives会在/usr/bin目录下创建到java符号链接，/usr/bin默认已经加到PATH路径了。装了多个版本的java时，加了下面的配置还有副作用。
 ```
 export JAVA_HOME=/usr/jdk1.6.0_45
 export PATH=$PATH:$JAVA_HOME/bin
 ```
-编译5.1.1则需要openJdk 1.7，这个很简单，用命令行安装就可以了。
+编译5.1.1则需要openJdk1.7，这个很简单，用命令行安装就可以了。
 ```
 sudo apt-get install openjdk-7-jdk
 ```
