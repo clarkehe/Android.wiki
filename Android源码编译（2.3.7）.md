@@ -58,3 +58,5 @@ gcc-multilib g++-multilib 要使用4.4版本 sudo apt-get install g++-4.4-multil
 
 ### 运行镜像
 http://stackoverflow.com/questions/4841908/sdl-init-failure-reason-is-no-available-video-device
+
+http://androidforums.com/threads/guide-how-to-flash-a-nexus-factory-image-manually.706533/
