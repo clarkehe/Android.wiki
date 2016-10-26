@@ -104,3 +104,24 @@ Acquire::https::proxy "http://xxx.com:8080/";
 编译5.1.1_r14，则是针对Nexu 5真机。在编译前，要先下载Nexus 5对应5.1.1版本的二进制文件，就是一个脚本文件，放在源码根目录执行，脚本会在vendor目录复制一些文件(so及一些配置文件）。lunch选择的budid type是Nexus 5（序号是14)，接着用make -j4进行编译。编译完成后，在out的子目录得到system.img、boot.img等镜像文件，用fastboot将这些文件刷入Nexus 5真机。
 
 **相对工厂镜像包(factory image)，源码编译出来的只是大部分的镜像文件，像bootloader和radio的镜像，还是要从工厂镜像包中提取。可以先刷入完整的工厂镜像，再刷入源码编译出来的镜像文件。**
+
+### 编译部分模块
+
+首先需要在android源码根目录执行 . build/envsetup.sh（应该也要lunch选择build type），再使用这三个命令：
+     
+* m：编译所有的模块 
+* mm：编译当前目录下的模块，当前目录下要有Android.mk文件 
+* mmm：编译指定路径下的模块，指定路径下要有Android.mk文件 
+
+假设我要编译android下的libjpeg模块，当前目录为源码根目录，方法如下： 
+
+1、. build/envsetup.sh         
+2、mmm external/jpeg/        
+
+或者 ： 
+
+1、. build/envsetup.sh           
+2、cd external/jpeg           
+3、mm 
+
+详细可参考：http://www.cnblogs.com/myitm/archive/2011/12/05/2276977.html
