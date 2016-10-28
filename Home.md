@@ -35,8 +35,8 @@
 
 ###架构
        
-###视频编解码
-[视频(1): 编码模式](https://github.com/clarkehe/work/wiki/%E8%A7%86%E9%A2%91(1):-%E7%BC%96%E7%A0%81%E6%A8%A1%E5%BC%8F)
+###音视频
+[视频(1): H264编码模式](https://github.com/clarkehe/work/wiki/%E8%A7%86%E9%A2%91(1):-H264%E7%BC%96%E7%A0%81%E6%A8%A1%E5%BC%8F)
 
 ### 测试
 
