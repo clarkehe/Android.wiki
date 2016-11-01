@@ -1,12 +1,10 @@
       
-
 ### Binder与Ashm
-为什么将Binder与Ashm匿名共享内存放在开头，因为Binder与Ashm是Android在Linux内核上新加的机制，Binder更是整个Android系统的核心机制，理解Binder对理解整个系统至关重要。对于Binder机制的介绍可以看universus写的《Android Binder设计与实现》。另个还两个老外介绍Binder的PPT也不错。      
+为什么将Binder与Ashm匿名共享内存放在开头，因为Binder与Ashm是Android在Linux内核上新加的机制，Binder更是整个Android系统的核心机制，理解Binder对理解整个系统至关重要。对于Binder机制的介绍可以看universus写的《Android Binder设计与实现》。另外还两个老外介绍Binder的PPT也不错。      
      
 [Android Binder设计与实现 - 设计篇](http://blog.csdn.net/universus/article/details/6211589)     
 [inter-process method invocation in Android ](https://github.com/clarkehe/Binder/blob/master/doc/androidipm20110409-110409000514-phpapp01.pdf) （相对入门一点，可以先看这个）    
 [Deep Dive into Android IPC:Binder Framework](https://github.com/clarkehe/Binder/blob/master/doc/Deep%20Dive%20into%20Android%20IPC:Binder%20Framework.pdf)
-
 
 ### 绘制系统
 [绘制系统(1): Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)          
@@ -34,6 +32,9 @@
 [性能(2): TraceView](https://github.com/clarkehe/work/wiki/Android%E6%80%A7%E8%83%BD(2):-TraceView)
 
 ### 热补丁
+2016年，热补丁技术很火，TX就出了三个方案，阿里出了两个方案，以WX出的Tinker方案最有代表性，Tinker已经开源。
+理解插件机制，要理解Android下Dex文件及Class的加载机制，虚拟机不同实现对补丁方案也有影响。
+
 [热补丁(1): 补丁方案及原理](https://github.com/clarkehe/work/wiki/%E7%83%AD%E8%A1%A5%E4%B8%81(1):-%E8%A1%A5%E4%B8%81%E6%96%B9%E6%A1%88%E5%8F%8A%E5%8E%9F%E7%90%86)           
 
 ### 包大小
