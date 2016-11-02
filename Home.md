@@ -1,6 +1,6 @@
       
 ### Binder与Ashm
-为什么将Binder与Ashm匿名共享内存放在开头，因为Binder与Ashm是Android在Linux内核上新加的机制，Binder更是整个Android系统的核心机制，理解Binder对理解整个系统至关重要。对于Binder机制的介绍可以看universus写的《Android Binder设计与实现》。另外还两个老外介绍Binder的PPT也不错。      
+为什么将Binder与Ashm匿名共享内存放在开头，因为Binder与Ashm是Android在Linux内核上新加的机制，都是IPC机制。Binder是整个Android系统的核心机制，理解Binder对理解整个系统至关重要。对于Binder机制的介绍可以看universus写的《Android Binder设计与实现》。另外还两个老外介绍Binder的PPT也不错。      
      
 [Android Binder设计与实现 - 设计篇](http://blog.csdn.net/universus/article/details/6211589)     
 [inter-process method invocation in Android ](https://github.com/clarkehe/Binder/blob/master/doc/androidipm20110409-110409000514-phpapp01.pdf) （相对入门一点，可以先看这个）    
