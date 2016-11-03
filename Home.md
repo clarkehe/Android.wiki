@@ -41,7 +41,6 @@ Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不
 
 [手机休眠引发的“血案”](https://github.com/clarkehe/work/wiki/%E6%89%8B%E6%9C%BA%E4%BC%91%E7%9C%A0%E5%BC%95%E5%8F%91%E7%9A%84%E2%80%9C%E8%A1%80%E6%A1%88%E2%80%9D)                   
 [Android休眠机制](https://github.com/clarkehe/work/wiki/Android%E4%BC%91%E7%9C%A0%E6%9C%BA%E5%88%B6)                 
-[耗电分析](https://github.com/clarkehe/work/wiki/Android%E4%BC%91%E7%9C%A0%E6%9C%BA%E5%88%B6)           
 
 ### 性能优化
 性能优化就是减少卡顿，提高帧率（FPS）。帧率的降低，是因为没能在16ms内完成一帧的绘制。在熟悉android的绘制系统后，通过测试app实际的帧率了解流畅度，再通过系统提供的方法与工具来定位性能的关键点。
