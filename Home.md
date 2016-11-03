@@ -7,7 +7,7 @@
 [Deep Dive into Android IPC:Binder Framework](https://github.com/clarkehe/Binder/blob/master/doc/Deep%20Dive%20into%20Android%20IPC:Binder%20Framework.pdf)      
 [android与linux的关系](https://events.linuxfoundation.org/images/stories/slides/jls09/jls09_torres.pdf)  （看前几页PPT就好了）
 
-Android的匿名共享内存机制是在内核实现的，也是基于Linux内核本身的共享内存机制，作了一层封装。Android提供了匿名共享内存的C运行库访问接口（但NDK不能使用），Java层也有访问接口，就是MemoryFile，通过研究MemoryFile可以了解匿名内存的机制。
+Android的匿名共享内存机制是在内核实现的，也是基于Linux内核本身的共享内存机制，作了一层封装。Android提供了匿名共享内存的C运行库访问接口（但NDK不能使用），Java层也有访问接口，就是MemoryFile.java，通过研究MemoryFile可以了解匿名内存的机制。
 
 [ An Introduction to Android Shared Memory](http://notjustburritos.tumblr.com/post/21442138796/an-introduction-to-android-shared-memory)       
 [Android Binder 分析——匿名共享内存（Ashmem）](http://light3moon.com/2015/01/28/Android%20Binder%20%E5%88%86%E6%9E%90%E2%80%94%E2%80%94%E5%8C%BF%E5%90%8D%E5%85%B1%E4%BA%AB%E5%86%85%E5%AD%98[Ashmem]/)         
