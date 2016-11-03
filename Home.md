@@ -45,11 +45,13 @@ Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不
 [性能(1): 使用SysTrace定位及优化性能问题实战](https://github.com/clarkehe/work/wiki/Android%E6%80%A7%E8%83%BD(1):-%E4%BD%BF%E7%94%A8SysTrace%E5%AE%9A%E4%BD%8D%E5%8F%8A%E4%BC%98%E5%8C%96%E6%80%A7%E8%83%BD%E9%97%AE%E9%A2%98%E5%AE%9E%E6%88%98)        
 [性能(2): TraceView](https://github.com/clarkehe/work/wiki/Android%E6%80%A7%E8%83%BD(2):-TraceView)
 
-### 热补丁
+### 热补丁与插件化
 2016年，热补丁技术很火，TX就出了三个方案，阿里出了两个方案，以WX出的Tinker方案最有代表性，Tinker已经开源。
 理解插件机制，要理解Android下Dex文件及Class的加载机制，虚拟机不同实现对补丁方案也有影响。
 
-[热补丁(1): 补丁方案及原理](https://github.com/clarkehe/work/wiki/%E7%83%AD%E8%A1%A5%E4%B8%81(1):-%E8%A1%A5%E4%B8%81%E6%96%B9%E6%A1%88%E5%8F%8A%E5%8E%9F%E7%90%86)           
+插件化技术的比较早一点，开源的方案也比较多。插件用的技术与热补丁有一些相似之处，不同的要处理四大组件的生命周期。
+
+[补丁方案及原理](https://github.com/clarkehe/work/wiki/%E7%83%AD%E8%A1%A5%E4%B8%81(1):-%E8%A1%A5%E4%B8%81%E6%96%B9%E6%A1%88%E5%8F%8A%E5%8E%9F%E7%90%86)           
 
 ### 包大小
 
