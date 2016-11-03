@@ -32,7 +32,7 @@ Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不
 [域名劫持](https://github.com/clarkehe/work/wiki/%E7%BD%91%E7%BB%9C(2):-%E5%9F%9F%E5%90%8D%E5%8A%AB%E6%8C%81)
 
 ### 内存
-手机内存更大的了，多至4G、6G，但内存依然是稀缺的。Android没有虚拟内存，再加上多更多app驻留后台，内存还是不够用。作为有良心的app，没有必要不要驻留后台，更应减少内存的占用。android开发要面临的内存问题有：内存泄露、内存溢出、内存占用过多(导致驻留后台被系统回收)，GC导致卡顿等问题。要解决这些问题，要了解android内存管理机制及常见的内存分析工具。
+手机内存更大的了，多至4G、6G，但内存依然是稀缺的。Android没有虚拟内存，再加上更多app驻留后台，内存还是不够用。作为有良心的app，没有必要不要驻留后台，更应减少内存的占用。android开发要面临的内存问题有：内存泄露、内存溢出、内存占用过多(导致驻留后台被系统回收)，GC导致卡顿等问题。要解决这些问题，要了解android内存管理机制及常见的内存分析工具。
 
 [App内存浅析](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(1):-app%E5%86%85%E5%AD%98%E6%B5%85%E6%9E%90)                 
 
@@ -81,7 +81,6 @@ H5与Native之争，没有高下，现在都是Hybrid App（混合型应用）�
 ### 编程技术
 [侵入式接口、反向控制、依赖注入](https://github.com/clarkehe/work/wiki/Coding(1):-%E4%BE%B5%E5%85%A5%E5%BC%8F%E6%8E%A5%E5%8F%A3%E3%80%81%E5%8F%8D%E5%90%91%E6%8E%A7%E5%88%B6%E3%80%81%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5)              
 [RxJava](https://github.com/clarkehe/work/wiki/Coding(4):-RxJava)               
-[Glide使用及注意的地方](https://github.com/clarkehe/work/wiki/Coding(7):-Glide%E4%BD%BF%E7%94%A8%E5%8F%8A%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)             
 
 ### Android实践
 [Activity生命周期中的onSaveInstanceState](https://github.com/clarkehe/work/wiki/Android(1):-Activity%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%AD%E7%9A%84onSaveInstanceState)          
@@ -92,7 +91,9 @@ H5与Native之争，没有高下，现在都是Hybrid App（混合型应用）�
 [国产机的那些坑](https://github.com/clarkehe/work/wiki/Android(9):-%E5%9B%BD%E4%BA%A7%E6%9C%BA%E7%9A%84%E9%82%A3%E4%BA%9B%E5%9D%91)           
 [Dialog、AlertDialog、PopupWindow、DialogFragment](https://github.com/clarkehe/work/wiki/Android(14):-Dialog%E3%80%81AlertDialog%E3%80%81PopupWindow%E3%80%81DialogFragment)                 
 [View三大属性参数：attrs、defStyleAttr、defStyleRes](https://github.com/clarkehe/work/wiki/android(17):-View%E4%B8%89%E5%A4%A7%E5%B1%9E%E6%80%A7%E5%8F%82%E6%95%B0%EF%BC%9Aattrs%E3%80%81defStyleAttr%E3%80%81defStyleRes)              
-[android(18): Fragment常见的坑](https://github.com/clarkehe/work/wiki/android(18):-Fragment%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91)      
+[Fragment常见的坑](https://github.com/clarkehe/work/wiki/android(18):-Fragment%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91)      
+[Glide使用及注意的地方](https://github.com/clarkehe/work/wiki/Coding(7):-Glide%E4%BD%BF%E7%94%A8%E5%8F%8A%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)             
+   
 
 ### 心得体会
 [从PC角度看移动端开发技术](https://github.com/clarkehe/work/wiki/Android(13):-%E4%BB%8EPC%E7%AB%AF%E5%BC%80%E5%8F%91%E8%A7%92%E5%BA%A6%E7%9C%8B%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%BC%80%E5%8F%91)     
