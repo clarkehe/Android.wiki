@@ -18,10 +18,12 @@ Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不
 [Linux System V and POSIX IPC Examples](http://www.hildstrom.com/projects/ipc_sysv_posix/index.html)
 
 ### 绘制系统
-[android graphics](http://www.slideshare.net/jserv/design-and-concepts-of-android-graphics)       
-[绘制系统(1): Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)          
-[绘制系统(2): BufferQueue](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(2):-BufferQueue)              
-[绘制系统(3): SurfaceTexture](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(3):-SurfaceTexture)
+绘制系统，关键就是了解SurfaceFlinger服务进程工作原理，知道有硬件绘制与软件绘制。在应用层，需要知道View、Surface、SurfaceHolder 、SurfaceTexture、SurfaceView、GLSurfaceView、TextureView的用法及区别。结合实际经验及源码，对Surface及SurfaceTexure进行了初始的分析。
+
+[Surface](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(1):-Surface)                    
+[SurfaceTexture](https://github.com/clarkehe/work/wiki/Android%E7%BB%98%E5%88%B6%E7%B3%BB%E7%BB%9F(3):-SurfaceTexture)       
+[Android 5.0(Lollipop)中的SurfaceTexture，TextureView, SurfaceView和GLSurfaceView](http://blog.csdn.net/jinzhuojun/article/details/44062175)     
+[Android Graphics](https://source.android.com/devices/graphics/index.html)   
 
 ### 网络
 [网络(1): 两个概念，延迟与丢包率](https://github.com/clarkehe/work/wiki/%E7%BD%91%E7%BB%9C(1):-%E4%B8%A4%E4%B8%AA%E6%A6%82%E5%BF%B5%EF%BC%8C%E5%BB%B6%E8%BF%9F%E4%B8%8E%E4%B8%A2%E5%8C%85%E7%8E%87)      
