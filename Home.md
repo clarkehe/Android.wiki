@@ -118,7 +118,7 @@ H5与Native之争，没有高下，现在都是Hybrid App（混合型应用）�
 [技术Leader的职责](https://github.com/clarkehe/work/wiki/%E6%8A%80%E6%9C%AFLeader%E7%9A%84%E8%81%8C%E8%B4%A3)
 
 ### 产品
-[我对产品的看法](https://github.com/clarkehe/work/wiki/%E6%88%91%E5%AF%B9%E4%BA%A7%E5%93%81%E7%9A%84%E7%9C%8B%E6%B3%95)       
+[开发看产品](https://github.com/clarkehe/work/wiki/%E6%88%91%E5%AF%B9%E4%BA%A7%E5%93%81%E7%9A%84%E7%9C%8B%E6%B3%95)       
 [《取舍与敏捷》](https://github.com/clarkehe/work/wiki/%E3%80%8A%E5%8F%96%E8%88%8D%E4%B8%8E%E6%95%8F%E6%8D%B7%E3%80%8B)      
 [Pony对QQMail的邮件摘录](http://wenku.baidu.com/view/d7f60a8471fe910ef12df8a0.html)            
 [马化腾培训教材：让产品自己召人](http://wenku.baidu.com/view/5c53dd27ccbff121dd3683fd.html)          
