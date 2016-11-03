@@ -75,10 +75,14 @@ H5与Native之争，没有高下，现在都是Hybrid App（混合型应用）�
 [视频直播协议](https://github.com/clarkehe/work/wiki/%E8%A7%86%E9%A2%91%E7%9B%B4%E6%92%AD%E5%8D%8F%E8%AE%AE)
 
 ### 测试及app质量
+测试能保证版本没有明显的Bug，但不能通过测试来保证App的质量。没有Bug不一定是有质量的，有质量的App需要开发、产品和用户一起打造。总结一些从技术上能提升与验证质量的一些方法。
+
 [Crash及ANR捕捉上报](https://github.com/clarkehe/work/wiki/Android(7):-Crash%E5%8F%8AANR%E6%8D%95%E6%8D%89%E4%B8%8A%E6%8A%A5)         
 [代码质量检查](https://github.com/clarkehe/work/wiki/Android(8):-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E6%A3%80%E6%9F%A5)       
 
 ### 编程技术
+与语言无关的一些编程技术与思想。
+
 [侵入式接口、反向控制、依赖注入](https://github.com/clarkehe/work/wiki/Coding(1):-%E4%BE%B5%E5%85%A5%E5%BC%8F%E6%8E%A5%E5%8F%A3%E3%80%81%E5%8F%8D%E5%90%91%E6%8E%A7%E5%88%B6%E3%80%81%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5)              
 [RxJava](https://github.com/clarkehe/work/wiki/Coding(4):-RxJava)               
 
