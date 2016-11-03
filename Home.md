@@ -5,7 +5,7 @@
 [Android Binder设计与实现 - 设计篇](http://blog.csdn.net/universus/article/details/6211589)     
 [inter-process method invocation in Android ](https://github.com/clarkehe/Binder/blob/master/doc/androidipm20110409-110409000514-phpapp01.pdf) （相对入门一点，可以先看这个）    
 [Deep Dive into Android IPC:Binder Framework](https://github.com/clarkehe/Binder/blob/master/doc/Deep%20Dive%20into%20Android%20IPC:Binder%20Framework.pdf)      
-[android与linux的关系（看前几页PPT就好了）](https://events.linuxfoundation.org/images/stories/slides/jls09/jls09_torres.pdf)
+[android与linux的关系](https://events.linuxfoundation.org/images/stories/slides/jls09/jls09_torres.pdf)  （看前几页PPT就好了）
 
 Android的匿名共享内存机制是在内核实现的，也是基于Linux内核本身的共享内存机制，作了一层封装。Android提供了匿名共享内存的C运行库访问接口（但NDK不能使用），Java层也有访问接口，就是MemoryFile，通过研究MemoryFile可以了解匿名内存的机制。
 
@@ -31,10 +31,6 @@ Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不
 
 ### 内存
 [内存(1): app内存浅析](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(1):-app%E5%86%85%E5%AD%98%E6%B5%85%E6%9E%90)                 
-[内存(2): 内存缓存之LruCache](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(2):-%E5%86%85%E5%AD%98%E7%BC%93%E5%AD%98%E4%B9%8BLruCache)                  
-[内存(3): 进程回收机制(low memory killer)](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(3):-%E8%BF%9B%E7%A8%8B%E5%9B%9E%E6%94%B6%E6%9C%BA%E5%88%B6(low-memory-killer))                                 
-[内存(4): GC机制(low memory killer)](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(4):-GC%E6%9C%BA%E5%88%B6)                                    
-[内存(5): 内存分析工具](https://github.com/clarkehe/work/wiki/Android%E5%86%85%E5%AD%98(5):-%E5%86%85%E5%AD%98%E5%88%86%E6%9E%90%E5%B7%A5%E5%85%B7)                                    
 
 ### 省电
 [手机休眠引发的“血案”](https://github.com/clarkehe/work/wiki/%E6%89%8B%E6%9C%BA%E4%BC%91%E7%9C%A0%E5%BC%95%E5%8F%91%E7%9A%84%E2%80%9C%E8%A1%80%E6%A1%88%E2%80%9D)                   
