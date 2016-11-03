@@ -13,7 +13,7 @@ Android的匿名共享内存机制是在内核实现的，也是基于Linux内�
 [Android Binder 分析——匿名共享内存（Ashmem）](http://light3moon.com/2015/01/28/Android%20Binder%20%E5%88%86%E6%9E%90%E2%80%94%E2%80%94%E5%8C%BF%E5%90%8D%E5%85%B1%E4%BA%AB%E5%86%85%E5%AD%98[Ashmem]/)         
 [Android系统匿名共享内存Ashmem（Anonymous Shared Memory）简要介绍和学习计划](http://blog.csdn.net/luoshengyang/article/details/6651971)     
 
-Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不一样，其中就有共享内存的访问接口（shm_open/shmget），但在NDK下在两套接口都不能用。           
+Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不一样，其中就有共享内存的访问接口（shm_open/shmget），但在NDK下这两套接口都不能用。           
 
 [Linux System V and POSIX IPC Examples](http://www.hildstrom.com/projects/ipc_sysv_posix/index.html)
 
