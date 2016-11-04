@@ -60,7 +60,7 @@ Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不
 ### 包大小
 有一定大小的安装包，是Native应用一个痛点，下载要时间，安装也要时间，还会占用户空间（要注意：安装包10MB大小，安装完成后实际占用是10MB的几倍空间）。用户的空间也是有限的，16G的手机不少，基本不够用，经常要清理手机空间。除包大小尽量优化外，App在使用过程中也不要产生不必要的数据占用用户空间，如果占用过多，自动清理或有手动清理的渠道。
 
-[Shrink Your Code and Resources](https://developer.android.com/studio/build/shrink-code.html)   （先按照官方指南在打包时，清掉无有的代码与资源）
+[Shrink Your Code and Resources](https://developer.android.com/studio/build/shrink-code.html)   （先按照官方指南在打包时，清掉无有的代码与资源）          
 [安装包立减1M--微信Android资源混淆打包工具](http://mp.weixin.qq.com/s?__biz=MzAwNDY1ODY2OQ==&mid=208135658&idx=1&sn=ac9bd6b4927e9e82f9fa14e396183a8f#rd)      
 
 ### H5
@@ -81,7 +81,9 @@ H5与Native之争，没有高下，现在都是Hybrid App（混合型应用）�
 测试能保证版本没有明显的Bug，但不能通过测试来保证App的质量。没有Bug不一定是有质量的，有质量的App需要开发、产品和用户一起打造。总结一些从技术上能提升与验证质量的一些方法。
 
 [Crash及ANR捕捉上报](https://github.com/clarkehe/work/wiki/Android(7):-Crash%E5%8F%8AANR%E6%8D%95%E6%8D%89%E4%B8%8A%E6%8A%A5)         
-[代码质量检查](https://github.com/clarkehe/work/wiki/Android(8):-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E6%A3%80%E6%9F%A5)       
+[代码质量检查](https://github.com/clarkehe/work/wiki/Android(8):-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E6%A3%80%E6%9F%A5)         
+[独家分享【Android ANR的成因分析及分析定位技术】](http://developer.baidu.com/forum/topic/show?topicId=3938)       
+[ANR机制以及问题分析](http://duanqz.github.io/2015-10-12-ANR-Analysis#service)      
 
 ### 编程技术
 与语言无关的一些编程技术与思想。
@@ -99,8 +101,8 @@ H5与Native之争，没有高下，现在都是Hybrid App（混合型应用）�
 [Dialog、AlertDialog、PopupWindow、DialogFragment](https://github.com/clarkehe/work/wiki/Android(14):-Dialog%E3%80%81AlertDialog%E3%80%81PopupWindow%E3%80%81DialogFragment)                 
 [View三大属性参数：attrs、defStyleAttr、defStyleRes](https://github.com/clarkehe/work/wiki/android(17):-View%E4%B8%89%E5%A4%A7%E5%B1%9E%E6%80%A7%E5%8F%82%E6%95%B0%EF%BC%9Aattrs%E3%80%81defStyleAttr%E3%80%81defStyleRes)              
 [Fragment常见的坑](https://github.com/clarkehe/work/wiki/android(18):-Fragment%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91)      
-[Glide使用及注意的地方](https://github.com/clarkehe/work/wiki/Coding(7):-Glide%E4%BD%BF%E7%94%A8%E5%8F%8A%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)             
-   
+[Glide使用及注意的地方](https://github.com/clarkehe/work/wiki/Coding(7):-Glide%E4%BD%BF%E7%94%A8%E5%8F%8A%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)               
+[Activity启动模式图文详解](http://www.jcodecraeer.com/a/anzhuokaifa/androidkaifa/2015/0520/2897.html)   
 
 ### 心得体会
 [从PC角度看移动端开发技术](https://github.com/clarkehe/work/wiki/Android(13):-%E4%BB%8EPC%E7%AB%AF%E5%BC%80%E5%8F%91%E8%A7%92%E5%BA%A6%E7%9C%8B%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%BC%80%E5%8F%91)     
