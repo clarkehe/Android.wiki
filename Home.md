@@ -62,7 +62,7 @@ Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不
 ### H5
 H5与Native之争，没有高下，现在都是Hybrid App（混合型应用）。H5有自己的优势，但也有三个突出的问题：加载慢、耗流量、性能（体验）相对差、有兼容性问题。对于H5要扬长避短，发挥其优势，解决其不足。对于性能问题，可参考之前写的《H5缓存机制浅析》。
 
-[H5缓存机制浅析-移动端Web加载性能优化](性能相对差)
+[H5缓存机制浅析-移动端Web加载性能优化](http://mp.weixin.qq.com/s?__biz=MzA3NTYzODYzMg==&mid=402077566&idx=1&sn=def3337205c3aec5e0fde2476ee03397&scene=0&key=ac89cba618d2d976159e30761eefe9953dc2030a7d72c1872c445a8caaa0f1d3cc4eb416a1c7cfb82651db48d11f3f90&ascene=0&uin=MjAyNzY1NTU%3D&devicetype=iMac+MacBookPro12%2C1+OSX+OSX+10.11.1+build(15B42)&version=11020201&pass_ticket=Ot%2FkhKXqAqrGFzCH568zK5zy%2FSd6Yamb01L2dKV6dtY%3D)
 
 ###架构
        
