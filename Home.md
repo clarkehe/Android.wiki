@@ -61,6 +61,7 @@ Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不
 有一定大小的安装包，是Native应用一个痛点，下载要时间，安装也要时间，还会占用户空间（要注意：安装包10MB大小，安装完成后实际占用是10MB的几倍空间）。用户的空间也是有限的，16G的手机不少，基本不够用，经常要清理手机空间。除包大小尽量优化外，App在使用过程中也不要产生不必要的数据占用用户空间，如果占用过多，自动清理或有手动清理的渠道。
 
 [Shrink Your Code and Resources](https://developer.android.com/studio/build/shrink-code.html)   （先按照官方指南在打包时，清掉无有的代码与资源）
+[安装包立减1M--微信Android资源混淆打包工具](http://mp.weixin.qq.com/s?__biz=MzAwNDY1ODY2OQ==&mid=208135658&idx=1&sn=ac9bd6b4927e9e82f9fa14e396183a8f#rd)      
 
 ### H5
 H5与Native之争，没有高下，现在都是Hybrid App（混合型应用）。H5有自己的优势，但也有三个突出的问题：加载慢、耗流量、性能（体验）相对差、有兼容性问题。对于H5要扬长避短，发挥其优势，解决其不足。对于性能问题，可参考之前写的《H5缓存机制浅析》。
