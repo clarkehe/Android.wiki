@@ -46,6 +46,7 @@ Linux下的IPC机制，有System V and POSIX两个标准，提供的接口会不
 性能优化就是减少卡顿，提高帧率（FPS）。帧率的降低，是因为没能在16ms内完成一帧的绘制。在熟悉android的绘制系统后，通过测试app实际的帧率了解流畅度，再通过系统提供的方法与工具来定位性能的关键点。
 
 [使用SysTrace定位及优化性能问题实战](https://github.com/clarkehe/work/wiki/Android%E6%80%A7%E8%83%BD(1):-%E4%BD%BF%E7%94%A8SysTrace%E5%AE%9A%E4%BD%8D%E5%8F%8A%E4%BC%98%E5%8C%96%E6%80%A7%E8%83%BD%E9%97%AE%E9%A2%98%E5%AE%9E%E6%88%98)        
+[Android Performance Case Study](http://www.curious-creature.com/docs/android-performance-case-study-1.html)   (老外写的很经典的性能优化的实践)
 
 ### 热补丁与插件化
 2016年，热补丁技术很火，TX就出了三个方案，阿里出了两个方案，以WX出的Tinker方案最有代表性，Tinker已经开源。
